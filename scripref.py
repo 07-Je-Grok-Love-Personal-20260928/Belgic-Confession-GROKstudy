@@ -36,6 +36,8 @@ BAD_PREV = set("全本遗证文明经册教本说情秘信典读")
 SINGLE = {"俄","门","约贰","约叁","犹"}
 SBK = "(?:" + "|".join(map(re.escape, sorted([n for n,a in NAME2AB.items() if a in SINGLE and n!="诗篇第"], key=len, reverse=True))) + ")"
 SREF = re.compile(rf"({SBK})\s*({D}(?:\s*{DASH}\s*{D})?(?:\s*{SEP_V}\s*{D}(?:\s*{DASH}\s*{D})?)*)(?![0-9:：章篇])")
+FULLN = "(?:" + "|".join(map(re.escape, [n for n in NAMES if len(n) >= 3 and n != "诗篇第"])) + ")"
+FULLRE = re.compile(rf"({FULLN})(?:第\s?({D})\s?章(?:第\s?({D})(?:\s?节)?(?:\s?{DASH}\s?第?\s?({D}))?\s?节)?|\s({D})\s?{DASH}\s?({D})(?![0-9:])(?!：[0-9]))")
 def parse_spec(ab, spec):
     """返回 [(ab, ch, v1, ch2, v2)]；v1=None 表示整章；超出该书章数的视为非经文"""
     r = _parse_spec(ab, spec); mx = NCH[ORDER[ab]]
@@ -136,6 +138,17 @@ def _link_text(t, refs_out, page, prev=None):
         if not ks: return m.group(0)
         if refs_out is not None: refs_out.append((page, m.group(0), ks))
         return f'<span class="sv" role="button" tabindex="0" data-r="{"|".join(ks)}">{m.group(0)}</span>'
+    def rep4(m):
+        ab = NAME2AB[m.group(1)]
+        if m.group(2):
+            c = m.group(2); spec = f"{c}:{m.group(3)}" + (f"-{m.group(4)}" if m.group(4) else "") if m.group(3) else f"{c}章"
+        else: spec = f"{m.group(5)}-{m.group(6)}章"
+        rs = parse_spec(ab, spec); ks = [key(r) for r in rs]
+        if not ks: return m.group(0)
+        if refs_out is not None: refs_out.append((page, m.group(0), ks))
+        return f'<span class="sv" role="button" tabindex="0" data-r="{"|".join(ks)}">{m.group(0)}</span>'
+    t2 = "".join(x if x.startswith('<span class="sv"') else FULLRE.sub(rep4, x) for x in re.split(r'(<span class="sv"[^>]*>.*?</span>)', t2))
+    segs = re.split(r'(<span class="sv"[^>]*>.*?</span>)', t2)
     t3 = "".join(s if s.startswith('<span class="sv"') else BARE.sub(rep2, SREF.sub(rep3, s)) for s in segs)
     if prev and not t3.startswith('<span class="sv"'):
         m = CONT.match(t3)
