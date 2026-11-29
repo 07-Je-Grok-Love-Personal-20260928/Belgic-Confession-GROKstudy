@@ -1,0 +1,39 @@
+/* ===== v5：经文弹窗 ===== */
+.sv{cursor:pointer;color:inherit;border-radius:6px;padding:0 .12em;margin:0 -.12em;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-color:var(--c-vs,#6cb8ff);text-decoration-thickness:2px;text-underline-offset:.24em;transition:background-color .18s,color .18s;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}
+.sv:hover,.sv:focus-visible{background:color-mix(in srgb,var(--c-vs,#6cb8ff) 18%,transparent);text-decoration-style:solid;outline:none}
+.sv:focus-visible{box-shadow:0 0 0 2px var(--c-vs,#6cb8ff)}
+.sv.svon{background:color-mix(in srgb,var(--c-vs,#6cb8ff) 28%,transparent);text-decoration-style:solid;color:var(--hi,#fff)}
+.mk-ref .sv,.sv .mk-ref{text-decoration:none}
+.mk-ref:has(.sv){text-decoration:none!important}
+#svpop{position:fixed;z-index:90;top:0;left:0;width:min(460px,calc(100vw - 24px));max-height:min(62vh,520px);display:flex;flex-direction:column;border-radius:16px;
+ background:color-mix(in srgb,var(--pnl,#0b1636) 94%,transparent);color:var(--tx);border:1px solid var(--gb);box-shadow:0 18px 50px rgba(0,0,0,.42),0 0 0 1px rgba(255,255,255,.04) inset;
+ backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);opacity:0;transform:translateY(6px) scale(.98);transform-origin:var(--ax,50%) top;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.9,.25,1);contain:layout paint;overscroll-behavior:contain}
+#svpop.up{transform-origin:var(--ax,50%) bottom}
+#svpop.on{opacity:1;transform:none}
+#svpop[hidden]{display:none}
+#svpop::before{content:"";position:absolute;left:var(--ax,50%);top:-7px;width:12px;height:12px;margin-left:-6px;transform:rotate(45deg);background:inherit;border-left:1px solid var(--gb);border-top:1px solid var(--gb)}
+#svpop.up::before{top:auto;bottom:-7px;border:0;border-right:1px solid var(--gb);border-bottom:1px solid var(--gb)}
+#svpop.sheet::before{display:none}
+.svh{display:flex;align-items:center;gap:8px;padding:10px 12px 8px 14px;border-bottom:1px solid rgba(var(--W,255,255,255),.08);flex:none}
+.svv{flex:1;min-width:0;font-size:.82rem;font-weight:700;letter-spacing:.02em;color:var(--gold2,#f3d98b)}
+.svh button{font:inherit;font-size:.8rem;border:1px solid var(--gb);background:transparent;color:var(--tx);border-radius:999px;padding:3px 10px;cursor:pointer;min-height:28px}
+.svh button:hover{background:rgba(var(--A),.15)}
+.svh .svx{width:30px;height:30px;padding:0;display:grid;place-items:center;font-size:.95rem}
+.svgrab{display:none}
+.svb{overflow:auto;padding:4px 14px 14px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin}
+.svs h4{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:10px 0 4px;font-size:.95rem;color:var(--gold,#d4af37)}
+.svs h4 span{min-width:0;overflow-wrap:anywhere}
+.svs h4 a{flex:none;font-size:.78rem;font-weight:600;color:var(--f,#5aa9e6);text-decoration:none;border-bottom:1px dashed currentColor}
+.svt p{margin:.35em 0;line-height:1.85;font-size:1rem;overflow-wrap:anywhere}
+.svt sup{font-size:.68em;font-weight:800;color:var(--c-vs,#6cb8ff);margin-right:.25em;vertical-align:.45em}
+.svc{display:block;margin:.6em 0 .1em;font-size:.78rem;color:var(--mut)}
+.svload,.svmiss{color:var(--mut);font-size:.88rem;margin:.8em 0}
+@media (max-width:639.98px){
+ #svpop.sheet{left:0!important;right:0;top:auto!important;bottom:0;width:100%!important;max-height:min(68vh,560px);border-radius:18px 18px 0 0;border-bottom:0;transform:translateY(105%);transition:transform .26s cubic-bezier(.2,.9,.25,1),opacity .2s;padding-bottom:env(safe-area-inset-bottom)}
+ #svpop.sheet.on{transform:none}
+ .sheet .svgrab{display:block;position:absolute;left:50%;top:5px;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:rgba(var(--W,255,255,255),.28)}
+ .sheet .svh{padding-top:14px}
+ .svt p{font-size:1.02rem}
+}
+@media (prefers-reduced-motion:reduce){#svpop,#svpop.sheet{transition:none}}
+html:is([data-theme=dawn],[data-theme=parch]) #svpop{box-shadow:0 18px 44px rgba(60,40,10,.22)}

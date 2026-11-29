@@ -105,10 +105,15 @@ for k,f,_,_ in PAGES:
     out,_ny=t87.extras(out,k,"tfu")
     out=re.sub(r'(<pre class="mermaid">)(.*?)(</pre>)',lambda m:m.group(1)+re.sub(r'<(?!br/?>)[^>]+>','',m.group(2))+m.group(3),out,flags=re.S)
     out=v2.post(out,k)
+    import v5
+    out=v5.post(out,k)
     import v4
     out=v4.shift_headings(v4.remap_refs(out),index=(k=="index"))
     open(f,"w",encoding="utf-8").write(out)
 trim.check()
+import v5
+print('scripture',v5.write_db())
+json.dump(v5.need_chapters(),open('/tmp/need.json','w'),ensure_ascii=False)
 print('bundle',v2.bundle())
 print("marks",{k:v for k,v in MKS.items() if v}); print("trim chars",CUT,sum(CUT.values()))
 own.check()
