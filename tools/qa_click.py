@@ -19,9 +19,9 @@ with sync_playwright() as p:
             tag=f'{f}@{w}'
             # TOC
             if pg.query_selector('#tocbtn'):
-                pg.click('#tocbtn'); pg.wait_for_timeout(350)
-                op=pg.evaluate("document.body.classList.contains('toc-open')||document.getElementById('toc')?.classList.contains('open')||getComputedStyle(document.getElementById('toc')).visibility!=='hidden'")
-                chk(op,f'{tag} 目录未打开'); chk(pg.evaluate(OV)<=1,f'{tag} 目录打开后横向溢出')
+                o0=pg.evaluate("TK.isOpen()"); pg.click('#tocbtn'); pg.wait_for_timeout(350); o1=pg.evaluate("TK.isOpen()")
+                if not o1: pg.click('#tocbtn'); pg.wait_for_timeout(350)
+                op=pg.evaluate("TK.isOpen()"); chk(op and o0!=o1,f'{tag} 目录开关失灵'); chk(pg.evaluate(OV)<=1,f'{tag} 目录打开后横向溢出')
                 pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
                 if pg.evaluate("document.body.classList.contains('toc-open')"): pg.click('#tocbtn',force=True); pg.wait_for_timeout(300)
             # 主题
