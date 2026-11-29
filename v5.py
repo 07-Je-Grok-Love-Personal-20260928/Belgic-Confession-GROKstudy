@@ -27,7 +27,21 @@ def strip_pageno(h):
 def legend(h):
     return re.sub(r'<div class="mklegend"([^>]*)><b class="mkl-t">🖍 笔记标记</b>(.*?)(<button type="button" class="btn ghost mktog"[^>]*>[^<]*</button>)</div>',
                   lambda m: f'<div class="mklegend mk5"{m.group(1)}><details class="mkd"><summary><b class="mkl-t">🖍 笔记标记</b><small>8 种标记 · 6 种领域色 · 5 种提示框 · 点开看图例</small></summary><div class="mkb">{m.group(2)}</div></details>{m.group(3)}</div>', h, count=1, flags=re.S)
+def mermaid_static(h):
+    import hashlib, html as HH
+    n = [0, 0]
+    def rep(m):
+        c = HH.unescape(m.group(1)); f = f"data/mermaid/{hashlib.sha1(c.encode()).hexdigest()[:12]}.svg"
+        n[0] += 1
+        if not os.path.exists(f): return m.group(0)
+        n[1] += 1
+        return f'<div class="mmd5" role="img" aria-label="流程图">{open(f, encoding="utf-8").read()}</div>'
+    h = re.sub(r'<pre class="mermaid">(.*?)</pre>', rep, h, flags=re.S)
+    if n[0] and n[0] == n[1]:
+        h = re.sub(r'<script>\(\(\)=>\{let mermaid;.*?</script>', '', h, flags=re.S)
+    return h
 def post(h, k):
+    h = mermaid_static(h)
     h = toc_cur_first(h, k)
     if k != "sources": h = strip_pageno(h)
     h = legend(h)

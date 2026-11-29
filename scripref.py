@@ -9,6 +9,7 @@ BOOKS = [("创","创世记"),("出","出埃及记"),("利","利未记"),("民","
 ("太","马太福音"),("可","马可福音"),("路","路加福音"),("约","约翰福音"),("徒","使徒行传"),("罗","罗马书"),("林前","哥林多前书"),("林后","哥林多后书"),("加","加拉太书"),("弗","以弗所书"),("腓","腓立比书"),("西","歌罗西书"),
 ("帖前","帖撒罗尼迦前书"),("帖后","帖撒罗尼迦后书"),("提前","提摩太前书"),("提后","提摩太后书"),("多","提多书"),("门","腓利门书"),("来","希伯来书"),("雅","雅各书"),("彼前","彼得前书"),("彼后","彼得后书"),
 ("约壹","约翰一书"),("约贰","约翰二书"),("约叁","约翰三书"),("犹","犹大书"),("启","启示录")]
+NCH = [50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22]
 ALIAS = {"约一":"约壹","约二":"约贰","约三":"约叁","约翰壹书":"约壹","约翰贰书":"约贰","约翰叁书":"约叁","诗篇第":"诗"}
 NAME2AB = {}
 for ab, full in BOOKS:
@@ -29,14 +30,17 @@ ONE = rf"(?:{VSPEC}|{CHSPEC})"
 # a book followed by refs; continuation with ；/; and optional repeat of chapter
 REF = re.compile(rf"(?<![A-Za-z0-9])({BK})\s*({ONE}(?:\s*(?:[;；]|[，,](?=\s*{D}\s*[:：]))\s*{ONE})*)")
 # bare chapter in parentheses like （罗9；弗1） is handled: book + digits not followed by more digits/colon, only when book len>=1 and inside （）
-BARE = re.compile(rf"(?<=[（(；;、，,\s])({BK})\s*({D}(?:\s*{DASH}\s*{D})?)(?=[）)；;、，,])")
+BARE = re.compile(rf"(?:(?<=[（(；;、，,\s>])|^)({BK})\s*({D}(?:\s*{DASH}\s*{D})?(?:\s*[、，,；;]\s*{D}(?:\s*{DASH}\s*{D})?(?![0-9:：]))*)(?=[）)；;、，,]|$)")
 # 前置词误判：例如“…书3:…”只有在前面不是汉字书名延伸时才算；用排除表
 BAD_PREV = set("全本遗证文明经册教本说情秘信典读")
 SINGLE = {"俄","门","约贰","约叁","犹"}
 SBK = "(?:" + "|".join(map(re.escape, sorted([n for n,a in NAME2AB.items() if a in SINGLE and n!="诗篇第"], key=len, reverse=True))) + ")"
 SREF = re.compile(rf"({SBK})\s*({D}(?:\s*{DASH}\s*{D})?(?:\s*{SEP_V}\s*{D}(?:\s*{DASH}\s*{D})?)*)(?![0-9:：章篇])")
 def parse_spec(ab, spec):
-    """返回 [(ab, ch, v1, ch2, v2)]；v1=None 表示整章"""
+    """返回 [(ab, ch, v1, ch2, v2)]；v1=None 表示整章；超出该书章数的视为非经文"""
+    r = _parse_spec(ab, spec); mx = NCH[ORDER[ab]]
+    return [x for x in r if 1 <= x[1] <= mx and 1 <= x[3] <= mx and (x[2] is None or 1 <= x[2] <= 176)]
+def _parse_spec(ab, spec):
     out = []
     if ab in SINGLE and not re.search(r"[:：章篇]", spec):
         spec = "1:" + spec
@@ -115,9 +119,13 @@ def _link_text(t, refs_out, page, prev=None):
     def rep2(m):
         s = m.start()
         ab = NAME2AB[m.group(1)]
-        if len(m.group(1)) == 1 and ab in ("约","可","亚","书","多","门","来","传","歌","西","加","路","得","斯","但","何","拿","哈","该","尼","拉","士","利","民","出","犹","雅"): return m.group(0)
-        rs = parse_spec(ab, m.group(2))
+        pv = t[m.start()-1] if m.start() > 0 else ""
+        if len(m.group(1)) == 1 and (pv == "" or pv not in "（(；;") and ab in ("约","可","亚","书","多","门","来","传","歌","西","加","路","得","斯","但","何","拿","哈","该","尼","拉","士","利","民","出","犹","雅"): return m.group(0)
+        rs = []
+        for piece in re.split(r"\s*[、，,；;]\s*", m.group(2)):
+            if piece: rs += parse_spec(ab, piece)
         ks = [key(r) for r in rs]
+        if not ks: return m.group(0)
         if refs_out is not None: refs_out.append((page, m.group(0), ks))
         return f'<span class="sv" role="button" tabindex="0" data-r="{"|".join(ks)}">{m.group(0)}</span>'
     # BARE only on segments not already linked

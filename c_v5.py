@@ -51,7 +51,7 @@ def scripture_map():
           f'<div class="v5stat"><div><b>{N}</b><small>处经文</small></div><div><b>{len(bk)}</b><small>卷书</small></div><div><b>{nt}</b><small>新约</small></div><div><b>{ot}</b><small>旧约</small></div></div>'
           f'<div class="v5chart reveal"><figure class="v5f1"><figcaption>引用最多的 12 卷书（金＝前二，蓝＝新约，绿＝旧约）</figcaption>{bar}</figure>'
           f'<figure class="v5f2">{donut}<figcaption>新约 {nt} · 旧约 {ot}</figcaption></figure></div>'
-          +key(f'<b>约翰福音（{jn} 处）与罗马书（{rom} 处）</b>是 BC 的两根柱子：约翰福音撑起“基督是谁”（BC 10、18–19），罗马书撑起“罪人怎样称义”（BC 14–16、22–23）。')
+          +key(f'<b>约翰福音（{jn} 处）与罗马书（{rom} 处）</b>是 BC 的两根柱子：约翰福音撑起「基督是谁」（BC 10、18–19），罗马书撑起「罪人怎样称义」（BC 14–16、22–23）。')
           +stk(["分群","经文数","最倚重的三卷书"],gr)
           +f'<h4 class="v5h">被引最多的十节经文（点一下读和合本修订版）</h4><ul class="v5top">{chips}</ul>'
           +hard("新约占多数，不等于旧约次要。BC 用新约读旧约：应许（BC 17）、律法的成全（BC 25）、割礼与洗礼（BC 34）都把旧约读成指向基督的影子。")
@@ -85,17 +85,17 @@ def film():
     player=(f'<figure class="film5 reveal" data-film aria-label="动画短片：1561–1619 六个镜头"><div class="f5screen"><svg viewBox="0 0 420 300" role="img" aria-label="动画镜头">{sc}</svg>'
             f'<div class="f5bar"><button type="button" class="f5b" data-f="prev" aria-label="上一镜">⏮</button><button type="button" class="f5b f5play" data-f="play" aria-label="播放/暂停">▶</button><button type="button" class="f5b" data-f="next" aria-label="下一镜">⏭</button><span class="f5prog"><i></i></span></div></div>'
             f'<div class="f5side"><div class="f5dots">{dots}</div><div class="f5caps" aria-live="polite">{caps}</div></div>'
-            '<figcaption>本站绘制的 SVG 动画（不联网、无视频文件）。进入视野才播放；系统开启“减少动态效果”时不自动播放。</figcaption></figure>')
-    body=('<p>六个镜头把“写—送—乱—囚—死—存”串成一条因果链。看完能说出：<span class="mk-k">为什么写</span>（抗议逼迫、表明不是叛乱者）、<span class="mk-k">付了什么代价</span>、<span class="mk-k">为什么还在</span>。</p>'
+            '<figcaption>本站绘制的 SVG 动画（不联网、无视频文件）。进入视野才播放；系统开启「减少动态效果」时不自动播放。</figcaption></figure>')
+    body=('<p>六个镜头把「写—送—乱—囚—死—存」串成一条因果链。看完能说出：<span class="mk-k">为什么写</span>（抗议逼迫、表明不是叛乱者）、<span class="mk-k">付了什么代价</span>、<span class="mk-k">为什么还在</span>。</p>'
           +player
           +mem("口诀：<b>写（1561）· 送（1562）· 乱（1566）· 囚（1567.3）· 死（1567.5.31）· 存（1619）</b>。")
-          +note("带“CCI”的句子据 CCI 导言，引号内逐字；其余为一般史料。"))
+          +note("带「CCI」的句子据 CCI 导言，引号内逐字；其余为一般史料。"))
     return L2("hs-film","2.10","动画短片：1561–1619 六个镜头",body)
 
 # ---------- 3. 地图集三对 ----------
 def atlas_more():
-    b=L2("at-storm","3.12","风暴之年：1566 圣像破坏与 1567“西班牙之路”",
-        '<p>信条请愿五年后，局势失控：1566 年夏野外讲道遍地，8 月圣像破坏风暴数周内从南到北；次年阿尔瓦公爵率军走“西班牙之路”北上镇压。德布利正死在这场镇压里（一般史料）。</p>'
+    b=L2("at-storm","3.12","风暴之年：1566 圣像破坏与 1567「西班牙之路」",
+        '<p>信条请愿五年后，局势失控：1566 年夏野外讲道遍地，8 月圣像破坏风暴数周内从南到北；次年阿尔瓦公爵率军走「西班牙之路」北上镇压。德布利正死在这场镇压里（一般史料）。</p>'
         +maps5.block_storm()
         +stk(["时间","地点","事件","与 BC 的关系"],[
           ["1566.8.10","斯滕福德","圣像破坏开始","BC 36："+Q("BC 36","在不违反圣经的一切事上顺服他们")+"——信条不认可暴乱"],
@@ -113,10 +113,10 @@ def atlas_more():
           ["马吉安","锡诺普 / 罗马","旧约的神与新约的神是两个","BC 1：独一的神；BC 4–5：新旧约同为正典"],
           ["摩尼","波斯","善恶二元，物质本恶","BC 12：父藉着道从无有中创造天地万物，恶不是另一个神"],
           ["帕克西亚","罗马","父自己受苦（父受苦论）","BC 8：三个位格真实有别"],
-          ["撒伯流","罗马","一位神轮流戴三个“面具”","BC 8–9：父、子、圣灵各有其位格与工作"],
+          ["撒伯流","罗马","一位神轮流戴三个「面具」","BC 8–9：父、子、圣灵各有其位格与工作"],
           ["萨摩斯岛的保罗","安提阿","耶稣只是被神能力充满的人","BC 10：子从永恒而生，与父同本质"],
           ["亚流","亚历山大","子是受造的","BC 10：子“非受造亦非被造”"]])
-        +key("三大信经不是改革宗外加的传统，而是 BC 9 明说“甘愿接受”的公共信仰。信经守住“神是谁”，BC 再往前写“神怎样救人”。")
+        +key("三大信经不是改革宗外加的传统，而是 BC 9 明说“甘愿接受”的公共信仰。信经守住「神是谁」，BC 再往前写「神怎样救人」。")
         +note("三大信经全文与背诵版见第十一部分。会议与人物的年代为一般史料。"))
     b+=L2("at-bibw","3.14","救恩史地理：九站走完整本圣经",
         '<p>BC 不是抽象命题，它背后是一段发生在真实地点的救恩史。九站从园子走到城，每一站都能在 BC 找到对应的条文。点经文可读和合本修订版。</p>'
