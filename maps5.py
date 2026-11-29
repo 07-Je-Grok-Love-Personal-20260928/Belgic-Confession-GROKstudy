@@ -50,7 +50,7 @@ def _pt(x,y,t,c,anchor="start",big=False):
 
 def svg_storm():
     pts=[(300,150,"8.10 斯滕福德",ORG,"end"),(470,95,"8.20 安特卫普",ORG,"start"),(392,120,"8.22 根特",ORG,"end"),(350,205,"8.23 图尔奈",RED,"end"),
-         (420,250,"瓦朗谢讷 ✝ 1567.5.31",RED,"start"),(560,45,"阿姆斯特丹",ORG,"start"),(780,420,"米兰 1567 夏",VIO,"end"),
+         (420,250,"瓦朗谢讷 ✝ 1567.5.31",RED,"start"),(600,76,"阿姆斯特丹",ORG,"start"),(780,420,"米兰 1567 夏",VIO,"end"),
          (640,370,"尚贝里",VIO,"end"),(660,310,"贝桑松",VIO,"start"),(650,250,"南锡",VIO,"start"),(610,200,"卢森堡",VIO,"start"),(470,170,"布鲁塞尔 1567.8",RED,"start")]
     g="".join(_pt(x,y,t,c,a,big=t.startswith(("瓦朗","布鲁"))) for x,y,t,c,a in pts)
     return f'''<svg class="sch s5" viewBox="0 0 860 460" role="img" aria-label="1566 圣像破坏风暴与 1567 西班牙之路示意图">
@@ -60,7 +60,7 @@ def svg_storm():
 <text x="24" y="34" class="stitle">1566–1568：风暴、镇压与战争</text>
 <text x="24" y="56" class="rg">橙＝1566 年 8 月圣像破坏风暴（数周内南北蔓延）　紫＝1567 年阿尔瓦的「西班牙之路」　红＝镇压与殉道</text>
 <circle class="s5fire" cx="300" cy="150" r="70" fill="url(#fire5)"/><circle class="s5fire d2" cx="470" cy="95" r="60" fill="url(#fire5)"/><circle class="s5fire d3" cx="350" cy="205" r="55" fill="url(#fire5)"/>
-<path class="dash s5o" d="M300,150 C330,120 360,118 392,120 S440,100 470,95 S530,60 560,45"/><path class="dash s5o delay" d="M300,150 C320,175 335,195 350,205 S400,240 420,250"/>
+<path class="dash s5o" d="M300,150 C330,120 360,118 392,120 S440,100 470,95 S560,80 600,76"/><path class="dash s5o delay" d="M300,150 C320,175 335,195 350,205 S400,240 420,250"/>
 <path class="dash s5v" d="M780,420 C720,400 670,385 640,370 S655,330 660,310 S655,270 650,250 S620,215 610,200 S520,175 470,170"/>
 <text x="700" y="455" class="sfoot" text-anchor="end">→ 1568 埃格蒙特、霍恩被斩：八十年战争爆发</text>
 {g}
@@ -92,7 +92,7 @@ def svg_coun():
 </svg>'''
 
 def svg_bibw():
-    st=[(90,330,"伊甸","创2–3 · BC 14",GREEN),(170,200,"亚拉腊","创9 · 保存之约",GREEN),(250,300,"吾珥","创12 · BC 17",GOLD),(345,390,"西奈","出20 · BC 25",ORG),
+    st=[(90,330,"伊甸","创2–3 · BC 14",GREEN),(170,200,"亚拉腊","创9 · 保存之约",GREEN),(250,300,"吾珥","创12 · BC 17",GOLD),(345,362,"西奈","出20 · BC 25",ORG),
         (440,250,"伯利恒","路2 · BC 18",RED),(520,330,"各各他","太27 · BC 21",RED),(600,230,"五旬节","徒2 · BC 27",BLUE),(690,320,"罗马","罗3 · BC 22",BLUE),(780,200,"新耶路撒冷","启21 · BC 37",CY)]
     d="M"+" ".join(f"{x},{y}" for x,y,*_ in st)
     g=f'<path d="{d}" class="dash s5path"/>'
