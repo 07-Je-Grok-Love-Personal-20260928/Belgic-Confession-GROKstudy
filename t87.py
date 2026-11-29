@@ -107,9 +107,16 @@ INIT = ('<script>try{var T=localStorage.getItem("ui.theme");if(T&&/^(night|dawn|
 THBAR = ('<div class="thbar" role="group" aria-label="主题配色"><span>🎨 主题</span>' + "".join(
     f'<button type="button" role="menuitemradio" data-theme-set="{k}" style="--sw:{c}" title="{n}"><i></i>{e}<b>{n}</b></button>' for k, e, n, c in THEMES) + '</div>')
 def switcher():
-    return ('<div id="thm"><button id="thmb" class="fab2" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="thmm" title="切换主题配色">🎨<span>主题</span></button>'
-            '<div id="thmm" role="menu" aria-label="主题配色">' + "".join(
-                f'<button type="button" role="menuitemradio" data-theme-set="{k}" style="--sw:{c}"><i>{e}</i>{n}</button>' for k, e, n, c in THEMES) + '</div></div>')
+    """v5：右下角低调的“两点”启动器 → 单行图标坞：主题色点 + 返回/前进/顶部/底部/首页。"""
+    ico = {"home": '<path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z"/>', "back": '<path d="M15 5l-7 7 7 7"/>', "fwd": '<path d="M9 5l7 7-7 7"/>',
+           "top": '<path d="M6 5h12M12 19V9M7 13l5-5 5 5"/>', "bot": '<path d="M6 19h12M12 5v10M7 11l5 5 5-5"/>'}
+    nav = [("back", "返回上一页"), ("fwd", "前进"), ("top", "回到顶部"), ("bot", "跳到底部"), ("home", "首页")]
+    return ('<div id="thm" class="dock5"><button id="thmb" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="thmm" title="主题与导航" aria-label="主题与导航"><i></i><i></i></button>'
+            '<div id="thmm" role="menu" aria-label="主题与导航">' + "".join(
+                f'<button type="button" class="dk-th" role="menuitemradio" data-theme-set="{k}" style="--sw:{c}" title="{n}" aria-label="主题：{n}"><i></i></button>' for k, e, n, c in THEMES)
+            + '<span class="dk-sep" aria-hidden="true"></span>' + "".join(
+                f'<button type="button" class="dk-nv" data-nav="{k}" title="{n}" aria-label="{n}"><svg viewBox="0 0 24 24" aria-hidden="true">{ico[k]}</svg></button>' for k, n in nav)
+            + '</div></div>')
 
 def post(h, fold=False):
     h = h.replace('<link rel="stylesheet" href="assets/styles.css', INIT + '<link rel="stylesheet" href="assets/styles.css', 1)
@@ -127,7 +134,6 @@ def post(h, fold=False):
             k = h.find('<section class="l1"')
             h = h[:k] + BAR + h[k:]
     h = h.replace('<button id="tocbtn"', switcher() + '<button id="tocbtn"', 1)
-    h = h.replace('<main id="main">', '<main id="main">' + THBAR, 1)
     return h
 
 # ===== D · 图标记忆地图 + 问答结构图 =====

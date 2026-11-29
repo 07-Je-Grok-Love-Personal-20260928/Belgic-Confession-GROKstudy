@@ -13,7 +13,7 @@ var first=ld(KO)==null;
 var items=$$('.tk-i.has',nav);
 function setOpen(li,on,save){li.classList.toggle('open',!!on);var b=li.firstChild.firstChild;if(b&&b.tagName==='BUTTON')b.setAttribute('aria-expanded',on?'true':'false');var id=sidOf(li);if(on)open[id]=1;else delete open[id];if(save!==false)persist()}
 var pt=0;function persist(){clearTimeout(pt);pt=setTimeout(function(){sv(KO,JSON.stringify(Object.keys(open)))},120)}
-items.forEach(function(li){var id=sidOf(li);var on=first?li.classList.contains('is-cur'):!!open[id];if(on){li.classList.add('open');li.firstChild.firstChild.setAttribute('aria-expanded','true')}});
+/* v5：当前部分置顶并展开，其余部分收起到一级 */items.forEach(function(li){var id=sidOf(li);var top=li.classList.contains('tk1');var on=top?li.classList.contains('is-cur'):(first?false:!!open[id]);if(top&&!on)delete open[id];if(on){li.classList.add('open');li.firstChild.firstChild.setAttribute('aria-expanded','true')}});
 if(first){var c=$('.tk1.is-cur',nav);if(c)open[sidOf(c)]=1}
 nav.addEventListener('click',function(e){
   var t=e.target.closest('.tk-tg');if(t){var li=t.closest('.tk-i');setOpen(li,!li.classList.contains('open'));e.preventDefault();return}

@@ -26,12 +26,17 @@ with sync_playwright() as p:
         rec['load']=dict(tbt=round(pg.evaluate("__lt.reduce((a,x)=>a+Math.max(0,x-50),0)")),longtasks=pg.evaluate("__lt.length"),dom=pg.evaluate("document.getElementsByTagName('*').length"),
                          dcl=round(pg.evaluate("performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd")))
         H=pg.evaluate("document.documentElement.scrollHeight")
+        cdp.send('Performance.enable')
+        def M(): return {m['name']:m['value'] for m in cdp.send('Performance.getMetrics')['metrics']}
+        m0=M()
         pg.evaluate(START)
         for i in range(3):
-            cdp.send('Input.synthesizeScrollGesture',{'x':W//2,'y':500,'yDistance':-6000,'speed':4000,'gestureSourceType':'touch' if mob else 'mouse','repeatCount':1})
-        rec['scroll_down']=st(pg.evaluate(STOP))
+            cdp.send('Input.synthesizeScrollGesture',{'x':W//2,'y':500,'yDistance':-6000,'speed':4000,'gestureSourceType':'mouse','repeatCount':1})
+        rec['scroll_down']=st(pg.evaluate(STOP)); m1=M()
+        rec['scroll_main_ms']={k:round((m1[k]-m0[k])*1000) for k in ('LayoutDuration','RecalcStyleDuration','ScriptDuration','TaskDuration')}
+        rec['scroll_main_ms']['layouts']=int(m1['LayoutCount']-m0['LayoutCount']); rec['scroll_main_ms']['styles']=int(m1['RecalcStyleCount']-m0['RecalcStyleCount'])
         pg.evaluate(START)
-        cdp.send('Input.synthesizeScrollGesture',{'x':W//2,'y':300,'yDistance':9000,'speed':5000,'gestureSourceType':'touch' if mob else 'mouse','repeatCount':1})
+        cdp.send('Input.synthesizeScrollGesture',{'x':W//2,'y':300,'yDistance':9000,'speed':5000,'gestureSourceType':'mouse','repeatCount':1})
         rec['scroll_up']=st(pg.evaluate(STOP))
         # 跳到末尾再回顶（锚点跳转）
         pg.evaluate(START); pg.evaluate("window.scrollTo(0,document.documentElement.scrollHeight)"); pg.wait_for_timeout(600); pg.evaluate("window.scrollTo(0,0)"); pg.wait_for_timeout(600)

@@ -31,3 +31,31 @@ W.addEventListener("scroll",re,{passive:true});W.addEventListener("resize",re,{p
 D.addEventListener("pointerover",e=>{if(!data&&e.target.closest&&e.target.closest(".sv"))load().catch(()=>{})},{passive:true});
 W.SV={open,close,load};
 })();
+/* v5 动画短片：进入视野才播放；可手动切镜 */
+(()=>{const D=document;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+D.querySelectorAll("[data-film]").forEach(f=>{const S=[...f.querySelectorAll(".f5s")],C=[...f.querySelectorAll(".f5c")],B=[...f.querySelectorAll(".f5d")],pb=f.querySelector(".f5play"),pi=f.querySelector(".f5prog i");let i=0,t=0,on=false,vis=false,user=false;const dur=6000;f.style.setProperty("--dur",dur+"ms");
+const go=n=>{i=(n+S.length)%S.length;[S,C,B].forEach(a=>a.forEach((e,k)=>e.classList.toggle("on",k===i)));if(pi){pi.style.animation="none";void pi.offsetWidth;pi.style.animation=""}};
+const tick=()=>{clearTimeout(t);if(on&&vis)t=setTimeout(()=>{go(i+1);tick()},dur)};
+const play=p=>{on=p;f.classList.toggle("play",p&&vis);pb.textContent=p?"⏸":"▶";tick()};
+f.addEventListener("click",e=>{const d=e.target.closest(".f5d");if(d){user=true;go(+d.dataset.i);tick();return}const b=e.target.closest("[data-f]");if(!b)return;user=true;const a=b.dataset.f;if(a==="play")play(!on);else{go(i+(a==="next"?1:-1));tick()}});
+new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis&&!on&&!user&&!RM)play(true);else{f.classList.toggle("play",on&&vis);tick()}}),{threshold:.35}).observe(f)})})();
+/* v5 图标坞导航 */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-nav]");if(!b)return;const k=b.dataset.nav,de=document.documentElement;
+ if(k==="back")history.back();else if(k==="fwd")history.forward();else if(k==="top")scrollTo({top:0,behavior:"smooth"});else if(k==="bot")scrollTo({top:de.scrollHeight,behavior:"smooth"});else if(k==="home")location.href="index.html";
+ const m=document.getElementById("thm");if(m){m.classList.remove("open");document.getElementById("thmb").setAttribute("aria-expanded","false")}});
+/* v5 性能：①屏幕外的无限循环动画暂停（Web Animations API，不触发样式重算）；②空闲时预渲染 content-visibility 区块一次，记住真实高度，消除滚动条跳动与锚点偏移 */
+(()=>{const W=window,D=document;const idle=W.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>8}),60));
+let io=null;const box=new Map();
+function scan(){if(!D.getAnimations)return;const seen=new Set();
+ for(const a of D.getAnimations()){const t=a.effect&&a.effect.target;if(!t||!a.effect.getTiming||a.effect.getTiming().iterations!==Infinity)continue;
+  const c=(t.closest&&t.closest("figure,svg,.wall,.metro,section.l3,section.l2"))||t;if(c===D.body||c===D.documentElement)continue;
+  if(!box.has(c))box.set(c,new Set());box.get(c).add(a);seen.add(c)}
+ if(!io)io=new IntersectionObserver(es=>es.forEach(e=>{const s=box.get(e.target);if(!s)return;s.forEach(a=>{try{e.isIntersecting?a.play():a.pause()}catch(x){}})}),{rootMargin:"200px"});
+ seen.forEach(c=>{io.unobserve(c);io.observe(c)})}
+W.addEventListener("load",()=>setTimeout(scan,600));
+D.addEventListener("themechange",()=>setTimeout(scan,300));
+new MutationObserver(()=>{clearTimeout(scan.t);scan.t=setTimeout(scan,500)}).observe(D.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+/* ② 预渲染：每个空闲片渲染一个区块并读一次高度；随后撤回，浏览器记住 auto 尺寸 */
+const q=[];function pre(dl){while(q.length&&dl.timeRemaining()>6){const e=q.shift();if(!e.isConnected||e.dataset.cvm)continue;e.dataset.cvm=1;const all=[e,...e.querySelectorAll("section.l3,.secd,.icm,.tw,figure,img,.ldc")];all.forEach(x=>x.classList.add("cv-on"));void e.offsetHeight;requestAnimationFrame(()=>requestAnimationFrame(()=>all.forEach(x=>x.classList.remove("cv-on"))))}if(q.length)idle(pre,{timeout:1500})}
+W.addEventListener("load",()=>setTimeout(()=>{D.querySelectorAll("main section.l2").forEach(e=>q.push(e));idle(pre,{timeout:1500})},1200));
+})();

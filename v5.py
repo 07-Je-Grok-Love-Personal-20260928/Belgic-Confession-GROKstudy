@@ -3,7 +3,34 @@
 import re, json, os, glob
 import scripref as S
 REFS = []          # (page, text, keys)
+def _li_span(h, start):
+    """从 <li 开始，找到配对的 </li> 末尾。"""
+    d = 0
+    for m in re.finditer(r'<li\b|</li>', h[start:]):
+        d += 1 if m.group(0) == '<li' else -1
+        if d == 0: return start + m.end()
+    return -1
+def toc_cur_first(h, k):
+    m = re.search(r'<li class="tk-i tk1[^"]*" data-page="%s"' % re.escape(k), h)
+    o = h.find('<ol class="tk-l1">')
+    if not m or o < 0 or m.start() < o: return h
+    e = _li_span(h, m.start())
+    li = h[m.start():e]
+    h = h[:m.start()] + h[e:]
+    o = h.find('<ol class="tk-l1">') + len('<ol class="tk-l1">')
+    return h[:o] + li + h[o:]
+PAGENO = [(r'你在手册第[\d–\-、，, ]+页的批注', '你在手册上的批注'), (r'手册第[\d–\-、，, ]+页：', '手册批注：'), (r'（你提供的 PDF，第[\d–\-]+页）', '（你提供的 PDF）'),
+          (r'（逐字，带页码）', '（逐字）'), (r'(2015 ?版)\s*第\s*\d+\s*页', r'\1'), (r'（第[\d、，,–\- ]+页）', '')]
+def strip_pageno(h):
+    for a, b in PAGENO: h = re.sub(a, b, h)
+    return h
+def legend(h):
+    return re.sub(r'<div class="mklegend"([^>]*)><b class="mkl-t">🖍 笔记标记</b>(.*?)(<button type="button" class="btn ghost mktog"[^>]*>[^<]*</button>)</div>',
+                  lambda m: f'<div class="mklegend mk5"{m.group(1)}><details class="mkd"><summary><b class="mkl-t">🖍 笔记标记</b><small>8 种标记 · 6 种领域色 · 5 种提示框 · 点开看图例</small></summary><div class="mkb">{m.group(2)}</div></details>{m.group(3)}</div>', h, count=1, flags=re.S)
 def post(h, k):
+    h = toc_cur_first(h, k)
+    if k != "sources": h = strip_pageno(h)
+    h = legend(h)
     i = h.find('<main'); j = h.rfind('</main>')
     if i < 0: return h
     S.LAST[0] = None
