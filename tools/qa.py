@@ -2,7 +2,7 @@
 用法：python3 tools/qa.py [--shots] [--nojs] [--rm] [页面...]  （file:// 打开）"""
 import sys,os,glob,json
 from playwright.sync_api import sync_playwright
-args=sys.argv[1:]; shots='--shots' in args; nojs='--nojs' in args; rm='--rm' in args; opn='--open' in args; offt='--offline-tiles' in args; tocopen='--toc' in args
+args=sys.argv[1:]; shots='--shots' in args; nojs='--nojs' in args; rm='--rm' in args; opn='--open' in args; offt='--offline-tiles' in args; tocopen='--toc' in args; popq='--pop' in args
 pages=[a for a in args if a.endswith('.html')] or sorted(glob.glob('*.html'))
 W=[int(x) for x in os.environ['W'].split(',')] if os.environ.get('W') else [320,360,390,414,768,1024,1280,1440,1920]
 JS_OVER='''()=>{
@@ -68,6 +68,9 @@ with sync_playwright() as p:
                 h=pg.evaluate('document.documentElement.scrollHeight')
                 pg.evaluate('''async(h)=>{const f=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));for(let y=0;y<h;y+=700){window.scrollTo(0,y);await f();}}''',h)  # 单次 evaluate 内滚动，免去每步往返
                 pg.evaluate('window.scrollTo(0,0)'); pg.wait_for_timeout(200)
+            pq=None
+            if popq:
+                pq=pg.evaluate('''async()=>{const a=[...document.querySelectorAll('main .sv')].filter(e=>e.getClientRects().length);if(!a.length)return 'none';const e=a[Math.floor(a.length/2)];e.scrollIntoView({block:'center',behavior:'instant'});await SV.open(e);await new Promise(r=>setTimeout(r,400));const p=document.getElementById('svpop'),r=p.getBoundingClientRect(),vw=document.documentElement.clientWidth;const o=[];if(p.hidden)o.push('未打开');if(r.left<-1||r.right>vw+1||r.top<-1||r.bottom>innerHeight+1)o.push('弹窗越界 '+[r.left,r.right,r.top,r.bottom].map(Math.round));p.querySelectorAll('*').forEach(x=>{const q=x.getBoundingClientRect();if(q.width&&(q.right>r.right+1||q.left<r.left-1))o.push('弹窗内越界 '+x.className)});if(p.scrollWidth>p.clientWidth+1)o.push('弹窗横向滚动');return o.slice(0,4).join('; ')}''')
             ov=pg.evaluate(JS_OVER); cl=pg.evaluate(JS_CLIP); vis=pg.evaluate(JS_VIS); vc=pg.evaluate(JS_VCLIP) if os.environ.get('VCLIP','1')=='1' else []
             bad=[]
             if tocopen:
@@ -77,6 +80,7 @@ with sync_playwright() as p:
             if ov['n']: bad.append(f"元素越界 {ov['n']}: {ov['over']}")
             if cl: bad.append(f"文字被裁切: {cl}")
             if vc: bad.append(f"纵向裁切: {vc}")
+            if pq and pq!='none': bad.append(f'经文弹窗: {pq}')
             if errs: bad.append(f"JS错误: {errs[:2]}")
             if (nojs or rm) and vis['hidden']: bad.append(f"不可见元素 {vis}")
             if (nojs and vis['js']) : bad.append("no-JS 却带 js 类")
@@ -87,4 +91,4 @@ with sync_playwright() as p:
             if bad: fail+=1; print(tag,f,w,bad)
             ctx.close()
     b.close()
-print('QA',('toc='+os.environ.get('TOCW','min')) if tocopen else '',('nojs' if nojs else 'rm' if rm else 'normal'),'theme='+os.environ.get('THEME','night'),'open' if opn else 'collapsed','pages',len(pages),'widths',W,'fails',fail)
+print('QA',('toc='+os.environ.get('TOCW','min')) if tocopen else '',('nojs' if nojs else 'rm' if rm else 'normal'),'theme='+os.environ.get('THEME','night'),'open' if opn else 'collapsed','pop' if popq else '','pages',len(pages),'widths',W,'fails',fail)
