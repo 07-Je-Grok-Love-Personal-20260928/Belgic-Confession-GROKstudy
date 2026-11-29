@@ -18,7 +18,7 @@ with sync_playwright() as p:
     for f in pages:
         mob=W<600
         ctx=b.new_context(viewport={'width':W,'height':844 if mob else 900},is_mobile=mob,has_touch=mob)
-        ctx.add_init_script(INIT)
+        ctx.add_init_script(INIT+os.environ.get('EXTRA',''))
         pg=ctx.new_page(); cdp=ctx.new_cdp_session(pg)
         if CPU>1: cdp.send('Emulation.setCPUThrottlingRate',{'rate':CPU})
         pg.goto(base+f,wait_until='load'); pg.wait_for_timeout(2500)

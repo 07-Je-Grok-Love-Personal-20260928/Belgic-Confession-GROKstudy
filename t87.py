@@ -208,7 +208,7 @@ def extras(h, page, site):
         if page == "hc": blk = qa_chart(h.count('class="qh qq"'), h.count('class="rf1"')) + map_hc("#ld")
         elif page == "bc": blk = map_bc("#bc-")
         elif page == "creeds": blk = map_creeds("#ap-a", "#ni-a", "#at-g")
-        elif page == "memory": blk = map_creeds("apostles.html#apx-", "nicene.html#nix-", "athanasian.html#atx-") + map_hc("hc.html#ld")
+        elif page == "memory": blk = map_creeds("apostles.html#apx-", "nicene.html#nix-", "athanasian.html#atx-") + map_hc("hct.html#ld")
     if blk:
         k = h.find('<section class="l2', h.find('<main'))
         h = h[:k] + blk + h[k:]

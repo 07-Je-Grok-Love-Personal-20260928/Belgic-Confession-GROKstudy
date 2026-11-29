@@ -76,7 +76,7 @@ def titles_l2():
     # 52 主日
     x=ring("hc")+'<p>标题与第二部分 2.8、原文库第七部分使用<b>同一份</b>52 个主日标题；点标题跳到对应讲解，右侧勾选“已背熟”会让罗盘上的弧段变亮。口诀＝每个主日三个关键词。</p>'
     for part,lab,lo,hi in PART_RANGE:
-        items="".join(mi(f"hc{n}",PC[part],f"hc.html#hd-ld{n}",f"主日{n}",HC52[n][0],f"问{HCRANGE[n][0]}–{HCRANGE[n][1]} · {HC52[n][2]}").replace('<div class="mi','<div id="mm-ld%d" class="mi'%n,1) for n in range(lo,hi+1))
+        items="".join(mi(f"hc{n}",PC[part],f"hct.html#ld{n}",f"主日{n}",HC52[n][0],f"问{HCRANGE[n][0]}–{HCRANGE[n][1]} · {HC52[n][2]}").replace('<div class="mi','<div id="mm-ld%d" class="mi'%n,1) for n in range(lo,hi+1))
         x+=L3(f"mm-p{PC[part]}",f"{lab}（主日{lo}"+(f"–{hi}" if hi!=lo else "")+"）",f'<div class="mst">{items}</div>',"list",cls="mmg")
     out+=L2("mem-52","11.2","52 主日标题速记（可勾选“已背熟”）",x)
     # BC 37
@@ -118,7 +118,7 @@ def core_l2():
     x=('<p>每个主日、每条信条、每项教义和每个信经条目各配一组：<b>🎯 核心一句</b>（抓住本质）、<b>🧠 记忆钩</b>（口诀、数字、前后对比）、（“为何重要”在各深读页）。本站学习用语，非 CCI 原文；编号可点回深读页。</p>'
        +'<div class="legend"><span class="cwk k1">🎯 核心</span><span class="cwk k2">🧠 记忆钩</span></div>')
     for k,lab,lo,hi in PART_RANGE:
-        rows=[(f"主日{n}",HC52[n][0],HC_CORE[n],f"hc.html#hd-ld{n}") for n in range(lo,hi+1)]
+        rows=[(f"主日{n}",HC52[n][0],HC_CORE[n],f"hct.html#ld{n}") for n in range(lo,hi+1)]
         x+=L3(f"mr-hc{PC[k]}",f"HC 核心速记 · {lab}（主日{lo}"+(f"–{hi}" if hi!=lo else "")+"）",core_tbl(rows,why=False),"list",cls="mmg")
     for g,lab,col,lo,hi,ico in BC_GROUPS:
         rows=[(f"第{n}条",BC37[n][0],BC_CORE[n],f"bc.html#bx-{n}") for n in range(lo,hi+1)]

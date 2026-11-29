@@ -52,10 +52,13 @@ function scan(){if(!D.getAnimations)return;const seen=new Set();
   if(!box.has(c))box.set(c,new Set());box.get(c).add(a);seen.add(c)}
  if(!io)io=new IntersectionObserver(es=>es.forEach(e=>{const s=box.get(e.target);if(!s)return;s.forEach(a=>{try{e.isIntersecting?a.play():a.pause()}catch(x){}})}),{rootMargin:"200px"});
  seen.forEach(c=>{io.unobserve(c);io.observe(c)})}
-W.addEventListener("load",()=>setTimeout(scan,600));
+if(!W.__nopause)W.addEventListener("load",()=>setTimeout(()=>idle(scan),1500));
 D.addEventListener("themechange",()=>setTimeout(scan,300));
 new MutationObserver(()=>{clearTimeout(scan.t);scan.t=setTimeout(scan,500)}).observe(D.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 /* ② 预渲染：每个空闲片渲染一个区块并读一次高度；随后撤回，浏览器记住 auto 尺寸 */
-const q=[];function pre(dl){while(q.length&&dl.timeRemaining()>6){const e=q.shift();if(!e.isConnected||e.dataset.cvm)continue;e.dataset.cvm=1;const all=[e,...e.querySelectorAll("section.l3,.secd,.icm,.tw,figure,img,.ldc")];all.forEach(x=>x.classList.add("cv-on"));void e.offsetHeight;requestAnimationFrame(()=>requestAnimationFrame(()=>all.forEach(x=>x.classList.remove("cv-on"))))}if(q.length)idle(pre,{timeout:1500})}
-W.addEventListener("load",()=>setTimeout(()=>{D.querySelectorAll("main section.l2").forEach(e=>q.push(e));idle(pre,{timeout:1500})},1200));
+let lastS=0;W.addEventListener("scroll",()=>{lastS=performance.now()},{passive:true});
+const q=[];function pre(dl){if(performance.now()-lastS<1500){setTimeout(()=>idle(pre),1600);return}
+ while(q.length&&dl.timeRemaining()>8){const e=q.shift();if(!e.isConnected||e.dataset.cvm)continue;e.dataset.cvm=1;const P=e.parentElement&&e.parentElement.closest("section.l2");const all=[e,...e.querySelectorAll(".secd,.icm,.tw,figure,img,.ldc")];if(P&&P!==e)all.push(P);all.forEach(x=>x.classList.add("cv-on"));void e.offsetHeight;requestAnimationFrame(()=>requestAnimationFrame(()=>all.forEach(x=>x.classList.remove("cv-on"))));break}
+ if(q.length)idle(pre)}
+if(!W.__nopre)W.addEventListener("load",()=>setTimeout(()=>{D.querySelectorAll("main section.l2").forEach(e=>{const l3=e.querySelectorAll(":scope section.l3");if(l3.length)l3.forEach(x=>q.push(x));else q.push(e)});idle(pre)},2500));
 })();
