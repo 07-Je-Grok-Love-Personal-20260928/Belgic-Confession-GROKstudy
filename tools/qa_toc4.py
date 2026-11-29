@@ -46,7 +46,7 @@ with sync_playwright() as p:
             pg.keyboard.press('Home'); ok(W(pg)==lo,T+' Home=最窄'); pg.keyboard.press('End'); ok(W(pg)==hi,T+' End=最宽')
             pg.dblclick('#tocgrip'); pg.wait_for_timeout(200); ok(pg.evaluate("localStorage.getItem('tk4.w')") is None,T+' 双击复位')
             # 折叠
-            li=pg.query_selector('#toc .tk-i.has:not(.open)')
+            li=pg.query_selector('#toc .tk1.is-cur .tk-i.has:not(.open)')  # v5：非当前部分刷新后按设计收起到一级，故只测当前部分内的记忆
             if li:
                 sid=li.evaluate("l=>l.firstChild.lastChild.dataset.s"); li.query_selector('.tk-tg').click(); pg.wait_for_timeout(200)
                 ok(li.evaluate("l=>l.classList.contains('open')&&getComputedStyle(l.querySelector('ol')).display!=='none'"),T+' 点开一级/二级')
