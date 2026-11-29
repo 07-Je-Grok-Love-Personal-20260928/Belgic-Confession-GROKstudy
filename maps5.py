@@ -102,8 +102,8 @@ def svg_bibw():
     acts=[(40,"创造",GREEN),(225,"堕落与应许",GOLD),(420,"救赎",RED),(640,"圣灵与教会",BLUE),(760,"成全",CY)]
     a="".join(f'<g class="s5act" style="--c:{c}"><rect x="{x}" y="72" width="{len(t)*15+24}" height="26" rx="13"/><text x="{x+12}" y="90">{t}</text></g>' for x,t,c in acts)
     return f'''<svg class="sch s5" viewBox="0 0 860 460" role="img" aria-label="救恩史地理示意图：从伊甸到新耶路撒冷">
-<defs><linearGradient id="gb5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10243a"/><stop offset="1" stop-color="#2a1d12"/></linearGradient></defs>
-<rect width="860" height="460" rx="18" fill="url(#gb5)"/>
+<defs><linearGradient id="gb5s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10243a"/><stop offset="1" stop-color="#2a1d12"/></linearGradient></defs>
+<rect width="860" height="460" rx="18" fill="url(#gb5s)"/>
 <text x="24" y="34" class="stitle">救恩史地理：九站走完整本圣经</text>
 <text x="24" y="56" class="rg">从园子（伊甸）到城（新耶路撒冷）：每一站对应 BC 的一条</text>
 {a}{g}

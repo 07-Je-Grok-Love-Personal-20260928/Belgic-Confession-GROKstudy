@@ -1,6 +1,6 @@
 import re,glob,os,sys
 pages={f:open(f,encoding='utf-8').read() for f in glob.glob('*.html')}
-ids={f:set(re.findall(r'\bid="([^"]+)"',h)) for f,h in pages.items()}
+ids={f:set(re.findall(r'(?<![-\w])id="([^"]+)"',h)) for f,h in pages.items()}
 bad=0;n=0
 for f,h in pages.items():
     for m in re.finditer(r'href="([^"]+)"',h):
@@ -16,6 +16,6 @@ for f,h in pages.items():
         if frag and frag not in ids[file]: print('missing id',f,u); bad+=1
     # toc direct child of body
     if not re.search(r'<body[^>]*>\s*<div id="prog"></div><nav id="toc"',h): print('toc not direct child',f); bad+=1
-    dup=[i for i in ids[f] if len(re.findall(r'\bid="%s"'%re.escape(i),h))>1]
+    dup=[i for i in ids[f] if len(re.findall(r'(?<![-\w])id="%s"'%re.escape(i),h))>1]
     if dup: print('dup ids',f,dup[:5]); bad+=1
 print('links checked',n,'bad',bad)
