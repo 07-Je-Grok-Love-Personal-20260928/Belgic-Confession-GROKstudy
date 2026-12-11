@@ -62,3 +62,12 @@ const q=[];function pre(dl){if(performance.now()-lastS<1500){setTimeout(()=>idle
  if(q.length)idle(pre)}
 if(!W.__nopre)W.addEventListener("load",()=>setTimeout(()=>{D.querySelectorAll("main section.l2").forEach(e=>{const l3=e.querySelectorAll(":scope section.l3");if(l3.length)l3.forEach(x=>q.push(x));else q.push(e)});idle(pre)},2500));
 })();
+/* v5.1：向下滚动时把右下角浮动按钮（两点启动器、目录按钮）滑出屏幕；停止滚动或向上滚动时恢复 */
+(()=>{const H=document.documentElement;let last=scrollY,idle=0,raf=0;
+const show=()=>{clearTimeout(idle);H.classList.remove("fk-hide")};
+addEventListener("scroll",()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const y=scrollY,dy=y-last;last=y;
+ if(dy>6&&y>240){const t=document.getElementById("thm");if(!(t&&t.classList.contains("open")))H.classList.add("fk-hide")}
+ else if(dy<-4)show();
+ clearTimeout(idle);idle=setTimeout(show,700)})},{passive:true});
+document.addEventListener("focusin",e=>{if(e.target.closest&&e.target.closest("#thm,#tocbtn,.fab"))show()});
+})();

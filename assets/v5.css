@@ -264,3 +264,21 @@ html:is([data-theme=dawn],[data-theme=parch]) #svpop{box-shadow:0 18px 44px rgba
  main ul.v5top:not(.x):not(.y):not(.z):not(.w):not(.v):not(.u):not(.t){padding-left:0!important}
  main ul.v5top li{padding-left:4px!important}
 }
+/* ===== v5.1：滚动时收起右下角浮动按钮，避免遮住文字 ===== */
+#thm.dock5,#tocbtn,.fab{transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
+html.fk-hide #thm.dock5:not(.open),html.fk-hide #thm.dock5:not(.open) #thmb,html.fk-hide #tocbtn,html.fk-hide .fab{opacity:0!important;transform:translateX(70px);pointer-events:none!important}
+@media (prefers-reduced-motion:reduce){#thm.dock5,#tocbtn,.fab{transition:opacity .15s}}
+/* ===== v5.1：配色更活泼（柔和的多色光晕 + 彩色分组标题），强调标记在六套主题下都可读 ===== */
+body{--bgimg:radial-gradient(1100px 650px at 85% -12%,rgba(79,209,197,.24) 0,transparent 60%),radial-gradient(1000px 640px at -12% 30%,rgba(167,139,250,.26) 0,transparent 58%),radial-gradient(900px 600px at 60% 110%,rgba(242,139,168,.18) 0,transparent 60%),radial-gradient(800px 520px at 30% 60%,rgba(242,201,76,.08) 0,transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2) 50%,var(--bg))}
+html[data-theme=jade] body{--bgimg:radial-gradient(1100px 700px at 85% -10%,#0f5a50 0,transparent 60%),radial-gradient(900px 600px at -10% 45%,#2a5236 0,transparent 55%),radial-gradient(800px 500px at 70% 100%,rgba(242,201,76,.10) 0,transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2) 50%,var(--bg))}
+html[data-theme=grape] body{--bgimg:radial-gradient(1100px 700px at 85% -10%,#4a2790 0,transparent 60%),radial-gradient(900px 600px at -10% 45%,#63205c 0,transparent 55%),radial-gradient(800px 500px at 70% 100%,rgba(127,214,194,.12) 0,transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2) 50%,var(--bg))}
+html[data-theme=ocean] body{--bgimg:radial-gradient(1100px 700px at 85% -10%,#0d5c8f 0,transparent 60%),radial-gradient(900px 600px at -10% 45%,#0f4d66 0,transparent 55%),radial-gradient(800px 500px at 70% 100%,rgba(95,211,176,.14) 0,transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2) 50%,var(--bg))}
+html[data-theme=dawn] body{--bgimg:radial-gradient(1100px 700px at 85% -10%,#ffd9a3 0,transparent 60%),radial-gradient(900px 600px at -10% 45%,#d4ecd8 0,transparent 55%),radial-gradient(800px 500px at 70% 100%,rgba(199,160,255,.18) 0,transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2) 50%,var(--bg))}
+html[data-theme=parch] body{--bgimg:radial-gradient(1100px 700px at 85% -10%,#f0c98a 0,transparent 60%),radial-gradient(900px 600px at -10% 45%,#d6dfb4 0,transparent 55%),radial-gradient(800px 500px at 70% 100%,rgba(224,122,95,.14) 0,transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2) 50%,var(--bg))}
+main section.l2{border-top:3px solid transparent;border-image:linear-gradient(90deg,var(--gold),var(--teal,#4fd1c5) 40%,var(--violet,#b49cff) 75%,transparent) 1;border-image-slice:1 0 0 0}
+main .l2>h3>.n,main h3.l2h>.n{background:linear-gradient(135deg,var(--gold),color-mix(in srgb,var(--gold) 55%,var(--coral,#ff8f7e)))}
+html:is([data-theme=dawn],[data-theme=parch]){--c-w:#9a4a00;--c-vs:#1a5499}
+html:is([data-theme=dawn],[data-theme=parch]) .f5c b[style]{color:color-mix(in srgb,currentColor 55%,#140d02)!important}
+html:is([data-theme=dawn],[data-theme=parch]) .f5c b[style] .mk-d{color:inherit}
+html:not([data-theme=dawn]):not([data-theme=parch]) .f5c b[style]{color:color-mix(in srgb,currentColor 70%,#ffffff)!important}
+html:not([data-theme=dawn]):not([data-theme=parch]) .f5c b[style] .mk-d{color:inherit}
