@@ -412,7 +412,10 @@ function scan(){if(!D.getAnimations)return;const seen=new Set();
   if(!box.has(c))box.set(c,new Set());box.get(c).add(a);seen.add(c)}
  if(!io)io=new IntersectionObserver(es=>es.forEach(e=>{const s=box.get(e.target);if(!s)return;s.forEach(a=>{try{e.isIntersecting?a.play():a.pause()}catch(x){}})}),{rootMargin:"200px"});
  seen.forEach(c=>{io.unobserve(c);io.observe(c)})}
-if(!W.__nopause)W.addEventListener("load",()=>setTimeout(()=>idle(scan),1500));
+/* v5.1：动画（尤其 SVG 示意图里的）往往在 load 之后才建立，单次扫描会漏掉；改为多次补扫 + 动画开始事件触发的合并扫描 */
+if(!W.__nopause){const rs=()=>idle(scan);W.addEventListener("load",()=>{setTimeout(rs,1500);[3500,6500,10000].forEach(t=>setTimeout(rs,t))});
+ let at=0;D.addEventListener("animationstart",()=>{if(at)return;at=setTimeout(()=>{at=0;rs()},400)},{passive:true});
+ let st=0;W.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(rs,900)},{passive:true});}
 D.addEventListener("themechange",()=>setTimeout(scan,300));
 new MutationObserver(()=>{clearTimeout(scan.t);scan.t=setTimeout(scan,500)}).observe(D.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 /* ② 预渲染：每个空闲片渲染一个区块并读一次高度；随后撤回，浏览器记住 auto 尺寸 */
