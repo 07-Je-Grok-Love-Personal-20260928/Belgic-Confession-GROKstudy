@@ -1,8 +1,9 @@
 """检查 SVG 地图/示意图中文字标签是否互相重叠（getBBox，用户坐标系）。"""
 import sys,os
 from playwright.sync_api import sync_playwright
-JS='''()=>{const res=[];document.querySelectorAll('figure svg').forEach((svg,si)=>{
- const ts=[...svg.querySelectorAll('text')].map(t=>{const b=t.getBBox();return {x0:b.x,y0:b.y,x1:b.x+b.width,y1:b.y+b.height,s:t.textContent.slice(0,14)}});
+JS='''()=>{const res=[];const units=[];document.querySelectorAll('figure svg').forEach(svg=>{const sc=[...svg.querySelectorAll('.f5s')];if(sc.length){const shared=[...svg.querySelectorAll('text')].filter(t=>!t.closest('.f5s'));sc.forEach((g,k)=>units.push([svg,[...g.querySelectorAll('text'),...shared],'scene'+k]))}else units.push([svg,[...svg.querySelectorAll('text')],''])});
+ units.forEach(([svg,texts,tag],si)=>{
+ const ts=texts.map(t=>{const b=t.getBBox();return {x0:b.x,y0:b.y,x1:b.x+b.width,y1:b.y+b.height,s:t.textContent.slice(0,14)}});
  const vb=svg.viewBox.baseVal;
  for(let i=0;i<ts.length;i++){const a=ts[i];
    if(a.x0<-1||a.x1>vb.width+1||a.y0<-1||a.y1>vb.height+1) res.push(['越界',si,a.s]);
