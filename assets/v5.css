@@ -194,3 +194,73 @@ html:is([data-theme=dawn],[data-theme=parch]) #svpop{box-shadow:0 18px 44px rgba
  main .mbr ul,main .cm ul{padding-left:16px!important}
 }
 @media (max-width:640px){main div.rart.rart{grid-template-columns:1fr!important}main ul.rls.rls{padding-left:0!important}}
+/* ===== v5.1：手机贴边 ≤12px ===== */
+@media (max-width:640px){
+ main#main{padding-left:max(2px,env(safe-area-inset-left))!important;padding-right:max(2px,env(safe-area-inset-right))!important}
+ main section.l2{padding-left:2px!important;padding-right:2px!important}
+ main section.l3.l3.l3{padding-left:3px!important;padding-right:2px!important;border-left-width:2px!important}
+ main :is(.card,.call,.fc,.pc4,.hq>div,.secb,.vg,.ex.box,.mm-b,.cmp>*,.angs>*,.flip .ff,.flip .fb,.ldc>div,.kha>*,.rfd,.tri,.step,.st,.fs,.progbox,.mklegend,.pagecore,.secbar,.rxbar,.trio>*,.v5chart figure,.film5){padding-left:5px!important;padding-right:5px!important}
+ main div.fc.fc.fc.fc{padding-left:4px!important;padding-right:4px!important}
+ main div.mbr.mbr,main div.cm.cm,main div.qq.qq,main li.sl-st.sl-st,main div.act.act,main div.pp.pp{padding-left:5px!important;padding-right:5px!important}
+ main div.rart.rart{padding:4px 3px!important;gap:4px!important}
+ main .rls.rls li{padding-left:2px!important;padding-right:2px!important}
+ main :is(ul,ol):not(.tk-l1):not(.tk-l2):not(.tk-l3):not(.rls):not(.tl){padding-left:15px!important}
+ main .mbr ul,main .cm ul,main .mm-b ul{padding-left:14px!important}
+ main ol.tl.tl{padding-left:9px!important}
+ main ol.tl.tl li::before{left:-15px!important;width:11px!important;height:11px!important}
+ main details.hq>summary,main details.secd>summary,main details.rfx>summary,main details.fmore>summary{padding-left:5px!important;padding-right:5px!important}
+ main .l1h{padding-left:6px!important;padding-right:6px!important;gap:8px!important}
+ main .l1h .ico{font-size:1.9rem!important}
+ main .pp .pa{width:34px!important;height:34px!important;font-size:1rem!important}
+ main .pp{gap:7px!important}
+}
+@media (max-width:640px){
+ main p.core1.core1{padding-left:6px!important;padding-right:6px!important}
+ main div.gintro.gintro,main div.boxq.boxq,main div.my.my,main div.mnem.mnem,main div.wmc.wmc,main div.sline.sline{padding-left:4px!important;padding-right:4px!important}
+ main ol.sl-steps.sl-steps{padding-left:0!important;margin-left:0!important}
+ main :is(ul,ol):not(.tk-l1):not(.tk-l2):not(.tk-l3):not(.rls):not(.tl):not(.sl-steps){padding-left:13px!important}
+ main .mbr ul,main .cm ul,main .mm-b ul{padding-left:13px!important}
+ main ul.v5top.v5top li{padding-left:5px!important;padding-right:5px!important}
+}
+@media (max-width:640px){
+ main#main{padding-left:max(0px,env(safe-area-inset-left))!important;padding-right:max(0px,env(safe-area-inset-right))!important}
+ main section.l2{margin-left:0!important;margin-right:0!important;padding-left:2px!important;padding-right:2px!important}
+ main :is(.card,.vcard,.call,.fc,.pc4,.hq>div,.secb,.vg,.ex.box,.mm-b,.cmp>*,.angs>*,.flip .ff,.flip .fb,.ldc>div,.kha>*,.rfd,.tri,.step,.st,.fs,.progbox,.mklegend,.pagecore,.secbar,.rxbar,.trio>*,.v5chart figure,.film5,div.mbr,div.cm,div.qq,li.sl-st,div.act,div.pp,div.fc){padding-left:3px!important;padding-right:3px!important}
+ main p.ex.qa.qa.qa,main p.qa.qa.qa{padding-left:4px!important;padding-right:4px!important;border-left-width:2px!important}
+ main p.qa::before,main h4.qh.qq::before{margin-right:5px!important;width:20px!important;height:20px!important;line-height:20px!important}
+ main :is(ul,ol):not(.tk-l1):not(.tk-l2):not(.tk-l3):not(.rls):not(.tl):not(.sl-steps){padding-left:14px!important}
+ main ul.v5top.v5top{padding-left:0!important}
+ main .mbr ul,main .cm ul,main .mm-b ul{padding-left:14px!important}
+}
+@media (max-width:640px){
+ main div.mbr.mbr.mbr,main div.cm.cm.cm,main li.sl-st.sl-st.sl-st,main div.pp.pp.pp,main div.qq.qq.qq{padding-left:3px!important;padding-right:3px!important}
+ main .mbr ul.ul,main .mbr ul,main .cm ul,main .mm-b ul,main ul.refs.refs{padding-left:12px!important}
+ main ol.cloze.cloze{padding-left:1.1em!important}
+ main .mmap .mm-b,main div.mm-b.mm-b{padding-left:3px!important}
+}
+@media (max-width:640px){
+ main :is(ul,ol):not(.tk-l1):not(.tk-l2):not(.tk-l3):not(.rls):not(.tl):not(.sl-steps){padding-left:12px!important}
+ main .mbr ul,main .cm ul,main .mm-b ul,main ul.refs.refs,main ol.cloze.cloze{padding-left:11px!important}
+ main ol.sl-steps.sl-steps.sl-steps{padding-left:2px!important;margin-left:0!important;border-left-width:2px!important}
+ main div.mmap.mmap{display:block!important}
+ main .mmap .mm-b.mm-b{margin-left:0!important}
+}
+@media (max-width:640px){
+ main .mbr ul,main .cm ul,main .mm-b ul,main ul.refs.refs{padding-left:9px!important}
+}
+@media (max-width:640px){
+ main .mbr ul:not(.x):not(.y),main .cm ul:not(.x):not(.y),main .mm-b ul:not(.x):not(.y),main ul.refs.refs:not(.x){padding-left:9px!important}
+}
+@media (max-width:640px){
+ main ul.mbrx, main :is(ul,ol).mbrx{}
+ main .mbr ul:not(.x):not(.y):not(.z):not(.w),main .cm ul:not(.x):not(.y):not(.z):not(.w),main .mm-b ul:not(.x):not(.y):not(.z):not(.w),main ul.refs:not(.x):not(.y):not(.z):not(.w),main ol.cloze:not(.x):not(.y):not(.z):not(.w){padding-left:9px!important}
+ main ol.sl-steps:not(.x):not(.y):not(.z):not(.w):not(.v):not(.u):not(.t){padding-left:2px!important;margin-left:0!important;border-left-width:2px!important}
+}
+@media (max-width:640px){
+ main .mbr ul:not(.x):not(.y):not(.z):not(.w):not(.v):not(.u),main .cm ul:not(.x):not(.y):not(.z):not(.w):not(.v):not(.u),main .mm-b ul:not(.x):not(.y):not(.z):not(.w):not(.v):not(.u),main ul.refs:not(.x):not(.y):not(.z):not(.w):not(.v):not(.u),main ol.cloze:not(.x):not(.y):not(.z):not(.w):not(.v):not(.u){padding-left:9px!important}
+}
+@media (max-width:640px){
+ main section.l3 .mbr ul:not(.x):not(.y):not(.z):not(.w):not(.v):not(.u),main section.l3 .cm ul:not(.x):not(.y):not(.z):not(.w):not(.v):not(.u){padding-left:4px!important}
+ main ul.v5top:not(.x):not(.y):not(.z):not(.w):not(.v):not(.u):not(.t){padding-left:0!important}
+ main ul.v5top li{padding-left:4px!important}
+}
