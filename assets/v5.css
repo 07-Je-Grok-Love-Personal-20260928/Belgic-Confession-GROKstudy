@@ -282,3 +282,6 @@ html:is([data-theme=dawn],[data-theme=parch]) .f5c b[style]{color:color-mix(in s
 html:is([data-theme=dawn],[data-theme=parch]) .f5c b[style] .mk-d{color:inherit}
 html:not([data-theme=dawn]):not([data-theme=parch]) .f5c b[style]{color:color-mix(in srgb,currentColor 70%,#ffffff)!important}
 html:not([data-theme=dawn]):not([data-theme=parch]) .f5c b[style] .mk-d{color:inherit}
+/* v5.1：窄屏二级标题允许在任意字符处换行，避免长标题撑宽页面 */
+@media (max-width:640px){main section.l2>h2,main section.l2>h3,main .l3h{overflow-wrap:anywhere}}
+@media (max-width:640px){main section.l2>h2{display:block!important}main section.l2>h2>.n,main section.l2>h2>.te{margin-right:.35em}}
