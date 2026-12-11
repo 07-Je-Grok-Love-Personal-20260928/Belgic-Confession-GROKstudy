@@ -1,6 +1,6 @@
-# belgic-confession-20261129-v5-GROKstudy
+# belgic-confession-20261211-v5.1-GROKstudy
 
-**《比利时信条》（Belgic Confession, 1561）· 欧陆改革宗深读**：简体中文多页学习站，页脚版本号为 `v20261129-5`（v5.0.0）。
+**《比利时信条》（Belgic Confession, 1561）· 欧陆改革宗深读**：简体中文多页学习站，页脚版本号为 `v20261211-5.1`（v5.1.0）。
 
 站点从整本圣经与圣约的大图景讲起，然后讲历史、地理与文化（并配地图集），再把 37 条逐条展开。之后是专题深析、三项联合信条比较、威斯敏斯特对照，以及 BC / HC / Dort 与三大信经的原文背诵版、记忆自测。
 
@@ -8,17 +8,20 @@
 >
 > **经文规则**：经文弹窗只用《圣经和合本修订版》（2010，上帝版，© 香港圣经公会），文字取自信望爱站 FHL（版本代号 rcuv），随站离线打包。不另造经文，也不以旧和合本替代。
 
-## 在线地址（当前 v5.0.0）
+## 在线地址（当前 v5.1.0）
 
 | 部署 | 地址 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/Belgic-Confession-GROKstudy/ |
-| Surge | https://belgic-confession-20261129-v5-grokstudy.surge.sh/ |
-| Netlify | https://belgic-confession-20261129-v5-grokstudy.netlify.app/ |
+| Surge | https://belgic-confession-20261211-v5.1-grokstudy.surge.sh/ |
+| Netlify | https://belgic-confession-20261211-v5-1-grokstudy.netlify.app/ |
 | 代码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/Belgic-Confession-GROKstudy |
+
+Netlify 站点名不能包含“.”，所以 Netlify 地址里写作 `v5-1`，内容与其他两处相同，都是 v5.1.0。
 
 较早版本仍保留为还原点（旧站全部保持在线）：
 
+- v5.0.0：[发布](https://github.com/07-Je-Grok-Love-Personal-20260928/Belgic-Confession-GROKstudy/releases/tag/v5.0.0) · https://belgic-confession-20261129-v5-grokstudy.surge.sh/ · https://belgic-confession-20261129-v5-grokstudy.netlify.app/
 - v4.0.0：[发布](https://github.com/07-Je-Grok-Love-Personal-20260928/Belgic-Confession-GROKstudy/releases/tag/v4.0.0) · https://belgic-confession-20261114-v4-grokstudy.surge.sh/ · https://belgic-confession-20261114-v4-grokstudy.netlify.app/
 - v3.1.0：[标签](https://github.com/07-Je-Grok-Love-Personal-20260928/Belgic-Confession-GROKstudy/releases/tag/v3.1.0) · https://belgic-confession-20261114-v3-grokstudy.surge.sh/ · https://belgic-confession-20261114-v3-grokstudy.netlify.app/
 - v3.0.0：[标签](https://github.com/07-Je-Grok-Love-Personal-20260928/Belgic-Confession-GROKstudy/releases/tag/v3.0.0) · 地址与 v3.1.0 相同
@@ -26,6 +29,18 @@
 - v1.0.0：[标签](https://github.com/07-Je-Grok-Love-Personal-20260928/Belgic-Confession-GROKstudy/releases/tag/v1.0.0) · https://belgic-confession-20261023-v1-grokstudy.surge.sh/ · https://belgic-confession-20261023-v1-grokstudy.netlify.app/
 
 命名规则：仓库名只用主题（`Belgic-Confession-GROKstudy`）；Surge / Netlify 的域名用“主题-日期-版本-grokstudy”。
+
+## v5.1.0 说明（2026-12-11 09:38，太平洋时间 PST）
+
+**1. 手机贴边。** 390px 宽时，正文离屏幕边缘的中位数：v5.0 为 9–28px，v5.1 降到 2–12px。bc、creedsx、memory 里嵌套卡片中的文字也在 12px 以内。人物卡的文字排在头像右侧，部分标题的导语排在大图标右侧，这两处是版式本身的缩进，不算内边距。
+
+**2. 浮动按钮不再遮字。** 在手机上向下滚动时，右下角的两点主题启动器和目录按钮会滑出屏幕；停止滚动约 0.7 秒或向上滚动时再出现。
+
+**3. 配色与强调标记。** 背景加入更丰富但柔和的多色光晕；二级小节顶部加彩色渐变线，编号徽章改为渐变。修正了浅色主题（晨曦、羊皮纸）下“误读”标记和经文出处颜色偏浅的问题，也修正了动画短片字幕年份在深浅主题下对比不足的问题。现在 6 套主题下，各类强调标记的最低对比度都不低于 5.3:1。
+
+**4. 流畅度。** 找到并修复了一个问题：SVG 示意图里的循环动画是在页面加载之后才建立的，原来只扫描一次，所以没能暂停屏幕外的动画。现在会补扫几次，并在动画开始或滚动停止后再次扫描。atlas 页 50 个循环动画中，屏幕外的现已暂停。
+
+**5. 检查工具与修正。** 示意图标签重叠检查改为逐个镜头检查动画短片，结果为 0。修复了 360px 宽时 creedsx、topics 页的横向溢出：二级标题用 flex 排版，完全渲染时长标题不换行。
 
 ## v5.0.0 说明（2026-11-29 17:51，上海时间）
 
@@ -187,6 +202,7 @@ W=390 CPU=4 OUT=p.json python3 tools/perf5.py . bc.html  # v5 滚动帧率
 
 | 版本 | 日期（UTC+8） | 说明 |
 |---|---|---|
+| v5.1.0 | 2026-12-11 09:38（太平洋） | 手机贴边 ≤12px；滚动时收起浮动按钮；配色更活泼，强调标记六主题对比度 ≥5.3:1；修复屏幕外动画未暂停；360px 标题溢出修复；短片逐镜头重叠检查。地址：[Pages](https://07-je-grok-love-personal-20260928.github.io/Belgic-Confession-GROKstudy/) · [Surge](https://belgic-confession-20261211-v5.1-grokstudy.surge.sh/) · [Netlify](https://belgic-confession-20261211-v5-1-grokstudy.netlify.app/) · [发布 v5.1.0](https://github.com/07-Je-Grok-Love-Personal-20260928/Belgic-Confession-GROKstudy/releases/tag/v5.1.0) |
 | v5.0.0 | 2026-11-29 17:51（上海） | 全站经文弹窗（和合本修订版 2010，2969 处）；三组新地图（共十三组）、经文版图、动画短片、钥节速记；流程图预渲染；两点主题启动器与导航坞；手机贴边。地址：[Pages](https://07-je-grok-love-personal-20260928.github.io/Belgic-Confession-GROKstudy/) · [Surge](https://belgic-confession-20261129-v5-grokstudy.surge.sh/) · [Netlify](https://belgic-confession-20261129-v5-grokstudy.netlify.app/) · [发布 v5.0.0](https://github.com/07-Je-Grok-Love-Personal-20260928/Belgic-Confession-GROKstudy/releases/tag/v5.0.0) |
 | v4.0.0 | 2026-11-14 16:58 | 三级可拖宽目录；全站 1–13 部分对齐；三组新地图（共十组）；多角度解读与标记优化。地址：[Pages](https://07-je-grok-love-personal-20260928.github.io/Belgic-Confession-GROKstudy/) · [Surge](https://belgic-confession-20261114-v4-grokstudy.surge.sh/) · [Netlify](https://belgic-confession-20261114-v4-grokstudy.netlify.app/) · [发布 v4.0.0](https://github.com/07-Je-Grok-Love-Personal-20260928/Belgic-Confession-GROKstudy/releases/tag/v4.0.0) |
 | v3.1.0 | 2026-11-14 13:10 | Mermaid 本站托管，全站无 CDN 依赖；离线流程图测试；清理残留 CDN 代码。地址同 v3：[Pages](https://07-je-grok-love-personal-20260928.github.io/Belgic-Confession-GROKstudy/) · [Surge](https://belgic-confession-20261114-v3-grokstudy.surge.sh/) · [Netlify](https://belgic-confession-20261114-v3-grokstudy.netlify.app/) · [发布 v3.1.0](https://github.com/07-Je-Grok-Love-Personal-20260928/Belgic-Confession-GROKstudy/releases/tag/v3.1.0) |
