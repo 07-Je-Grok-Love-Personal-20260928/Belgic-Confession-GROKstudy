@@ -378,15 +378,17 @@ function watch(){
   if(!('IntersectionObserver' in window)){els.forEach(go);return}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);go(e.target)}})},{rootMargin:'350px 0px'});
   els.forEach(function(el){io.observe(el)});
+  /* v5.2：页面只有 1–2 张实时地图时（如 hist），空闲时预先初始化；content-visibility 的估算高度可能让程序化跳转落偏，地图会一直停在“等待加载”。多地图页（atlas）仍按需懒加载。 */
+  if(els.length<=2){var pre=function(){els.forEach(function(el){if(!el._map&&el.dataset.ok!=='fail'){io.unobserve(el);go(el)}})};if(window.requestIdleCallback)requestIdleCallback(pre,{timeout:2500});else setTimeout(pre,1500)}
   /* v5.2 H1：离屏地图暂停渲染（隐藏瓦片与图层，停止动画）；同时只保留最近使用的 2 张地图处于活动状态，其余销毁，回到附近时再重建。 */
   var lru=[];
   function pause(el,on){var m=el._map;if(!m)return;var c=m.getContainer();c.classList.toggle('mp-paused',on);if(!on){try{m.invalidateSize()}catch(e){}}}
   function destroy(el){var m=el._map;if(!m)return;
     /* v5.2：不销毁地图实例，只卸载底图瓦片以释放渲染与内存；回到附近时重新装上。这样所有地图始终保持已初始化状态。 */
-    if(!el._lyrOff){var ls=[];m.eachLayer(function(l){if(l instanceof L.TileLayer)ls.push(l)});ls.forEach(function(l){m.removeLayer(l)});el._lyrOff=ls}
+    /* 保留瓦片图层：卸载后离屏地图会显示“无瓦片”，且回到附近时需重新请求 */
     pause(el,true);lru=lru.filter(function(x){return x!==el})}
   var po=new IntersectionObserver(function(es){es.forEach(function(e){var el=e.target;
-    if(e.isIntersecting){if(el._map){if(el._lyrOff){el._lyrOff.forEach(function(l){l.addTo(el._map)});el._lyrOff=null}pause(el,false);lru=lru.filter(function(x){return x!==el});lru.push(el)}}
+    if(e.isIntersecting){if(el._map){pause(el,false);lru=lru.filter(function(x){return x!==el});lru.push(el)}}
     else if(el._map){pause(el,true)}
   })},{rootMargin:'200px 0px'});
   els.forEach(function(el){po.observe(el)});
