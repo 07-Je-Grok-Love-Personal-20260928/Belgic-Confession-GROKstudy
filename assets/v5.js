@@ -78,3 +78,24 @@ addEventListener("pointermove",e=>{if(e.pointerType==="mouse")H.classList.toggle
 document.addEventListener("pointerdown",e=>{if(H.classList.contains("fk-idle")&&innerWidth-e.clientX<40){H.classList.add("fk-peek");setTimeout(()=>H.classList.remove("fk-peek"),3000)}},{passive:true});
 document.addEventListener("focusin",e=>{if(e.target.closest&&e.target.closest("#thm,#tocbtn,.fab"))wake()});
 })();
+/* v5.2 H2：默认收起的折叠块（details 未展开）内容先放进 <template>，展开时才插入 DOM；打印、页内查找、锚点跳转前全部放回 */
+(()=>{const D=document;let lazy=[];
+const fill=d=>{const t=d.__lz;if(!t)return;d.__lz=null;d.appendChild(t.content);t.remove();lazy=lazy.filter(x=>x!==d);d.querySelectorAll("details:not([open])").forEach(x=>{if(allOpen)x.open=true;else stash(x)})};
+const fillAll=()=>{lazy.slice().forEach(fill)};
+const stash=d=>{if(d.open||d.__lz||d.hasAttribute("open"))return;const ks=[...d.children].filter(c=>c.tagName!=="SUMMARY");if(!ks.length)return;
+ const t=D.createElement("template");t.className="lz";ks.forEach(k=>t.content.appendChild(k));d.appendChild(t);d.__lz=t;lazy.push(d)};
+const init=()=>{D.querySelectorAll("main details:not([open])").forEach(stash)};
+if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",init);else init();
+D.addEventListener("toggle",e=>{const d=e.target;if(d&&d.tagName==="DETAILS"&&d.open){let p=d;while(p){if(p.__lz)fill(p);p=p.parentElement&&p.parentElement.closest("details")}}},true);
+D.addEventListener("click",e=>{const s=e.target.closest&&e.target.closest("summary");if(s&&s.parentElement.__lz)fill(s.parentElement);
+ const b=e.target.closest&&e.target.closest("[data-speak],button,[data-all],[data-open]");if(b&&lazy.length)fillAll()},true);
+D.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="f")fillAll()},true);
+let allOpen=false,tn=0,tt=0;
+D.addEventListener("toggle",e=>{if(e.target&&e.target.tagName==="DETAILS"&&e.target.open){tn++;clearTimeout(tt);tt=setTimeout(()=>{if(tn>=8){allOpen=true;lazy.slice().forEach(d=>{fill(d);d.open=true})}tn=0},0)}},true);
+const hash=()=>{const id=decodeURIComponent(location.hash.slice(1));if(!id||!lazy.length)return;for(const d of lazy.slice()){if([...d.__lz.content.querySelectorAll("[id]")].some(x=>x.id===id)||d.__lz.content.getElementById&&d.__lz.content.getElementById(id)){fill(d);const el=D.getElementById(id);if(el){const p=el.closest("details");if(p)p.open=true;el.scrollIntoView()}}}};
+addEventListener("hashchange",hash);addEventListener("load",()=>setTimeout(hash,50));
+addEventListener("beforeprint",fillAll);addEventListener("beforematch",fillAll,true);
+const mo=new MutationObserver(ms=>{for(const m of ms){const d=m.target;if(d.tagName==="DETAILS"&&d.open&&d.__lz)fill(d)}});
+D.addEventListener("DOMContentLoaded",()=>mo.observe(D.body,{attributes:true,attributeFilter:["open"],subtree:true}));
+window.__lzFill=fillAll;
+})();

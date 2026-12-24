@@ -294,3 +294,7 @@ html:not([data-theme=dawn]):not([data-theme=parch]) .f5c b[style] .mk-d{color:in
 html.fk-idle #thm.dock5:not(.open),html.fk-idle #tocbtn,html.fk-idle .fab{opacity:.6;transform:translateX(calc(100% - 12px));transition:opacity .25s,transform .25s}
 html.fk-idle #thm.dock5:not(.open):hover,html.fk-idle #tocbtn:hover,html.fk-idle .fab:hover,html.fk-idle #thm.dock5:focus-within,html.fk-idle #tocbtn:focus-visible,html.fk-peek #thm.dock5:not(.open),html.fk-peek #tocbtn,html.fk-peek .fab{opacity:1;transform:none}
 #thm.dock5,#tocbtn,.fab{transition:opacity .25s,transform .25s}
+/* H2：bc 页减少重复装饰层（卡片渐变、内阴影、悬停位移） */
+body[data-page=bc] .fc{background:rgba(var(--W),.045);box-shadow:none}
+body[data-page=bc] .fc:hover{transform:none;box-shadow:none}
+body[data-page=bc] .call,body[data-page=bc] .mbr,body[data-page=bc] .cm{box-shadow:none}
