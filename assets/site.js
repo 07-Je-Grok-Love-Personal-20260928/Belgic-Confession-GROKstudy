@@ -530,7 +530,7 @@ const sv=m=>{try{localStorage.setItem(K,JSON.stringify(m))}catch(e){}};
 const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()};
 const go=()=>{const sec=D.getElementById("mem-hooks");if(!sec)return;const items=[...sec.querySelectorAll(".mi[data-k]")];if(!items.length)return;
  const info=items.map(e=>({k:e.dataset.k,t:(e.querySelector("b")||{}).textContent||"",n:(e.querySelector("a")||e).childNodes[1]?((e.querySelector("a")||e).childNodes[1].textContent||"").trim():"",h:(e.querySelector("small")||{}).textContent||"",href:(e.querySelector("a")||{getAttribute:()=>"#"}).getAttribute("href")}));
- const box=D.createElement("section");box.className="srs reveal";box.id="mem-srs";
+ const box=D.createElement("section");box.className="srs";box.id="mem-srs";
  box.innerHTML='<h3 class="srs-h">🔁 间隔复习 <small>答错的条目第二天再出现；答对的间隔逐步拉长（1→3→7→14→30→60 天）</small></h3><div class="srs-stat" aria-live="polite"></div><div class="srs-card" hidden></div><div class="srs-ctl"><button type="button" class="btn" data-srs="start">开始复习</button><button type="button" class="btn ghost" data-srs="all">复习全部 37 条</button><button type="button" class="btn ghost" data-srs="exp">导出进度</button><label class="btn ghost srs-imp">导入进度<input type="file" accept="application/json,.json" hidden></label><span class="srs-msg" aria-live="polite"></span></div><details class="srs-list"><summary>各条复习状态</summary><div class="srs-grid"></div></details>';
  const h2=sec.querySelector("h2");h2.insertAdjacentElement("afterend",box);
  const stat=box.querySelector(".srs-stat"),card=box.querySelector(".srs-card"),grid=box.querySelector(".srs-grid"),msg=box.querySelector(".srs-msg");
