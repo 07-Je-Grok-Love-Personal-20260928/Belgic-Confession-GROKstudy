@@ -8,10 +8,23 @@ PAGES={int(k):v for k,v in D["pages"].items()}
 BOOK="《中国改革宗教会敬拜手册》2015 版"
 def _n(s): return re.sub(r"\s+","",s)
 def ptext(p,span=1): return _n("".join(PAGES.get(i,"") for i in range(p,p+span+1)))
+def secname(p):
+    """v5.2 M10：用章节名代替 PDF 页码。"""
+    p=int(p)
+    if p<=4: return "前言"
+    if p<=7: return "使徒信经与尼西亚信经"
+    if p<=10: return "亚他那修信经"
+    if p<=47: return "比利时信条"
+    if p<=94: return "海德堡要理问答"
+    if p<=138: return "多特信经"
+    if p<=142: return "敬拜流程"
+    if p<=244: return "礼仪与表格"
+    return "签署书"
+
 def PQ(p,phrase,span=0):
     assert _n(phrase) in ptext(p,span), f"PQ 未在 PDF 第{p}页找到：{phrase}"
-    return f'<q class="pdfq" data-p="{p}" data-span="{span}">{H.escape(phrase,quote=False)}</q><span class="pdfsrc">出自{BOOK} 第 {p} 页</span>'
-def label(p): return f'<span class="pdfsrc">出自{BOOK} 第 {p} 页</span>'
+    return f'<q class="pdfq" data-p="{p}" data-span="{span}">{H.escape(phrase,quote=False)}</q><span class="pdfsrc">出自{BOOK} · {secname(p)}</span>'
+def label(p): return f'<span class="pdfsrc">出自{BOOK} · {secname(p)}</span>'
 # ---------- HC 印刷小标题 ----------
 def hc_heads_table(link=lambda n:f"主日{n}"):
     rows=[]
