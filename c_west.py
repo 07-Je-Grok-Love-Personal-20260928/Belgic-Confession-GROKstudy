@@ -5,6 +5,21 @@ from c_common import *
 OPC="https://opc.org"
 def ql(s): return f'<q class="en" lang="en">{s}</q>'
 def oa(path,label): return f'<a href="{OPC}/{path}" target="_blank" rel="noopener">{label}</a>'
+def hcwest():
+    """v5.2 M4：HC 主日 ↔ WSC / WLC 对应表。"""
+    import json, html as _h
+    rows=json.load(open("data/hc_west.json",encoding="utf-8"))
+    body=[]
+    for r in rows:
+        hq=("问：" if r.get("hcq") else "答：")+r["hc"]
+        body.append([f'<a href="hct.html">主日{r["ld"]}</a><br>HC {r["q"]}',
+                     "“"+_h.escape(hq)+"”",
+                     f'WSC {r["wsc"]}<br>“{_h.escape(r["wscx"])}”',
+                     f'WLC {r["wlc"]}<br>“{_h.escape(r["wlcx"])}”',
+                     r["note"]])
+    return ('<p>下表把海德堡要理问答的主日与《威斯敏斯特小要理问答》（WSC）、《大要理问答》（WLC）按主题对应起来。摘录都很短：HC 取自 CCI《赞美手册》中文版（逐字，省略脚注号）；WSC、WLC 取自 OPC 网站英文原文（opc.org/sc.html、opc.org/lc.html，逐字）。对照要点是本站的归纳。</p>'
+            + table(["HC 主日 · 问答","HC 摘录","WSC 摘录","WLC 摘录","对照要点"],body,"wmt hcw"))
+
 def part_westminster():
     b = L2("wm-why","6.1","为什么做这个对照：次要比较，不是替换",
       '<p>本站的主轴是<b>欧陆改革宗</b>：三大信经＋三项联合信条。<b>威斯敏斯特标准</b>（信条 WCF、大要理问答 WLC、小要理问答 WSC，1640 年代英国）是英语世界长老会传统的主要文件。两者同属改革宗，大方向一致；本页回答三个问题：<b>哪里实质相同？哪里措辞或体裁不同？哪里是真正的强调差异？</b></p>'
@@ -104,6 +119,8 @@ def part_westminster():
         ["内容","<b>坚持宣讲福音、办学；特别在安息日去教会</b>聆听神的话语、参加圣礼、祈祷、周济穷人；平生不作恶，让圣灵在今生开始“永恒的安息”","明说"+ql("one day in seven")+"，现在是"+ql("the first day of the week")+"；全日"+ql("an holy rest")+"，除必要与怜悯的事外全部时间用于敬拜"],
         ["语气","牧养的、目标式","规条式的"]],"wmt")
       + hard("不要误读：这不是“欧陆不守主日”。CCI 教会规章第52条要求每主日讲 HC（"+mu("co52","原文")+"）。两边的差异在于<b>文本如何组织与要求有多细</b>；欧陆教会内部对安息日规条的具体看法不一，本站不替任何教会下结论（约）。"))
+    b += L2("wm-hcw","6.65","HC 主日与威斯敏斯特大小要理问答对照",
+      hcwest())
     b += L2("wm-time","6.7","时间线：从古代信经到威斯敏斯特",
       timeline([("325 / 381","尼西亚 / 君士坦丁堡","尼西亚—君士坦丁堡信经（CCI 导言）。","#e07a5f"),
                 ("6世纪上半叶","亚他那修信经","CCI：最早出现于6世纪上半叶，作者不详。","#5aa9e6"),
