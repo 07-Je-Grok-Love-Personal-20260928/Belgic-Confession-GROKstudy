@@ -336,13 +336,29 @@ function boot(box){
     var r=p.k==='core'?11:p.k==='hub'?10:8;
     var c=L.circleMarker([p.la,p.lo],{radius:r,color:'#fff',weight:2,fillColor:p.c||'#d4af37',fillOpacity:.95}).addTo(m);
     c.bindPopup('<b>'+p.n+'</b><br>'+p.t);
-    if(p.k==='core'||p.k==='hub')c.bindTooltip((p.n.split(' ')[0]||p.n),{permanent:true,direction:'right',offset:[8,0],className:'mtip'});
+    if(p.k==='core'||p.k==='hub'){var mob=matchMedia('(max-width:640px)').matches&&!wrap.classList.contains('lm-full');
+      c.bindTooltip((p.n.split(' ')[0]||p.n),{permanent:!mob,direction:mob?'top':'right',offset:mob?[0,-8]:[8,0],className:'mtip'});
+      if(mob)c.on('click',function(){c.openTooltip()});}
   });
   if(pts.length>1)try{m.fitBounds(pts,{padding:[28,28],maxZoom:d.maxZ||8})}catch(e){}
   m.on('focus',function(){m.scrollWheelZoom.enable()});
   m.on('blur',function(){m.scrollWheelZoom.disable()});
   setTimeout(function(){m.invalidateSize()},200);
   box._map=m;
+  if(wrap&&!wrap.querySelector('.lm-tools')){
+    var bar=wrap.querySelector('.mapbar'), tools=document.createElement('span');tools.className='lm-tools';
+    var bs=document.createElement('button');bs.type='button';bs.className='lm-btn lm-base';bs.textContent='🗺 底图';bs.setAttribute('aria-expanded','false');bs.title='切换在线底图';
+    var fs=document.createElement('button');fs.type='button';fs.className='lm-btn lm-fs';fs.textContent='⛶ 全屏';fs.setAttribute('aria-pressed','false');
+    tools.appendChild(bs);tools.appendChild(fs);
+    if(bar){bar.appendChild(tools);bs.addEventListener('click',function(){var on=wrap.classList.toggle('lm-pick');bs.setAttribute('aria-expanded',on?'true':'false')});}
+    var setFull=function(on){if(on&&!wrap._ph){var ph=document.createComment('lm');wrap.parentNode.insertBefore(ph,wrap);wrap._ph=ph;document.body.appendChild(wrap)}
+      else if(!on&&wrap._ph){wrap._ph.parentNode.insertBefore(wrap,wrap._ph);wrap._ph.remove();wrap._ph=null}
+      wrap.classList.toggle('lm-full',on);document.documentElement.classList.toggle('lm-fullpage',!!document.querySelector('.livemap.lm-full'));fs.textContent=on?'✕ 退出全屏':'⛶ 全屏';fs.setAttribute('aria-pressed',on?'true':'false');
+      setTimeout(function(){try{m.invalidateSize();if(pts.length>1)m.fitBounds(pts,{padding:[28,28],maxZoom:d.maxZ||8})}catch(e){}},80)};
+    fs.addEventListener('click',function(){setFull(!wrap.classList.contains('lm-full'))});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&wrap.classList.contains('lm-full'))setFull(false)});
+    if(!bar)wrap.appendChild(tools);
+  }
 }
 function watch(){
   var els=$$('.livebox');

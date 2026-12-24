@@ -298,3 +298,20 @@ html.fk-idle #thm.dock5:not(.open):hover,html.fk-idle #tocbtn:hover,html.fk-idle
 body[data-page=bc] .fc{background:rgba(var(--W),.045);box-shadow:none}
 body[data-page=bc] .fc:hover{transform:none;box-shadow:none}
 body[data-page=bc] .call,body[data-page=bc] .mbr,body[data-page=bc] .cm{box-shadow:none}
+/* H4：手机实时地图 */
+.lm-tools{display:inline-flex;gap:6px;margin-left:auto}
+.lm-btn{font:inherit;font-size:.8rem;padding:4px 10px;border-radius:999px;border:1px solid rgba(var(--W),.25);background:rgba(var(--W),.08);color:var(--tx);cursor:pointer;min-height:32px}
+.livemap.lm-full{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;z-index:90;border-radius:0;margin:0;display:flex;flex-direction:column;background:var(--bg)}
+.livemap.lm-full .livebox{flex:1;height:auto!important;min-height:0}
+html.lm-fullpage{overflow:hidden}
+@media (max-width:640px){
+ .livebox,.lmap{height:260px}
+ .livemap.lm-full .livebox{height:auto!important}
+ .mapbar .lm-base{display:inline-flex;align-items:center}
+ .mapbar>label,.mapbar>.tilesel{display:none}
+ .mapbar.x,.livemap.lm-pick .mapbar>label,.livemap.lm-pick .mapbar>.tilesel{display:inline-flex}
+ .mapbar .mapstat{font-size:.76rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .mapbar{flex-wrap:wrap;padding:6px 8px}
+ .lm-btn{min-height:36px}
+}
+@media (min-width:641px){.lm-base{display:none}}
