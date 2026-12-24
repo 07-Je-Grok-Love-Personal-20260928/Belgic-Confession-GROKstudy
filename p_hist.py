@@ -1,3 +1,4 @@
+import re
 # -*- coding: utf-8 -*-
 """第二部分：历史·地理·文化——十字架下的信条。"""
 import json
@@ -41,6 +42,33 @@ def hero_svg():
 <text x="40" y="230" class="wt1">1561 年 11 月 1–2 日夜 · 图尔奈</text><text x="40" y="262" class="wt2">一卷信条与一封信被抛过城堡围墙（一般史料记载）</text></svg><figcaption>动画示意（本站绘制）：信条越过城墙，到达总督与国王手中。CCI 记载：第二年（1562）抄本连同请愿书送到腓利二世手中。</figcaption></figure>'''
 def img(f,cap,lic,url):
     return f'<figure class="pic reveal"><img src="assets/img/{f}" alt="{cap}" loading="lazy" decoding="async"><figcaption>{cap} · <a href="{url}" target="_blank" rel="noopener">{lic} · Wikimedia Commons ↗</a></figcaption></figure>'
+
+def tl_ids(h):
+    i=[0]
+    def f(m):
+        i[0]+=1; return f'<li id="tl-{i[0]}" class="reveal"'
+    return re.sub(r'<li class="reveal"',f,h)
+_CAT={"1517":"教会","1523":"教会","1550":"政治","1555":"政治","1559":"文本","1561":"文本","1562":"文本","1563":"文本","1566":"教会","1567":"政治","1568":"政治","1571":"教会","1574–81":"教会","1581":"政治","1618–19":"文本","1905":"文本","今天":"教会"}
+_CC={"教会":"#5aa9e6","政治":"#e07a5f","文本":"#d4af37"}
+def clicktl(tl):
+    """v5.2 M1：可点击的 SVG 时间轴，点站点跳到下方详表对应条目。"""
+    import html as _h
+    n=len(tl); step=118; W=120+step*(n-1)+60; H=300; y=150
+    o=[f'<figure class="metro clicktl reveal"><p class="shint">← 左右滑动 · 点站点跳到下方详表 →</p><div class="ctl-leg"><i style="--c:{_CC["教会"]}">教会</i><i style="--c:{_CC["政治"]}">政治</i><i style="--c:{_CC["文本"]}">文本</i></div><div class="mscroll"><svg viewBox="0 0 {W} {H}" style="min-width:{W}px" role="img" aria-label="可点击的时间轴：1517 到今天">']
+    o.append(f'<line x1="60" y1="{y}" x2="{W-60}" y2="{y}" class="ctl-line"/>')
+    for k,(yr,t,d,c) in enumerate(tl):
+        x=60+k*step; up=(k%2==0); cat=_CAT.get(yr,"教会"); col=_CC[cat]
+        yy=y-46 if up else y+46
+        lab=t if len(t)<=9 else t[:8]+"…"
+        o.append(f'<a href="#tl-{k+1}" class="ctl-a" aria-label="{_h.escape(yr+" "+t)}"><g class="ctl-g" style="--c:{col}"><line x1="{x}" y1="{y}" x2="{x}" y2="{yy}" class="ctl-stem"/><circle cx="{x}" cy="{y}" r="13" class="ctl-dot"/><circle cx="{x}" cy="{y}" r="24" class="ctl-hit"/>')
+        if up:
+            o.append(f'<text x="{x}" y="{yy-30}" class="ctl-y" text-anchor="middle">{yr}</text><text x="{x}" y="{yy-10}" class="ctl-t" text-anchor="middle">{_h.escape(lab)}</text>')
+        else:
+            o.append(f'<text x="{x}" y="{yy+24}" class="ctl-y" text-anchor="middle">{yr}</text><text x="{x}" y="{yy+44}" class="ctl-t" text-anchor="middle">{_h.escape(lab)}</text>')
+        o.append('</g></a>')
+    o.append('</svg></div><figcaption>可点击时间轴：1517 → 1561 → 1566 → 1618–1619 → 今天。颜色区分教会、政治、文本三类事件；点任一个站点，跳到下方详表的对应条目。</figcaption></figure>')
+    return "".join(o)
+
 def part_hist():
     b=pagecore("1561 年，在西班牙哈布斯堡王朝的火刑与“血腥告示”之下，一位牧师为受逼迫的信徒写下“我们相信”——既向国王陈情（我们不是叛乱者），也向教会宣告（这是真基督教信仰）。",
                "1522 生 · 1561 写 · 1562 呈 · 1566 修 · 1567 殉 · 1571 采 · 1619 定",
@@ -76,7 +104,7 @@ def part_hist():
         ("1618–19","多特大会","修订 BC 的法文与荷兰文本（主要在文字），纳为三项联合信条之一（CCI）。",GREEN),
         ("1905","第36条删句","荷兰改革宗教会（GKN）总会删去一句（CCI 注）。",CY),
         ("今天","华人改革宗","CCI《赞美手册》中文版与《中国改革宗教会敬拜手册》（2015）收录全文。",GOLD)]
-    b+=L2("hs-tl","2.3","时间线：从路德到今天（1517–）",metro("比利时信条时间线",[(y,t,s[:12],c) for y,t,s,c in tl[3:13]],"动画时间轴（左右滑动）· 详表见下")+timeline(tl))
+    b+=L2("hs-tl","2.3","时间线：从路德到今天（1517–）",clicktl(tl)+metro("比利时信条时间线",[(y,t,s[:12],c) for y,t,s,c in tl[3:13]],"动画时间轴（左右滑动）· 详表见下")+tl_ids(timeline(tl)))
     pts=["图尔奈（杜内克）","瓦朗谢讷","里尔","蒙斯","布鲁塞尔","根特","安特卫普","米德尔堡","阿姆斯特丹","莱顿","多德雷赫特","韦瑟尔","埃姆登"]
     m=mapsvg("bch","图尔奈与低地国家：BC 的土地（SVG 示意）",pts,routes=[("图尔奈（杜内克）","瓦朗谢讷"),("图尔奈（杜内克）","埃姆登"),("安特卫普","米德尔堡")],hl=("图尔奈（杜内克）","瓦朗谢讷"),bbox=(2,9.5,49.6,54),
        off={"图尔奈（杜内克）":(14,-10,'start'),"瓦朗谢讷":(-14,10,'end'),"里尔":(-14,-8,'end'),"蒙斯":(14,16,'start'),"布鲁塞尔":(14,-10,'start'),"根特":(-14,-8,'end'),"安特卫普":(14,-6,'start'),"米德尔堡":(-14,-6,'end'),"阿姆斯特丹":(14,-8,'start'),"莱顿":(-14,-8,'end'),"多德雷赫特":(14,18,'start'),"韦瑟尔":(14,12,'start'),"埃姆登":(14,-8,'start')},

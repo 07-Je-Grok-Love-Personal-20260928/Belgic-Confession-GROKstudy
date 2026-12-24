@@ -315,3 +315,17 @@ html.lm-fullpage{overflow:hidden}
  .lm-btn{min-height:36px}
 }
 @media (min-width:641px){.lm-base{display:none}}
+/* M1 可点击时间轴 */
+.ctl-line{stroke:var(--gold);stroke-width:4;stroke-linecap:round;opacity:.8}
+.ctl-stem{stroke:var(--c);stroke-width:2;opacity:.7}
+.ctl-dot{fill:var(--c);stroke:var(--bg);stroke-width:3}
+.ctl-hit{fill:transparent}
+.ctl-y{font-size:17px;font-weight:800;fill:var(--c)}
+.ctl-t{font-size:14px;fill:var(--tx)}
+.ctl-a{cursor:pointer}
+.ctl-a:hover .ctl-dot,.ctl-a:focus-visible .ctl-dot{r:17}
+.ctl-a:focus-visible .ctl-hit{stroke:var(--gold);stroke-width:2}
+.ctl-leg{display:flex;gap:14px;font-size:.82rem;padding:2px 10px 4px;color:var(--mut)}
+.ctl-leg i{font-style:normal;display:inline-flex;align-items:center;gap:5px}
+.ctl-leg i::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--c)}
+ol.tl>li:target{outline:2px solid var(--gold);outline-offset:3px;border-radius:12px}
