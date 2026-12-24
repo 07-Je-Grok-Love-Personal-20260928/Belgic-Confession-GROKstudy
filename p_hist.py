@@ -69,6 +69,33 @@ def clicktl(tl):
     o.append('</svg></div><figcaption>可点击时间轴：1517 → 1561 → 1566 → 1618–1619 → 今天。颜色区分教会、政治、文本三类事件；点任一个站点，跳到下方详表的对应条目。</figcaption></figure>')
     return "".join(o)
 
+
+def lowlands():
+    """v5.2 M2：低地社会剖面（本站绘制 SVG）＋两幅公有领域图像。"""
+    L=[("🎶","信仰生活","日内瓦诗篇在瓦隆传唱；1561 年图尔奈信徒公开唱诗游行；1566 年露天讲道盛行。","#b49cff"),
+       ("📚","印刷与书籍","安特卫普是欧洲印刷中心；新教书册秘密流通，读禁书可被处死（1550 告示）。","#5aa9e6"),
+       ("🧵","行会与手工业","毛纺、挂毯（图尔奈）、玻璃与印刷业发达；工匠识字率较高，福音借师徒与行会流传。","#e0a458"),
+       ("🏙️","商业城市","布鲁日、根特、安特卫普等城市自治传统强，商人往来频繁，思想随贸易流动。","#81b29a"),
+       ("🗣️","语言与土地","南部瓦隆说法语（BC 以法文写成），北部多说荷兰语（1562 年荷兰文译本）；“比利时”源自拉丁文 Belgica，指整个低地国家。","#e07a5f")]
+    import textwrap
+    W=900; rows=[]
+    for i,(e,t,d,c) in enumerate(L):
+        inset=i*26; wid=W-250-2*inset
+        lines=textwrap.wrap(d, width=int(wid/14.5))
+        rows.append((e,t,lines,c,inset))
+    hs=[max(66,48+len(r[2])*19) for r in rows]
+    H=56+sum(h+8 for h in hs)
+    o=[f'<figure class="socx reveal"><p class="shint">← 左右滑动看全图 →</p><div class="mscroll"><svg viewBox="0 0 {W} {H}" style="min-width:720px" role="img" aria-label="低地社会剖面：信仰生活、印刷与书籍、行会与手工业、商业城市、语言与土地">']
+    o.append('<text x="450" y="34" class="socx-h" text-anchor="middle">低地社会剖面（16 世纪）· 从信仰生活到底层土壤</text>')
+    y=50
+    for (e,t,lines,c,inset),h in zip(rows,hs):
+        o.append(f'<g style="--c:{c}"><path d="M{40+inset} {y}H{W-40-inset}L{W-66-inset} {y+h}H{66+inset}Z" class="socx-l"/>'
+                 f'<text x="{84+inset}" y="{y+h/2+9:.0f}" class="socx-e">{e}</text><text x="{122+inset}" y="{y+25}" class="socx-t">{t}</text>'
+                 + "".join(f'<text x="{122+inset}" y="{y+46+k*19}" class="socx-d">{ln}</text>' for k,ln in enumerate(lines)) + '</g>')
+        y+=h+8
+    o.append('</svg></div><figcaption>低地社会剖面（本站绘制示意图）：越往下越是社会的基础，越往上越接近信徒的信仰生活。内容为本站依据一般史料整理的归纳。</figcaption></figure>')
+    return "".join(o)
+
 def part_hist():
     b=pagecore("1561 年，在西班牙哈布斯堡王朝的火刑与“血腥告示”之下，一位牧师为受逼迫的信徒写下“我们相信”——既向国王陈情（我们不是叛乱者），也向教会宣告（这是真基督教信仰）。",
                "1522 生 · 1561 写 · 1562 呈 · 1566 修 · 1567 殉 · 1571 采 · 1619 定",
@@ -121,6 +148,7 @@ def part_hist():
          ("🚢","流亡教会网络","伦敦、埃姆登、韦瑟尔、法兰克福的外侨教会是避难所、训练所与印刷所；第一届总会在德国境内的埃姆登召开。",VIO),
          ("👑","哈布斯堡与西班牙","十七省属哈布斯堡家族；腓利二世以西班牙为中心统治，宗教裁判与驻军引发贵族与城市的反抗，最终导致八十年战争（1568–1648）。",RED)]
     b+=L2("hs-culture","2.5","文化与区域特征：低地国家的土壤",cards(cul,"g4")
+        +lowlands()
         +img("tournai.jpg","图尔奈圣母主教座堂内景（今貌）——德布利事奉之城","CC BY 3.0 Jean-Pol GRANDMONT","https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Tournai_-_Jub%C3%A9_1.JPG")
         +img("beeldenstorm1566.jpg","1566 年安特卫普圣像破坏（霍根伯格铜版画）","Public domain · Frans Hogenberg","https://commons.wikimedia.org/wiki/File:Beeldenstorm_(Iconoclastic_Fury)_in_Antwerpen_1566_Frans_Hogenberg.jpg")
         +hard("<b>圣像破坏与“不是叛乱者”的张力：</b>德布利等牧者反对暴力破坏，但 1566 年的圣像破坏运动使政府把所有改革宗都视为叛乱者，直接导致阿尔瓦的镇压与德布利的殉道。这就是第36条“谴责造反者”的现实背景。"))

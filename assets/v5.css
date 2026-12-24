@@ -329,3 +329,9 @@ html.lm-fullpage{overflow:hidden}
 .ctl-leg i{font-style:normal;display:inline-flex;align-items:center;gap:5px}
 .ctl-leg i::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--c)}
 ol.tl>li:target{outline:2px solid var(--gold);outline-offset:3px;border-radius:12px}
+/* M2 低地社会剖面 */
+.socx-l{fill:color-mix(in srgb,var(--c) 18%,transparent);stroke:var(--c);stroke-width:2}
+.socx-h{font-size:19px;font-weight:800;fill:var(--gold2,var(--gold))}
+.socx-e{font-size:26px}
+.socx-t{font-size:17px;font-weight:800;fill:var(--c)}
+.socx-d{font-size:14px;fill:var(--tx)}
