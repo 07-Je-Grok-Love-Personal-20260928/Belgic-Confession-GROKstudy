@@ -35,7 +35,9 @@ async function open(el){if(cur===el){close();return}if(cur)close();if(!pop)make(
   b.parentElement.insertBefore(tb,b);sel(0)})();pop.setAttribute("aria-label","经文 "+el.textContent);b.scrollTop=0;place(el);if(pop.classList.contains("sheet"))requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),top=innerHeight-pop.offsetHeight;if(r.bottom>top-12){const dy=Math.min(r.bottom-top+48,r.top-72);if(dy>0)scrollBy({top:dy,behavior:"smooth"})}})}
 D.addEventListener("click",e=>{const el=e.target.closest(".sv");if(el){e.preventDefault();open(el);return}if(pop&&cur&&!pop.contains(e.target))close()});
 D.addEventListener("keydown",e=>{if(e.key==="Escape"&&cur){close(true);return}const el=e.target.closest&&e.target.closest(".sv");if(el&&(e.key==="Enter"||e.key===" ")){e.preventDefault();open(el)}});
-let rt=0;const re=()=>{if(cur&&!rt){rt=requestAnimationFrame(()=>{rt=0;if(!cur)return;const r=cur.getBoundingClientRect();if(!pop.classList.contains("sheet")&&(r.bottom<0||r.top>innerHeight))close();else place(cur)})}};
+let rt=0;/* v5.2：区分用户滚动与布局引起的滚动。content-visibility / 预渲染可能在弹窗打开后改变上方区块高度，使经文被推出视口；此时不关闭弹窗，而是把经文带回原位并重新定位。 */
+let uiAt=0,uiY=0;["wheel","touchmove","keydown"].forEach(t=>W.addEventListener(t,()=>{uiAt=performance.now()},{passive:true,capture:true}));
+const re=()=>{if(cur&&!rt){rt=requestAnimationFrame(()=>{rt=0;if(!cur)return;const r=cur.getBoundingClientRect();if(!pop.classList.contains("sheet")&&(r.bottom<0||r.top>innerHeight)){if(performance.now()-uiAt>1200){const y=Math.min(Math.max(0,uiY||innerHeight*0.45),innerHeight*0.6);W.scrollBy({top:r.top-y,behavior:"instant"});const r2=cur.getBoundingClientRect();if(r2.bottom>=0&&r2.top<=innerHeight){place(cur);return}}close()}else{uiY=r.top;place(cur)}})}};
 W.addEventListener("scroll",re,{passive:true});W.addEventListener("resize",re,{passive:true});
 D.addEventListener("pointerover",e=>{if(!data&&e.target.closest&&e.target.closest(".sv"))load().catch(()=>{})},{passive:true});
 W.SV={open,close,load};
