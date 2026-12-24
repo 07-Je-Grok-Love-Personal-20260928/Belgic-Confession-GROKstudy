@@ -351,3 +351,6 @@ ol.tl>li:target{outline:2px solid var(--gold);outline-offset:3px;border-radius:1
 .covf-m li{position:relative;margin:0 0 8px 18px;padding:6px 8px;border-left:4px solid var(--c);border-radius:8px;background:rgba(var(--W),.04);display:flex;flex-direction:column;gap:2px}
 .covf-m li::before{content:"";position:absolute;left:-13px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--c)}
 .covf-m b{color:var(--c)}.covf-m small{color:var(--mut)}}
+/* M5 干净背诵模式 */
+html.cleanrec main details.rfx{display:none!important}
+.cleanbtn{margin:6px 4px}

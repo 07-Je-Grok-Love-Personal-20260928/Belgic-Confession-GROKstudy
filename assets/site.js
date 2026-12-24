@@ -491,3 +491,14 @@ const mo=new MutationObserver(ms=>{for(const m of ms){const d=m.target;if(d.tagN
 D.addEventListener("DOMContentLoaded",()=>mo.observe(D.body,{attributes:true,attributeFilter:["open"],subtree:true}));
 window.__lzFill=fillAll;
 })();
+/* v5.2 M5：背诵版页面的“干净背诵”模式，隐藏每条下面重复的“经文参考”“原文页 · 学习课程”折叠条 */
+(()=>{const pg=document.body.dataset.page;if(!["bct","hct","dtt","creedsx"].includes(pg))return;const H=document.documentElement,K="ui.clean";
+try{if(localStorage.getItem(K)==="1")H.classList.add("cleanrec")}catch(e){}
+const go=()=>{const bar=document.querySelector("main .secbar")||document.querySelector("main .mklegend")||document.querySelector("main nav.ptabs");if(!bar)return;
+ const b=document.createElement("button");b.type="button";b.className="btn ghost cleanbtn";b.setAttribute("data-clean","");
+ const paint=()=>{const on=H.classList.contains("cleanrec");b.setAttribute("aria-pressed",String(on));b.textContent=on?"干净背诵：开":"干净背诵：关"};
+ b.addEventListener("click",()=>{H.classList.toggle("cleanrec");try{localStorage.setItem(K,H.classList.contains("cleanrec")?"1":"0")}catch(e){}paint()});
+ paint();
+ if(bar.classList.contains("secbar"))bar.appendChild(b);else bar.insertAdjacentElement("afterend",b)};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+})();
