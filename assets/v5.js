@@ -23,7 +23,16 @@ function make(){pop=D.createElement("div");pop.id="svpop";pop.setAttribute("role
 async function open(el){if(cur===el){close();return}if(cur)close();if(!pop)make();cur=el;el.classList.add("svon");el.setAttribute("aria-expanded","true");
  const b=pop.querySelector(".svb");b.innerHTML='<p class="svload">正在载入经文…</p>';pop.hidden=false;place(el);requestAnimationFrame(()=>pop.classList.add("on"));
  try{await load()}catch(e){b.innerHTML='<p class="svmiss">经文库载入失败，请检查网络后重试。</p>';return}
- if(cur!==el)return;const ks=el.dataset.r.split("|");b.innerHTML=body(ks);pop.setAttribute("aria-label","经文 "+el.textContent);b.scrollTop=0;place(el);if(pop.classList.contains("sheet"))requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),top=innerHeight-pop.offsetHeight;if(r.bottom>top-12){const dy=Math.min(r.bottom-top+48,r.top-72);if(dy>0)scrollBy({top:dy,behavior:"smooth"})}})}
+ if(cur!==el)return;const ks=el.dataset.r.split("|").filter(Boolean);b.innerHTML=body(ks);
+ /* v5.2 M7：多个出处时加标签，点标签只看该出处；“全部”显示所有 */
+ (()=>{const secs=[...b.querySelectorAll(".svs")];const old=pop.querySelector(".svtabs");if(old)old.remove();if(secs.length<2)return;
+  const tb=D.createElement("div");tb.className="svtabs";tb.setAttribute("role","tablist");tb.setAttribute("aria-label","出处");
+  const mk=(t,i)=>{const x=D.createElement("button");x.type="button";x.className="svtab";x.setAttribute("role","tab");x.textContent=t;x.dataset.i=i;return x};
+  tb.appendChild(mk("全部",-1));secs.forEach((s,i)=>tb.appendChild(mk(s.querySelector("h4 span").textContent,i)));
+  const sel=i=>{secs.forEach((s,j)=>s.hidden=!(i<0||j===i));[...tb.children].forEach(x=>x.setAttribute("aria-selected",String(+x.dataset.i===i)));b.scrollTop=0;place(el)};
+  tb.addEventListener("click",e=>{const x=e.target.closest(".svtab");if(x)sel(+x.dataset.i)});
+  tb.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const xs=[...tb.children],k=xs.indexOf(D.activeElement);if(k<0)return;e.preventDefault();const y=xs[(k+(e.key==="ArrowRight"?1:xs.length-1))%xs.length];y.focus();y.click()});
+  b.parentElement.insertBefore(tb,b);sel(0)})();pop.setAttribute("aria-label","经文 "+el.textContent);b.scrollTop=0;place(el);if(pop.classList.contains("sheet"))requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),top=innerHeight-pop.offsetHeight;if(r.bottom>top-12){const dy=Math.min(r.bottom-top+48,r.top-72);if(dy>0)scrollBy({top:dy,behavior:"smooth"})}})}
 D.addEventListener("click",e=>{const el=e.target.closest(".sv");if(el){e.preventDefault();open(el);return}if(pop&&cur&&!pop.contains(e.target))close()});
 D.addEventListener("keydown",e=>{if(e.key==="Escape"&&cur){close(true);return}const el=e.target.closest&&e.target.closest(".sv");if(el&&(e.key==="Enter"||e.key===" ")){e.preventDefault();open(el)}});
 let rt=0;const re=()=>{if(cur&&!rt){rt=requestAnimationFrame(()=>{rt=0;if(!cur)return;const r=cur.getBoundingClientRect();if(!pop.classList.contains("sheet")&&(r.bottom<0||r.top>innerHeight))close();else place(cur)})}};

@@ -359,3 +359,7 @@ html.cleanrec main details.rfx{display:none!important}
 #toc.tk-only.tk-filter .tk-i.tk1{display:revert}
 mark.tkm{background:var(--gold);color:#1a1400;border-radius:3px;padding:0 1px}
 html:is([data-theme=dawn],[data-theme=parch]) mark.tkm{background:#ffe08a;color:#2a2000}
+/* M7 经文弹窗出处标签 */
+.svtabs{display:flex;gap:6px;overflow-x:auto;padding:6px 10px;border-bottom:1px solid rgba(var(--W),.12);scrollbar-width:thin}
+.svtab{flex:none;font:inherit;font-size:.8rem;padding:3px 10px;border-radius:999px;border:1px solid rgba(var(--W),.25);background:transparent;color:var(--tx);cursor:pointer;min-height:30px}
+.svtab[aria-selected=true]{background:var(--gold);color:#1a1400;border-color:var(--gold);font-weight:700}
