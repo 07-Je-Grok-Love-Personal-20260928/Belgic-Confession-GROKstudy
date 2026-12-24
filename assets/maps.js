@@ -100,11 +100,27 @@ function watch(){
   if(!els.length)return;
   var go=function(el){loadLib(function(){boot(el)})};
   if(!('IntersectionObserver' in window)){els.forEach(go);return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);
-    var boxes=e.target.classList.contains('livebox')?[e.target]:e.target.querySelectorAll('.livebox');
-    boxes.forEach(go);
-  }})},{rootMargin:'1200px'});
-  els.forEach(function(el){io.observe(el.closest('section.l2')||el.closest('.mapduo')||el)});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);go(e.target)}})},{rootMargin:'350px 0px'});
+  els.forEach(function(el){io.observe(el)});
+  /* v5.2 H1：离屏地图暂停渲染（隐藏瓦片与图层，停止动画）；同时只保留最近使用的 2 张地图处于活动状态，其余销毁，回到附近时再重建。 */
+  var lru=[];
+  function pause(el,on){var m=el._map;if(!m)return;var c=m.getContainer();c.classList.toggle('mp-paused',on);if(!on){try{m.invalidateSize()}catch(e){}}}
+  function destroy(el){var m=el._map;if(!m)return;try{m.remove()}catch(e){}el._map=null;delete el.dataset.ok;el.classList.remove('leaflet-container');el.innerHTML='<p class="lwait">交互地图将在滚动到此处时载入。</p>';io.observe(el);lru=lru.filter(function(x){return x!==el})}
+  var po=new IntersectionObserver(function(es){es.forEach(function(e){var el=e.target;
+    if(e.isIntersecting){if(el._map){pause(el,false);lru=lru.filter(function(x){return x!==el});lru.push(el)}}
+    else if(el._map){pause(el,true)}
+  })},{rootMargin:'200px 0px'});
+  els.forEach(function(el){po.observe(el)});
+  var lruSet=function(){els.forEach(function(el){if(el._map&&lru.indexOf(el)<0)lru.push(el)})};
+  var trim=function(){lruSet();
+    var act=lru.filter(function(el){return el._map&&!el._map.getContainer().classList.contains('mp-paused')});
+    var idle=lru.filter(function(el){return el._map&&el._map.getContainer().classList.contains('mp-paused')});
+    while(act.length+idle.length>2&&idle.length){destroy(idle.shift())}
+  };
+  var t=0,tk=function(){clearTimeout(t);t=setTimeout(trim,900)};
+  addEventListener('scroll',tk,{passive:true});
+  setInterval(function(){if(els.some(function(e){return e._map}))trim()},2500);
+  window.__mapStat=function(){return {maps:els.filter(function(e){return e._map}).length,paused:els.filter(function(e){return e._map&&e._map.getContainer().classList.contains('mp-paused')}).length}};
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
 })();

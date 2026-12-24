@@ -285,3 +285,12 @@ html:not([data-theme=dawn]):not([data-theme=parch]) .f5c b[style] .mk-d{color:in
 /* v5.1：窄屏二级标题允许在任意字符处换行，避免长标题撑宽页面 */
 @media (max-width:640px){main section.l2>h2,main section.l2>h3,main .l3h{overflow-wrap:anywhere}}
 @media (max-width:640px){main section.l2>h2{display:block!important}main section.l2>h2>.n,main section.l2>h2>.te{margin-right:.35em}}
+
+/* ===== v5.2 ===== */
+/* H1：离屏地图暂停渲染 */
+.livebox.mp-paused .leaflet-pane,.livebox.mp-paused .leaflet-control-container{visibility:hidden}
+.livebox .lwait{margin:0;padding:18px 12px;color:var(--mut);font-size:.86rem;text-align:center}
+/* H3：静止时把浮动按钮收到屏幕右边缘，只露出一小条；指针靠近、键盘聚焦或打开启动器时恢复 */
+html.fk-idle #thm.dock5:not(.open),html.fk-idle #tocbtn,html.fk-idle .fab{opacity:.6;transform:translateX(calc(100% - 12px));transition:opacity .25s,transform .25s}
+html.fk-idle #thm.dock5:not(.open):hover,html.fk-idle #tocbtn:hover,html.fk-idle .fab:hover,html.fk-idle #thm.dock5:focus-within,html.fk-idle #tocbtn:focus-visible,html.fk-peek #thm.dock5:not(.open),html.fk-peek #tocbtn,html.fk-peek .fab{opacity:1;transform:none}
+#thm.dock5,#tocbtn,.fab{transition:opacity .25s,transform .25s}

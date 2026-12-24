@@ -68,9 +68,13 @@ if(!W.__nopre)W.addEventListener("load",()=>setTimeout(()=>{D.querySelectorAll("
 /* v5.1：向下滚动时把右下角浮动按钮（两点启动器、目录按钮）滑出屏幕；停止滚动或向上滚动时恢复 */
 (()=>{const H=document.documentElement;let last=scrollY,idle=0,raf=0;
 const show=()=>{clearTimeout(idle);H.classList.remove("fk-hide")};
+const wake=()=>{show();H.classList.remove("fk-idle")};
 addEventListener("scroll",()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const y=scrollY,dy=y-last;last=y;
  if(dy>6&&y>240){const t=document.getElementById("thm");if(!(t&&t.classList.contains("open")))H.classList.add("fk-hide")}
- else if(dy<-4)show();
- clearTimeout(idle);idle=setTimeout(show,700)})},{passive:true});
-document.addEventListener("focusin",e=>{if(e.target.closest&&e.target.closest("#thm,#tocbtn,.fab"))show()});
+ else if(dy<-4)wake();
+ clearTimeout(idle);idle=setTimeout(()=>{show();if(scrollY>240)H.classList.add("fk-idle")},900)})},{passive:true});
+setTimeout(()=>{if(scrollY>240)H.classList.add("fk-idle")},2500);
+addEventListener("pointermove",e=>{if(e.pointerType==="mouse")H.classList.toggle("fk-peek",innerWidth-e.clientX<90)},{passive:true});
+document.addEventListener("pointerdown",e=>{if(H.classList.contains("fk-idle")&&innerWidth-e.clientX<40){H.classList.add("fk-peek");setTimeout(()=>H.classList.remove("fk-peek"),3000)}},{passive:true});
+document.addEventListener("focusin",e=>{if(e.target.closest&&e.target.closest("#thm,#tocbtn,.fab"))wake()});
 })();
