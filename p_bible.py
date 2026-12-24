@@ -6,6 +6,34 @@ from widgets import *
 from whole import pagecore, stk
 from c_whole import whole_bc, COVNOTE
 GOLD,BLUE,GREEN,RED,VIO,ORG,CY="#d4af37","#5aa9e6","#81b29a","#e07a5f","#a78bfa","#e0a85f","#6bb8d6"
+
+def covflow():
+    """v5.2 M3：约的展开流程图。"""
+    import html as _h
+    N=[("行为之约（生命的律）","神与受造时的亚当立约：顺服得生命","BC 14","创2:16-17","#e07a5f"),
+       ("恩典之约的首次宣告","堕落之后，神以赐下独生子的应许安慰人","BC 17","创3:15","#d4af37"),
+       ("挪亚之约","神与挪亚及一切活物立约，以虹为记号","BC 17","创9:8-17","#6bb8d6"),
+       ("亚伯拉罕之约","地上的万族都要因他得福；割礼为记号","BC 17、34","创17:7","#81b29a"),
+       ("摩西之约","律法显明罪，指向基督；不是另一条救法","BC 25","出19:5-6","#b49cff"),
+       ("大卫之约","永远的王出自大卫家","BC 18","撒下7:12-16","#e0a458"),
+       ("新约","基督的血所立的约；洗礼取代割礼作圣约的印记","BC 25、34、35","耶31:31-34；路22:20","#5aa9e6"),
+       ("成全：新天新地","“我要作他们的神”；神要擦去他们一切的眼泪","BC 37","启21:3-4","#d4af37")]
+    W=900; rh=92; H=20+len(N)*rh
+    o=[f'<figure class="covf reveal"><svg viewBox="0 0 {W} {H}" role="img" aria-label="约的展开流程图：行为之约、恩典之约及挪亚、亚伯拉罕、摩西、大卫、新约，到新天新地">']
+    o.append(f'<line x1="60" y1="50" x2="60" y2="{H-46}" class="covf-line"/>')
+    for i,(t,d,bc,ref,c) in enumerate(N):
+        y=20+i*rh
+        o.append(f'<g style="--c:{c}"><circle cx="60" cy="{y+36}" r="15" class="covf-dot"/><text x="60" y="{y+42}" class="covf-n" text-anchor="middle">{i+1}</text>'
+                 f'<rect x="96" y="{y}" width="560" height="74" rx="12" class="covf-box"/>'
+                 f'<text x="114" y="{y+27}" class="covf-t">{_h.escape(t)}</text><text x="114" y="{y+54}" class="covf-d">{_h.escape(d)}</text>'
+                 f'<rect x="672" y="{y}" width="212" height="74" rx="12" class="covf-side"/>'
+                 f'<text x="688" y="{y+29}" class="covf-bc">{bc}</text><text x="688" y="{y+56}" class="covf-ref">{ref}</text></g>')
+    o.append('</svg>')
+    mob=''.join(f'<li style="--c:{c}"><b>{_h.escape(t)}</b><span>{_h.escape(d)}</span><small>{bc} · {ref}</small></li>' for t,d,bc,ref,c in N)
+    o.append(f'<ol class="covf-m">{mob}</ol>')
+    o.append('<figcaption>约的展开（本站绘制）：从行为之约到恩典之约，恩典之约在挪亚、亚伯拉罕、摩西、大卫、新约中逐步展开，同一个恩典之约贯穿旧约与新约，最终在新天新地成全。右侧为本站归纳的 BC 条文对应与关键经文；点经文可弹出和合本修订版经文。“行为之约”是后世圣约神学的用语（WCF 7.2），BC 14 称之为“生命的律”。</figcaption></figure>')
+    return "".join(o)
+
 def acts():
     A4=[("创造","Creation","🌅",BLUE,"创1–2","神是谁、怎样说话、创造与护理","1–13",["bc-1","bc-2","bc-12","bc-13"]),
         ("堕落","Fall","🍂",RED,"创3","形像、生命的律、全面败坏、原罪","14–15",["bc-14","bc-15"]),
@@ -43,6 +71,7 @@ def part_bible():
     b+=L2("bb-cov","1.2","圣约神学：一条贯穿 37 条的约之线",
         '<p>欧陆改革宗读圣经的钥匙是<b>约</b>：神以约的方式与人相交。比利时信条成书早于圣约神学的系统化（如 1580 年代以后的乌尔西努、俄利维亚努，以及 17 世纪的寇修斯、威修斯），所以没有专条，但约的思想<b>处处可见</b>：</p>'
         +stk(["约","内容","BC 的落脚点","经文"],cov)+mm
+        +covflow()
         +cards([("💧","最明确的一条：第34条","信徒的婴孩"+Q("BC 34","应当受洗，领受圣约的印记，正如过去以色列的婴孩基于同样的应许受割礼一样")+"。同一个约、同一个应许、换了记号。",GREEN),
                 ("📜","最隐藏的一条：第14条","“"+'生命的律'+"”：人"+Q("BC 14","干犯了从神领受的生命的律")+"——后世称为“工作之约”（WCF 7.2）。",RED),
                 ("🌈","起点：第17条","神"+Q("BC 17","以赐下独生子这一应许安慰人")+"——恩典之约首次宣告。",GOLD),

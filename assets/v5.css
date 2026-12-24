@@ -335,3 +335,19 @@ ol.tl>li:target{outline:2px solid var(--gold);outline-offset:3px;border-radius:1
 .socx-e{font-size:26px}
 .socx-t{font-size:17px;font-weight:800;fill:var(--c)}
 .socx-d{font-size:14px;fill:var(--tx)}
+/* M3 约的展开流程图 */
+.covf svg{width:100%;height:auto;display:block}
+.covf-line{stroke:var(--gold);stroke-width:4;opacity:.6}
+.covf-dot{fill:var(--c)}
+.covf-n{font-size:15px;font-weight:800;fill:#0b1230}
+.covf-box{fill:color-mix(in srgb,var(--c) 14%,transparent);stroke:var(--c);stroke-width:1.5}
+.covf-side{fill:rgba(var(--W),.05);stroke:rgba(var(--W),.18)}
+.covf-t{font-size:19px;font-weight:800;fill:var(--c)}
+.covf-d{font-size:15px;fill:var(--tx)}
+.covf-bc{font-size:17px;font-weight:800;fill:var(--gold2,var(--gold))}
+.covf-ref{font-size:15px;fill:var(--tx)}
+.covf-m{display:none}
+@media (max-width:640px){.covf>svg{display:none}.covf-m{display:block;list-style:none;margin:0;padding:0 0 0 4px}
+.covf-m li{position:relative;margin:0 0 8px 18px;padding:6px 8px;border-left:4px solid var(--c);border-radius:8px;background:rgba(var(--W),.04);display:flex;flex-direction:column;gap:2px}
+.covf-m li::before{content:"";position:absolute;left:-13px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.covf-m b{color:var(--c)}.covf-m small{color:var(--mut)}}
