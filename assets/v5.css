@@ -354,3 +354,8 @@ ol.tl>li:target{outline:2px solid var(--gold);outline-offset:3px;border-radius:1
 /* M5 干净背诵模式 */
 html.cleanrec main details.rfx{display:none!important}
 .cleanbtn{margin:6px 4px}
+/* M6 目录：只看当前部分 + 搜索高亮 */
+#toc.tk-only .tk-i.tk1:not(.is-cur){display:none}
+#toc.tk-only.tk-filter .tk-i.tk1{display:revert}
+mark.tkm{background:var(--gold);color:#1a1400;border-radius:3px;padding:0 1px}
+html:is([data-theme=dawn],[data-theme=parch]) mark.tkm{background:#ffe08a;color:#2a2000}

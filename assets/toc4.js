@@ -13,6 +13,12 @@ var first=ld(KO)==null;
 var items=$$('.tk-i.has',nav);
 function setOpen(li,on,save){li.classList.toggle('open',!!on);var b=li.firstChild.firstChild;if(b&&b.tagName==='BUTTON')b.setAttribute('aria-expanded',on?'true':'false');var id=sidOf(li);if(on)open[id]=1;else delete open[id];if(save!==false)persist()}
 var pt=0;function persist(){clearTimeout(pt);pt=setTimeout(function(){sv(KO,JSON.stringify(Object.keys(open)))},120)}
+var KC='tk4.cur',onlyCur=ld(KC)==='1';
+(function(){var tools=$('.tk-tools',nav);if(!tools)return;var b=d.createElement('button');b.type='button';b.className='tk-b';b.setAttribute('data-tk','only');tools.appendChild(b);
+ b.addEventListener('click',function(){onlyCur=!onlyCur;sv(KC,onlyCur?'1':null);applyOnly()});
+ window.__tkOnlyPaint=function(){b.setAttribute('aria-pressed',onlyCur?'true':'false');b.textContent=onlyCur?'◉ 只看当前部分：开':'◎ 只看当前部分'};})();
+function applyOnly(){nav.classList.toggle('tk-only',onlyCur);if(window.__tkOnlyPaint)window.__tkOnlyPaint()}
+applyOnly();
 /* v5：当前部分置顶并展开，其余部分收起到一级 */items.forEach(function(li){var id=sidOf(li);var top=li.classList.contains('tk1');var on=top?li.classList.contains('is-cur'):(first?false:!!open[id]);if(top&&!on)delete open[id];if(on){li.classList.add('open');li.firstChild.firstChild.setAttribute('aria-expanded','true')}});
 if(first){var c=$('.tk1.is-cur',nav);if(c)open[sidOf(c)]=1}
 nav.addEventListener('click',function(e){
@@ -46,14 +52,19 @@ grip.addEventListener('keydown',function(e){var st=e.shiftKey?64:16,v=curW(),l=l
   if(e.key==='ArrowLeft')v-=st;else if(e.key==='ArrowRight')v+=st;else if(e.key==='Home')v=l[0];else if(e.key==='End')v=l[1];else if(e.key==='Enter'){reset();return}else return;e.preventDefault();apply(v,true)});
 var rt=0;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){var v=curW(),c=clamp(v);if(c!==v)apply(c,false);else aria(v)},120)},{passive:true});
 (function(){var k=wide()?KW:KM,sw=+ld(k);if(sw){var c=clamp(sw);de.style.setProperty(wide()?'--tkw':'--tkwm',c+'px')}aria(curW())})();
+/* v5.2 M6：搜索结果高亮匹配的字 */
+function unmark(li){var a=li.firstChild.lastChild;if(!a)return;[].slice.call(a.querySelectorAll('mark.tkm')).forEach(function(m){m.replaceWith(d.createTextNode(m.textContent))});a.normalize()}
+function mark(li,s){var a=li.firstChild.lastChild;if(!a||!s)return;var w=d.createTreeWalker(a,NodeFilter.SHOW_TEXT),nodes=[],x;while((x=w.nextNode()))nodes.push(x);
+  nodes.forEach(function(nd){var t=nd.nodeValue,low=t.toLowerCase(),i=low.indexOf(s);if(i<0||/\s/.test(s))return;var f=d.createDocumentFragment();f.appendChild(d.createTextNode(t.slice(0,i)));var m=d.createElement('mark');m.className='tkm';m.textContent=t.slice(i,i+s.length);f.appendChild(m);f.appendChild(d.createTextNode(t.slice(i+s.length)));nd.replaceWith(f)})}
+/* ---------- 只看当前部分 ---------- */
 /* ---------- 搜索过滤 ---------- */
 var all=$$('.tk-i',nav).map(function(li){var t=li.firstChild.textContent;return {li:li,t:t.toLowerCase().replace(/\s+/g,'')}});
 var qt=0;if(q)q.addEventListener('input',function(){clearTimeout(qt);qt=setTimeout(filter,90)});
 function filter(){var s=(q.value||'').toLowerCase().replace(/\s+/g,'');
-  if(!s){nav.classList.remove('tk-filter');all.forEach(function(o){o.li.classList.remove('m','mh')});qn.textContent='';none.hidden=true;return}
+  if(!s){nav.classList.remove('tk-filter');all.forEach(function(o){o.li.classList.remove('m','mh');unmark(o.li)});qn.textContent='';none.hidden=true;return}
   nav.classList.add('tk-filter');var n=0;
   all.forEach(function(o){o.li.classList.remove('m','mh')});
-  all.forEach(function(o){if(o.t.indexOf(s)>=0){n++;o.li.classList.add('m','mh');var p=o.li.parentElement.closest('.tk-i');while(p){p.classList.add('m');p=p.parentElement.closest('.tk-i')}}});
+  all.forEach(function(o){unmark(o.li);if(o.t.indexOf(s)>=0){n++;o.li.classList.add('m','mh');mark(o.li,s);var p=o.li.parentElement.closest('.tk-i');while(p){p.classList.add('m');p=p.parentElement.closest('.tk-i')}}});
   qn.textContent=n?n+' 项':'0';none.hidden=n>0}
 /* ---------- 滚动高亮（由 app.js 的观察器调用） ---------- */
 var page=d.body.getAttribute('data-page'),links={};
