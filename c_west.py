@@ -11,7 +11,7 @@ def hcwest():
     rows=json.load(open("data/hc_west.json",encoding="utf-8"))
     body=[]
     for r in rows:
-        hq=("问：" if r.get("hcq") else "答：")+r["hc"]
+        hq=r["hc"]
         body.append([f'<a href="hct.html">主日{r["ld"]}</a><br>HC {r["q"]}',
                      "“"+_h.escape(hq)+"”",
                      f'WSC {r["wsc"]}<br>“{_h.escape(r["wscx"])}”',
