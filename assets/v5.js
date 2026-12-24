@@ -119,3 +119,36 @@ const go=()=>{const bar=document.querySelector("main .secbar")||document.querySe
  if(bar.classList.contains("secbar"))bar.appendChild(b);else bar.insertAdjacentElement("afterend",b)};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
 })();
+/* v5.2 M8：间隔复习队列（37 条钩子）＋ 进度导出 / 导入。进度只存在本机。 */
+(()=>{if(document.body.dataset.page!=="memory")return;const D=document;
+const K="bc52.sr",IV=[0,1,3,7,14,30,60],DAY=864e5;
+const ld=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}};
+const sv=m=>{try{localStorage.setItem(K,JSON.stringify(m))}catch(e){}};
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()};
+const go=()=>{const sec=D.getElementById("mem-hooks");if(!sec)return;const items=[...sec.querySelectorAll(".mi[data-k]")];if(!items.length)return;
+ const info=items.map(e=>({k:e.dataset.k,t:(e.querySelector("b")||{}).textContent||"",n:(e.querySelector("a")||e).childNodes[1]?((e.querySelector("a")||e).childNodes[1].textContent||"").trim():"",h:(e.querySelector("small")||{}).textContent||"",href:(e.querySelector("a")||{getAttribute:()=>"#"}).getAttribute("href")}));
+ const box=D.createElement("section");box.className="srs reveal";box.id="mem-srs";
+ box.innerHTML='<h3 class="srs-h">🔁 间隔复习 <small>答错的条目第二天再出现；答对的间隔逐步拉长（1→3→7→14→30→60 天）</small></h3><div class="srs-stat" aria-live="polite"></div><div class="srs-card" hidden></div><div class="srs-ctl"><button type="button" class="btn" data-srs="start">开始复习</button><button type="button" class="btn ghost" data-srs="all">复习全部 37 条</button><button type="button" class="btn ghost" data-srs="exp">导出进度</button><label class="btn ghost srs-imp">导入进度<input type="file" accept="application/json,.json" hidden></label><span class="srs-msg" aria-live="polite"></span></div><details class="srs-list"><summary>各条复习状态</summary><div class="srs-grid"></div></details>';
+ const h2=sec.querySelector("h2");h2.insertAdjacentElement("afterend",box);
+ const stat=box.querySelector(".srs-stat"),card=box.querySelector(".srs-card"),grid=box.querySelector(".srs-grid"),msg=box.querySelector(".srs-msg");
+ let queue=[],mode="due";
+ const dueList=m=>info.filter(x=>{const s=m[x.k];return !s||s.due<=today()});
+ function paint(){const m=ld(),due=dueList(m),learned=info.filter(x=>m[x.k]).length;
+  stat.textContent=`今天待复习 ${due.length} 条 · 已进入复习 ${learned} / ${info.length} 条`;
+  grid.innerHTML=info.map(x=>{const s=m[x.k];let st="未复习";if(s){const d=Math.round((s.due-today())/DAY);st=d<=0?"今天复习":d+" 天后"}return `<span class="srs-i${s&&s.due<=today()?" due":""}" title="${x.n}">${x.t}<small>${st}</small></span>`}).join("")}
+ function show(){if(!queue.length){card.hidden=false;card.innerHTML='<p class="srs-done">✅ 本轮复习完成。</p>';paint();return}
+  const x=queue[0];card.hidden=false;card.innerHTML=`<div class="srs-q"><b>${x.t}</b> ${x.n}<small>剩 ${queue.length} 条</small></div><button type="button" class="btn ghost" data-srs="reveal">显示记忆钩</button><p class="srs-a" hidden>${x.h} <a href="${x.href}">去看本条 ↗</a></p><div class="srs-ans" hidden><button type="button" class="btn" data-srs="ok">记得 ✓</button><button type="button" class="btn ghost" data-srs="no">忘了 ✗（明天再来）</button></div>`}
+ function grade(ok){const x=queue.shift(),m=ld(),s=m[x.k]||{b:0,due:0};
+  if(ok){s.b=Math.min((s.b||0)+1,IV.length-1);s.due=today()+IV[s.b]*DAY}else{s.b=0;s.due=today()+DAY;queue.push(x)}
+  s.n=(s.n||0)+1;m[x.k]=s;sv(m);show();paint()}
+ box.addEventListener("click",e=>{const b=e.target.closest("[data-srs]");if(!b)return;const a=b.dataset.srs,m=ld();
+  if(a==="start"){queue=dueList(m).slice();show()}
+  else if(a==="all"){queue=info.slice();show()}
+  else if(a==="reveal"){card.querySelector(".srs-a").hidden=false;card.querySelector(".srs-ans").hidden=false;b.hidden=true}
+  else if(a==="ok")grade(true);else if(a==="no")grade(false);
+  else if(a==="exp"){const o={app:"belgic-confession-grokstudy",v:1,at:new Date().toISOString(),data:{}};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);o.data[k]=localStorage.getItem(k)}
+   const u=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:"application/json"}));const l=D.createElement("a");l.href=u;l.download="belgic-progress-"+new Date().toISOString().slice(0,10)+".json";D.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);msg.textContent="已导出本机进度。"}});
+ box.querySelector(".srs-imp input").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);const dd=o&&o.data;if(!dd||typeof dd!=="object")throw 0;let n=0;Object.keys(dd).forEach(k=>{if(typeof dd[k]==="string"){localStorage.setItem(k,dd[k]);n++}});msg.textContent=`已导入 ${n} 项进度，正在刷新…`;setTimeout(()=>location.reload(),700)}catch(x){msg.textContent="导入失败：文件格式不对。"}e.target.value=""};r.readAsText(f)});
+ paint()};
+if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",go);else go();
+})();
