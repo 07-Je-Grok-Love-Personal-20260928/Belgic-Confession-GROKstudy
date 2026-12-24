@@ -377,3 +377,7 @@ html:is([data-theme=dawn],[data-theme=parch]) mark.tkm{background:#ffe08a;color:
 .srs-i{font-size:.8rem;padding:3px 6px;border-radius:8px;background:rgba(var(--W),.05);display:flex;justify-content:space-between;gap:4px}
 .srs-i small{color:var(--mut)}.srs-i.due{outline:1px solid var(--gold)}
 .srs-msg{font-size:.82rem;color:var(--mut)}
+/* M9 扩大点击区域（外观大小不变，用透明伪元素扩展到约 44px） */
+#thmb,.dk-nv,.dk-th,.f5b,.tk-tg,.f5d,.svtab{position:relative}
+#thmb::after,.dk-nv::after,.dk-th::after,.f5b::after,.tk-tg::after,.f5d::after,.svtab::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100%,44px);height:max(100%,44px)}
+.tk-tg::after{width:max(100%,36px)}
