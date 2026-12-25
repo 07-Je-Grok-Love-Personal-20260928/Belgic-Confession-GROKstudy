@@ -102,7 +102,7 @@ def _live(mid, cap):
 
 def duo(mid, title, svg, places, cap, route=None, lines=None, view=None, z=5, maxZ=8, cls=""):
     return (f'<div class="mapduo {cls}" id="duo-{mid}">'
-            f'<figure class="sche reveal" aria-label="示意图：{title}">{svg}<figcaption><b>示意图（本站绘制，零网络）</b> · {cap}</figcaption></figure>'
+            f'<figure class="sche reveal" aria-label="示意图：{title}"><div class="sche-sc">{svg}</div><span class="sch-hint" aria-hidden="true">← 左右滑动 →</span><figcaption><b>示意图（本站绘制，零网络）</b> · {cap}</figcaption></figure>'
             +_live(mid, title)+_js(mid, places, route, lines, view, z, maxZ)+'</div>')
 
 # ---------- 示意 SVG ----------

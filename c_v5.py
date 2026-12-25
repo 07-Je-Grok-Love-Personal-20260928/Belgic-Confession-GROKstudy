@@ -29,13 +29,27 @@ def scripture_map():
         m=re.match(r"^(\D+)(\d+):(\d+)(?:-(\d+))?$",k)
         if m:
             for v in range(int(m.group(3)),int(m.group(4) or m.group(3))+1): vs[f"{m.group(1)}{m.group(2)}:{v}"]+=1
+    titles={int(a["n"]):re.sub(r"^第[^\s]+条\s*","",a["title"]).strip() for a in J("bc")["articles"]}
+    by_bk=collections.defaultdict(lambda:collections.defaultdict(list))
+    for n,k in R:
+        b0=re.match(r"\D+",k).group(0)
+        by_bk[b0][n].append(k)
     top=bk.most_common(12); mx=top[0][1]
-    rows=""
+    rows=""; bkdata={}
     for i,(b,c) in enumerate(top):
         y=18+i*30; w=round(c/mx*520); col="#81b29a" if S.ORDER[b]<39 else ("#d4af37" if i<2 else "#5aa9e6")
-        rows+=(f'<g class="b5" style="--i:{i}"><text x="118" y="{y+15}" text-anchor="end" class="bl">{S.FULL[b]}</text>'
+        arts=[]
+        for n in sorted(by_bk[b]):
+            rs=by_bk[b][n]; uniq=list(dict.fromkeys(rs))
+            arts.append({"n":n,"t":titles.get(n,""),"c":len(rs),"r":uniq[:8],"m":max(0,len(uniq)-8)})
+        bkdata[b]={"name":S.FULL[b],"total":c,"arts":arts}
+        rows+=(f'<g class="b5" data-bk="{b}" role="button" tabindex="0" aria-expanded="false" aria-controls="v5bk-panel" '
+               f'aria-label="展开 {S.FULL[b]}（{c} 处，涉及 {len(arts)} 条）引用的比利时信条条文" style="--i:{i}">'
+               f'<rect class="b5hit" x="2" y="{y-4}" width="716" height="28" rx="7"/>'
+               f'<text x="118" y="{y+15}" text-anchor="end" class="bl">{S.FULL[b]}</text>'
                f'<rect x="128" y="{y}" width="{w}" height="20" rx="6" fill="{col}"/><text x="{136+w}" y="{y+15}" class="bv">{c}</text></g>')
-    bar=f'<svg class="v5bar" viewBox="0 0 720 {30+12*30}" role="img" aria-label="BC 引用最多的 12 卷书">{rows}</svg>'
+    bar=f'<svg class="v5bar" viewBox="0 0 720 {30+12*30}" role="img" aria-label="BC 引用最多的 12 卷书（点击任一卷展开条文列表）">{rows}</svg>'
+    bkjson=json.dumps(bkdata,ensure_ascii=False).replace("</","<\\/")
     p=round(nt/N*100)
     donut=(f'<svg class="v5donut" viewBox="0 0 120 120" role="img" aria-label="新约 {p}% · 旧约 {100-p}%"><circle cx="60" cy="60" r="46" class="d0"/>'
            f'<circle cx="60" cy="60" r="46" class="d1" pathLength="100" stroke-dasharray="{p} 100"/><text x="60" y="58" text-anchor="middle" class="dn">{p}%</text><text x="60" y="76" text-anchor="middle" class="ds">新约</text></svg>')
@@ -49,8 +63,9 @@ def scripture_map():
     rom=bk["罗"]; jn=bk["约"]
     body=(f'<p class="lead5">把 CCI《比利时信条》37 条正文与脚注里的每一处经文都数一遍（本站程序实算）：共 <b>{N}</b> 处，涉及 <b>{len(bk)}</b> 卷书。信条的每一句都要<b>回到圣经去核对</b>（BC 7）。</p>'
           f'<div class="v5stat"><div><b>{N}</b><small>处经文</small></div><div><b>{len(bk)}</b><small>卷书</small></div><div><b>{nt}</b><small>新约</small></div><div><b>{ot}</b><small>旧约</small></div></div>'
-          f'<div class="v5chart reveal"><figure class="v5f1"><figcaption>引用最多的 12 卷书（金＝前二，蓝＝新约，绿＝旧约）</figcaption>{bar}</figure>'
-          f'<figure class="v5f2">{donut}<figcaption>新约 {nt} · 旧约 {ot}</figcaption></figure></div>'
+          f'<div class="v5chart reveal"><figure class="v5f1"><figcaption>引用最多的 12 卷书（金＝前二，蓝＝新约，绿＝旧约 · <b>点击任一卷展开 BC 条文</b>）</figcaption>{bar}</figure>'
+          f'<figure class="v5f2">{donut}<figcaption>新约 {nt} · 旧约 {ot}</figcaption></figure>'
+          f'<div class="v5bk-panel" id="v5bk-panel" hidden aria-live="polite"></div><script type="application/json" id="v5bk-data">{bkjson}</script></div>'
           +key(f'<b>约翰福音（{jn} 处）与罗马书（{rom} 处）</b>是 BC 的两根柱子：约翰福音撑起「基督是谁」（BC 10、18–19），罗马书撑起「罪人怎样称义」（BC 14–16、22–23）。')
           +stk(["分群","经文数","最倚重的三卷书"],gr)
           +f'<h4 class="v5h">被引最多的十节经文（点一下读和合本修订版）</h4><ul class="v5top">{chips}</ul>'
@@ -83,10 +98,15 @@ def film():
     for i,(y,t,cap,k,c) in enumerate(FILM):
         sc+=(f'<g class="f5s{" on" if i==0 else ""}" data-i="{i}" style="--c:{c}"><rect width="420" height="300" fill="{c}" opacity=".08"/>{_scene(k,c)}'
              f'<text x="24" y="40" class="f5y">{y}</text><text x="24" y="66" class="f5t">{t}</text></g>')
-    caps="".join(f'<p class="f5c{" on" if i==0 else ""}" data-i="{i}"><b style="color:{c}">{y} · {t}</b>{cap}</p>' for i,(y,t,cap,k,c) in enumerate(FILM))
+    def _sublines(y,t,cap,c):
+        parts=[p for p in re.split(r"(?<=[。；])",cap) if p]
+        return f'<b class="f5line" style="--li:0;color:{c}">{y} · {t}</b>'+"".join(f'<span class="f5line" style="--li:{j+1}">{p}</span>' for j,p in enumerate(parts))
+    caps="".join(f'<p class="f5c{" on" if i==0 else ""}" data-i="{i}">{_sublines(y,t,cap,c)}</p>' for i,(y,t,cap,k,c) in enumerate(FILM))
     dots="".join(f'<button type="button" class="f5d{" on" if i==0 else ""}" data-i="{i}" aria-label="第 {i+1} 镜：{y} {t}" style="--c:{c}"><i></i><span>{y}</span></button>' for i,(y,t,cap,k,c) in enumerate(FILM))
+    yrs="".join(f'<button type="button" class="f5yr{" on" if i==0 else ""}" data-i="{i}" style="--c:{c}" aria-label="跳至第 {i+1} 镜：{y} {t}" title="{y} · {t}"><i></i><span>{y}</span></button>' for i,(y,t,cap,k,c) in enumerate(FILM))
     player=(f'<figure class="film5 reveal" data-film aria-label="动画短片：1561–1619 六个镜头"><div class="f5screen"><svg viewBox="0 0 420 300" role="img" aria-label="动画镜头">{sc}</svg>'
-            f'<div class="f5bar"><button type="button" class="f5b" data-f="prev" aria-label="上一镜">⏮</button><button type="button" class="f5b f5play" data-f="play" aria-label="播放/暂停">▶</button><button type="button" class="f5b" data-f="next" aria-label="下一镜">⏭</button><span class="f5prog"><i></i></span></div></div>'
+            f'<div class="f5bar"><button type="button" class="f5b" data-f="prev" aria-label="上一镜">⏮</button><button type="button" class="f5b f5play" data-f="play" aria-label="播放/暂停">▶</button><button type="button" class="f5b" data-f="next" aria-label="下一镜">⏭</button><span class="f5prog"><i></i></span></div>'
+            f'<div class="f5timeline" role="group" aria-label="年代进度条（1561–1619）"><div class="f5track"><span class="f5fill"></span></div><div class="f5years">{yrs}</div></div></div>'
             f'<div class="f5side"><div class="f5dots">{dots}</div><div class="f5caps" aria-live="polite">{caps}</div></div>'
             '<figcaption>本站绘制的 SVG 动画（不联网、无视频文件）。进入视野才播放；系统开启「减少动态效果」时不自动播放。</figcaption></figure>')
     body=('<p>六个镜头把「写—送—乱—囚—死—存」串成一条因果链。看完能说出：<span class="mk-k">为什么写</span>（抗议逼迫、表明不是叛乱者）、<span class="mk-k">付了什么代价</span>、<span class="mk-k">为什么还在</span>。</p>'

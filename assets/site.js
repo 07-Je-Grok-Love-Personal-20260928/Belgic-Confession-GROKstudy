@@ -450,14 +450,14 @@ W.addEventListener("scroll",re,{passive:true});W.addEventListener("resize",re,{p
 D.addEventListener("pointerover",e=>{if(!data&&e.target.closest&&e.target.closest(".sv"))load().catch(()=>{})},{passive:true});
 W.SV={open,close,load};
 })();
-/* v5 动画短片：进入视野才播放；可手动切镜 */
+/* v5.3 L1 动画短片：进入视野才播放；年代进度条 + 字幕逐句淡入；可手动切镜 */
 (()=>{const D=document;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-D.querySelectorAll("[data-film]").forEach(f=>{const S=[...f.querySelectorAll(".f5s")],C=[...f.querySelectorAll(".f5c")],B=[...f.querySelectorAll(".f5d")],pb=f.querySelector(".f5play"),pi=f.querySelector(".f5prog i");let i=0,t=0,on=false,vis=false,user=false;const dur=6000;f.style.setProperty("--dur",dur+"ms");
-const go=n=>{i=(n+S.length)%S.length;[S,C,B].forEach(a=>a.forEach((e,k)=>e.classList.toggle("on",k===i)));if(pi){pi.style.animation="none";void pi.offsetWidth;pi.style.animation=""}};
+D.querySelectorAll("[data-film]").forEach(f=>{const S=[...f.querySelectorAll(".f5s")],C=[...f.querySelectorAll(".f5c")],B=[...f.querySelectorAll(".f5d")],Y=[...f.querySelectorAll(".f5yr")],pb=f.querySelector(".f5play"),pi=f.querySelector(".f5prog i"),fl=f.querySelector(".f5fill");let i=0,t=0,on=false,vis=false,user=false;const dur=6500;f.style.setProperty("--dur",dur+"ms");
+const go=n=>{i=(n+S.length)%S.length;[S,C,B,Y].forEach(a=>a.forEach((e,k)=>e.classList.toggle("on",k===i)));Y.forEach((e,k)=>e.classList.toggle("done",k<i));if(fl)fl.style.width=(S.length>1?(i/(S.length-1))*100:100)+"%";if(pi){pi.style.animation="none";void pi.offsetWidth;pi.style.animation=""}const ci=C[i];if(ci&&!RM){const ls=ci.querySelectorAll(".f5line");ls.forEach(el=>el.style.animation="none");void ci.offsetWidth;ls.forEach(el=>el.style.animation="")}};
 const tick=()=>{clearTimeout(t);if(on&&vis)t=setTimeout(()=>{go(i+1);tick()},dur)};
 const play=p=>{on=p;f.classList.toggle("play",p&&vis);pb.textContent=p?"⏸":"▶";tick()};
-f.addEventListener("click",e=>{const d=e.target.closest(".f5d");if(d){user=true;go(+d.dataset.i);tick();return}const b=e.target.closest("[data-f]");if(!b)return;user=true;const a=b.dataset.f;if(a==="play")play(!on);else{go(i+(a==="next"?1:-1));tick()}});
-new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis&&!on&&!user&&!RM)play(true);else{f.classList.toggle("play",on&&vis);tick()}}),{threshold:.35}).observe(f)})})();
+f.addEventListener("click",e=>{const d=e.target.closest(".f5d,.f5yr");if(d){user=true;go(+d.dataset.i);tick();return}const b=e.target.closest("[data-f]");if(!b)return;user=true;const a=b.dataset.f;if(a==="play")play(!on);else{go(i+(a==="next"?1:-1));tick()}});
+new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;f.classList.toggle("off",!vis);if(vis&&!on&&!user&&!RM)play(true);else{f.classList.toggle("play",on&&vis);tick()}}),{threshold:.35}).observe(f)})})();
 /* v5 图标坞导航 */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-nav]");if(!b)return;const k=b.dataset.nav,de=document.documentElement;
  if(k==="back")history.back();else if(k==="fwd")history.forward();else if(k==="top")scrollTo({top:0,behavior:"smooth"});else if(k==="bot")scrollTo({top:de.scrollHeight,behavior:"smooth"});else if(k==="home")location.href="index.html";
@@ -513,7 +513,7 @@ let allOpen=false,tn=0,tt=0;
 D.addEventListener("toggle",e=>{if(e.target&&e.target.tagName==="DETAILS"&&e.target.open){tn++;clearTimeout(tt);tt=setTimeout(()=>{if(tn>=8){allOpen=true;lazy.slice().forEach(d=>{fill(d);d.open=true})}tn=0},0)}},true);
 const hash=()=>{const id=decodeURIComponent(location.hash.slice(1));if(!id||!lazy.length)return;for(const d of lazy.slice()){if([...d.__lz.content.querySelectorAll("[id]")].some(x=>x.id===id)||d.__lz.content.getElementById&&d.__lz.content.getElementById(id)){fill(d);const el=D.getElementById(id);if(el){const p=el.closest("details");if(p)p.open=true;el.scrollIntoView()}}}};
 addEventListener("hashchange",hash);addEventListener("load",()=>setTimeout(hash,50));
-addEventListener("beforeprint",fillAll);addEventListener("beforematch",fillAll,true);
+addEventListener("beforeprint",()=>{fillAll();D.querySelectorAll("main details:not([open])").forEach(d=>{d.dataset.printOpened="1";d.open=true})});addEventListener("afterprint",()=>{D.querySelectorAll("main details[data-print-opened]").forEach(d=>{d.open=false;delete d.dataset.printOpened})});addEventListener("beforematch",fillAll,true);
 const mo=new MutationObserver(ms=>{for(const m of ms){const d=m.target;if(d.tagName==="DETAILS"&&d.open&&d.__lz)fill(d)}});
 D.addEventListener("DOMContentLoaded",()=>mo.observe(D.body,{attributes:true,attributeFilter:["open"],subtree:true}));
 window.__lzFill=fillAll;
@@ -562,3 +562,83 @@ const go=()=>{const sec=D.getElementById("mem-hooks");if(!sec)return;const items
  paint()};
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",go);else go();
 })();
+
+/* v5.3 L2：经文版图点击书卷展开 BC 条文列表 */
+(()=>{const D=document;const dataEl=D.getElementById("v5bk-data"),panel=D.getElementById("v5bk-panel");
+if(!dataEl||!panel)return;let db={};try{db=JSON.parse(dataEl.textContent||"{}")}catch(e){return}
+const bars=[...D.querySelectorAll(".v5bar .b5[data-bk]")];let active=null;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function close(){active=null;bars.forEach(g=>{g.classList.remove("on");g.setAttribute("aria-expanded","false")});panel.hidden=true;panel.innerHTML=""}
+function open(bk){const info=db[bk];if(!info)return;if(active===bk){close();return}
+ active=bk;bars.forEach(g=>{const on=g.dataset.bk===bk;g.classList.toggle("on",on);g.setAttribute("aria-expanded",String(on))});
+ const cards=info.arts.map(a=>{const refs=a.r.join("、")+(a.m>0?" 等"+(a.r.length+a.m)+"处":"");
+  return '<div class="v5bk-card"><a class="v5bk-a" href="bc.html#bx-'+a.n+'"><b>第 '+a.n+' 条</b><span>'+esc(a.t)+'</span><small>×'+a.c+'</small></a><div class="v5bk-refs">'+esc(refs)+'</div></div>'}).join("");
+ panel.innerHTML='<div class="v5bk-hd"><div><b>'+esc(info.name)+'</b><small>共 '+info.total+' 处引用 · 涉及 '+info.arts.length+' 条《比利时信条》</small></div><button type="button" class="v5bk-close" aria-label="收起条文列表">收起 ✕</button></div><div class="v5bk-grid">'+cards+'</div>';
+ panel.hidden=false;panel.querySelector(".v5bk-close").onclick=close}
+bars.forEach(g=>{g.addEventListener("click",()=>open(g.dataset.bk));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open(g.dataset.bk)}})})})();
+
+/* v5.3 L3：记录上次阅读页面与小节，并在首页显示「继续上次阅读」 */
+(()=>{const D=document,PG=D.body.dataset.page,K="bc.last";
+const pages=(window.TEC&&window.TEC.pages)||[];
+const pmap=Object.fromEntries(pages.map(p=>[p.k,p]));
+if(PG&&PG!=="index"&&pmap[PG]){
+ const save=(secId,secTitle)=>{try{localStorage.setItem(K,JSON.stringify({pg:PG,f:pmap[PG].f,t:pmap[PG].t,h:secId||"",s:secTitle||"",at:Date.now()}))}catch(e){}};
+ const curSec=()=>{const id=decodeURIComponent(location.hash.slice(1));if(id){const el=D.getElementById(id);if(el){const hd=el.querySelector("h2,h3,h4");return [id,hd?hd.textContent.trim().slice(0,40):""]}}return ["",""]};
+ const init=curSec();save(init[0],init[1]);
+ addEventListener("hashchange",()=>{const s=curSec();save(s[0],s[1])});
+ let st=0;addEventListener("scroll",()=>{if(st)return;st=setTimeout(()=>{st=0;const secs=[...D.querySelectorAll("main section.l2[id],main section.l3[id]")];let hit=null;for(const x of secs){const r=x.getBoundingClientRect();if(r.top<=160&&r.bottom>40)hit=x}if(hit){const hd=hit.querySelector("h3,h4");save(hit.id,hd?hd.textContent.trim().slice(0,40):"")}},600)},{passive:true});
+}else if(PG==="index"){
+ const box=D.getElementById("resume-box");if(!box)return;
+ let rec=null;try{rec=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}
+ if(!rec||!rec.f||rec.pg==="index")return;
+ const url=rec.f+(rec.h?"#"+encodeURIComponent(rec.h):"");
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ box.innerHTML='<div class="resume-meta"><small>上次阅读</small><b>'+esc(rec.t)+(rec.s?' · '+esc(rec.s):'')+'</b></div><div class="resume-act"><a class="btn resume-go" href="'+url+'">继续上次阅读 →</a></div>';
+ box.hidden=false;
+}})();
+
+/* v5.3 L5：全站键盘翻页（← / →）与快捷键帮助（?） */
+(()=>{const D=document;let modal=null,lastFocus=null;
+function buildModal(){if(modal)return modal;modal=D.createElement("div");modal.id="kb-modal";modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-labelledby","kb-title");modal.hidden=true;
+ modal.innerHTML='<div class="kb-card"><div class="kb-hd"><h3 id="kb-title">⌨ 键盘快捷键</h3><button type="button" class="kb-x" aria-label="关闭快捷键帮助">✕</button></div><ul class="kb-list">'
+  +'<li><span>上一页 / 下一页</span><span class="kb-keys"><kbd>←</kbd><kbd>→</kbd></span></li>'
+  +'<li><span>打开或关闭本帮助</span><span class="kb-keys"><kbd>?</kbd></span></li>'
+  +'<li><span>关闭弹窗、帮助或全屏地图</span><span class="kb-keys"><kbd>Esc</kbd></span></li>'
+  +'<li><span>页内查找（自动展开折叠块）</span><span class="kb-keys"><kbd>Ctrl</kbd>+<kbd>F</kbd></span></li>'
+  +'<li><span>展开经文弹窗或书卷条文</span><span class="kb-keys"><kbd>Enter</kbd> / <kbd>Space</kbd></span></li>'
+  +'</ul></div>';
+ D.body.appendChild(modal);
+ modal.querySelector(".kb-x").onclick=closeModal;
+ modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+ return modal}
+function openModal(){const m=buildModal();lastFocus=D.activeElement;m.hidden=false;m.querySelector(".kb-x").focus()}
+function closeModal(){if(!modal||modal.hidden)return;modal.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
+D.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-kb-open]"))openModal()});
+const isEditable=el=>{if(!el)return false;const tag=el.tagName;return tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||el.isContentEditable||!!(el.closest&&el.closest("[contenteditable]"))};
+D.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&modal&&!modal.hidden){e.preventDefault();closeModal();return}
+ if(isEditable(e.target))return;
+ if(e.key==="?"&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();if(modal&&!modal.hidden)closeModal();else openModal();return}
+ if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+ if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
+ if(modal&&!modal.hidden)return;
+ const sv=D.getElementById("svpop");if(sv&&!sv.hidden)return;
+ if(D.querySelector(".lm-full"))return;
+ if(e.target&&e.target.closest&&e.target.closest('#tocgrip,[role="tablist"],[role="slider"],.leaflet-container,[data-film],.v5bar'))return;
+ const sel=e.key==="ArrowLeft"?".pager a.pg.prev":".pager a.pg.next";
+ const link=D.querySelector(sel);
+ if(link&&link.href){e.preventDefault();location.href=link.href}
+})})();
+
+/* v5.3 L6：atlas 示意图横向滚动渐隐与左右滑动提示 */
+(()=>{const D=document;
+function sync(fig){const sc=fig.querySelector(".sche-sc");if(!sc)return;
+ const can=sc.scrollWidth>sc.clientWidth+4;
+ const end=!can||sc.scrollLeft+sc.clientWidth>=sc.scrollWidth-8;
+ fig.classList.toggle("can-scroll",can);fig.classList.toggle("at-end",end)}
+function init(){const figs=[...D.querySelectorAll("figure.sche")];if(!figs.length)return;
+ figs.forEach(fig=>{const sc=fig.querySelector(".sche-sc");if(!sc)return;
+  sc.addEventListener("scroll",()=>sync(fig),{passive:true});sync(fig)});
+ addEventListener("resize",()=>figs.forEach(sync),{passive:true});
+ addEventListener("load",()=>figs.forEach(sync))}
+if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",init);else init()})();
