@@ -1,6 +1,6 @@
-# belgic-confession-20261223-v5.2-GROKstudy
+# belgic-confession-20261224-v5.3-GROKstudy
 
-**《比利时信条》（Belgic Confession, 1561）· 欧陆改革宗深读**：简体中文多页学习站，页脚版本号为 `v20261223-5.2`（v5.2.0）。
+**《比利时信条》（Belgic Confession, 1561）· 欧陆改革宗深读**：简体中文多页学习站，页脚版本号为 `v20261224-5.3`（v5.3.0）。
 
 站点从整本圣经与圣约的大图景讲起，然后讲历史、地理与文化（并配地图集），再把 37 条逐条展开。之后是专题深析、三项联合信条比较、威斯敏斯特对照，以及 BC / HC / Dort 与三大信经的原文背诵版、记忆自测。
 
@@ -8,19 +8,20 @@
 >
 > **经文规则**：经文弹窗只用《圣经和合本修订版》（2010，上帝版，© 香港圣经公会），文字取自信望爱站 FHL（版本代号 rcuv），随站离线打包。不另造经文，也不以旧和合本替代。
 
-## 在线地址（当前 v5.2.0）
+## 在线地址（当前 v5.3.0）
 
 | 部署 | 地址 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/Belgic-Confession-GROKstudy/ |
-| Surge | https://belgic-confession-20261223-v5.2-grokstudy.surge.sh/ |
-| Netlify | https://belgic-confession-20261223-v5-2-grokstudy.netlify.app/ |
+| Surge | https://belgic-confession-20261224-v5.3-grokstudy.surge.sh/ |
+| Netlify | https://belgic-confession-20261224-v5-3-grokstudy.netlify.app/ |
 | 代码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/Belgic-Confession-GROKstudy |
 
-Netlify 站点名不能包含“.”，所以 Netlify 地址里写作 `v5-2`，内容与其他两处相同，都是 v5.2.0。
+Netlify 站点名不能包含“.”，所以 Netlify 地址里写作 `v5-3`，内容与其他两处相同，都是 v5.3.0。
 
 较早版本仍保留为还原点（旧站全部保持在线）：
 
+- v5.2.0：[发布](https://github.com/07-Je-Grok-Love-Personal-20260928/Belgic-Confession-GROKstudy/releases/tag/v5.2.0) · https://belgic-confession-20261223-v5.2-grokstudy.surge.sh/ · https://belgic-confession-20261223-v5-2-grokstudy.netlify.app/
 - v5.1.0：[发布](https://github.com/07-Je-Grok-Love-Personal-20260928/Belgic-Confession-GROKstudy/releases/tag/v5.1.0) · https://belgic-confession-20261211-v5.1-grokstudy.surge.sh/ · https://belgic-confession-20261211-v5-1-grokstudy.netlify.app/
 - v5.0.0：[发布](https://github.com/07-Je-Grok-Love-Personal-20260928/Belgic-Confession-GROKstudy/releases/tag/v5.0.0) · https://belgic-confession-20261129-v5-grokstudy.surge.sh/ · https://belgic-confession-20261129-v5-grokstudy.netlify.app/
 - v4.0.0：[发布](https://github.com/07-Je-Grok-Love-Personal-20260928/Belgic-Confession-GROKstudy/releases/tag/v4.0.0) · https://belgic-confession-20261114-v4-grokstudy.surge.sh/ · https://belgic-confession-20261114-v4-grokstudy.netlify.app/
@@ -30,6 +31,17 @@ Netlify 站点名不能包含“.”，所以 Netlify 地址里写作 `v5-2`，�
 - v1.0.0：[标签](https://github.com/07-Je-Grok-Love-Personal-20260928/Belgic-Confession-GROKstudy/releases/tag/v1.0.0) · https://belgic-confession-20261023-v1-grokstudy.surge.sh/ · https://belgic-confession-20261023-v1-grokstudy.netlify.app/
 
 命名规则：仓库名只用主题（`Belgic-Confession-GROKstudy`）；Surge / Netlify 的域名用“主题-日期-版本-grokstudy”。
+
+## v5.3.0 说明（2026-12-24 21:01 PST）
+
+按 v5.1 评审（`REVIEW-v5.1.md`）完成全部低优先级优化（L1–L6），并进行全站 6 套主题全宽度回归检验。
+
+- **L1（hist 2.10 动画短片）**：六镜头短片「写·送·乱·囚·死·存」新增带 6 个年份节点（1561、1562、1566、1567、1567.5.31、1619）的可点击年代进度条；旁白升级为字幕式逐句淡入动画，与镜头切换同步，尊重 `prefers-reduced-motion` 且离屏暂停。
+- **L2（bible 1.7 经文版图）**：柱状图 12 卷书均支持鼠标点击与键盘（Enter/Space）展开，展示引用该卷的全部《比利时信条》条文、引用次数、经文节次与直达链接（`bc.html#bx-N`）。
+- **L3（index 首页）**：手机端（`<= 640px`）入口卡片与视觉工具卡片切换为紧凑两列网格；新增「继续上次阅读」横幅按钮，通过 `localStorage` 自动记录最近访问的页面与小节。
+- **L4（全站打印样式）**：新增完整 `@media print` 样式，白底黑字、隐藏导航/目录/浮钮/交互控件、避免卡片与表格断页；`beforeprint` 自动还原懒加载 `<template>` 并展开全部折叠 `<details>`，页脚打印站点、版本号与 CCI / RCUV 出处说明。
+- **L5（全站键盘翻页与快捷键帮助）**：支持 `←` / `→` 在上下页间切换（输入框、修饰键、弹窗或交互控件内自动忽略）；按 `?` 或点击页脚「⌨ 快捷键 (?)」打开快捷键帮助弹窗。
+- **L6（atlas 示意图横向滚动提示）**：手机端可横向滚动的示意图容器右侧新增渐隐遮罩与「← 左右滑动 →」提示，滚到尽头或宽屏无溢出时自动隐去。
 
 ## v5.2.0 说明（2026-12-23 20:56，太平洋时间 PST）
 
