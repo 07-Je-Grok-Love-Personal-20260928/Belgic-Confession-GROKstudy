@@ -191,3 +191,6 @@ html[data-theme=grape]{--mut:#cfc0e2;--gtx:#f0c674}
 .tp-svg text{fill:currentColor}
 .tp-svg{width:100%;max-width:760px;height:auto;display:block;margin:12px auto;border-radius:14px;border:1px solid var(--bd);background:var(--card);padding:10px}
 @media print{header.top,.mm-tabs,.page-notes{display:none!important}}
+
+/* v6.0 QA: 窄屏地图状态文字允许换行，避免省略号裁切加载/失败提示 */
+.mapbar .mapstat{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.35}

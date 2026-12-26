@@ -68,7 +68,7 @@ with sync_playwright() as p:
     # L3: index.html mobile 2-col entry cards + Continue Reading banner
     ctx = b.new_context(viewport={"width": 390, "height": 844})
     pg = ctx.new_page()
-    pg.goto(BASE + "index.html")
+    pg.goto(BASE + "guide.html")
     pg.wait_for_timeout(300)
     cols = pg.evaluate("""() => {
       const s = [...document.querySelectorAll('.steps .step')].slice(0, 2).map(e => e.getBoundingClientRect());
@@ -98,14 +98,14 @@ with sync_playwright() as p:
       const bg = getComputedStyle(document.body).backgroundColor;
       const col = getComputedStyle(document.body).color;
       const toc = getComputedStyle(document.getElementById('toc')).display;
-      const tabs = getComputedStyle(document.querySelector('.ptabs')).display;
+      const tabs = getComputedStyle(document.querySelector('header.top')).display;
       const attr = getComputedStyle(document.querySelector('.print-attr')).display;
       const closed = document.querySelectorAll('main details:not([open])').length;
       const templates = document.querySelectorAll('main template.lz').length;
       return { bg, col, toc, tabs, attr, closed, templates };
     }""")
     chk(pr["bg"] == "rgb(255, 255, 255)" and pr["col"] == "rgb(17, 17, 17)", f"L4: print white bg & dark text ({pr['bg']}, {pr['col']})")
-    chk(pr["toc"] == "none" and pr["tabs"] == "none", f"L4: print hides TOC & tabs ({pr['toc']}, {pr['tabs']})")
+    chk(pr["toc"] == "none" and pr["tabs"] == "none", f"L4: print hides TOC & top nav ({pr['toc']}, {pr['tabs']})")
     chk(pr["attr"] == "block", f"L4: print shows source attribution ({pr['attr']})")
     chk(pr["closed"] == 0 and pr["templates"] == 0, f"L4: beforeprint expands all details & templates (closed={pr['closed']}, templates={pr['templates']})")
     ctx.close()
