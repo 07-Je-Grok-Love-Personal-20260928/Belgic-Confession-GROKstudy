@@ -108,8 +108,24 @@ def consolidate_notes(h, k):
             return ""
         h = pat.sub(_rep, h)
 
-    # 1. 笔记标记图例 .mklegend
-    _pull(re.compile(r'<div class="mklegend"[^>]*>.*?</div>', re.S))
+    # 1. 笔记标记图例 .mklegend（支持嵌套 <div>）
+    def _pull_div(cls_pat):
+        nonlocal h
+        pat = re.compile(r'<div class="[^"]*\b' + cls_pat + r'\b[^"]*"[^>]*>')
+        while True:
+            m = pat.search(h)
+            if not m: break
+            depth = 1; i = m.end()
+            for tm in re.finditer(r'<(/?)div\b[^>]*>', h[i:]):
+                depth += -1 if tm.group(1) else 1
+                if depth == 0:
+                    end = i + tm.end()
+                    collected.append(h[m.start():end])
+                    h = h[:m.start()] + h[end:]
+                    break
+            else:
+                break
+    _pull_div('mklegend')
     # 2. 顶部辅助展开提示条 .secbar
     _pull(re.compile(r'<div class="secbar">.*?</div>', re.S))
     # 3. PDF 差异未计入说明 .pdfnote
@@ -149,5 +165,6 @@ def consolidate_notes(h, k):
 
 def post(h, k):
     h = clean_inline(h)
+    h = re.sub(r'<details class="mkdefs"\s+open>', '<details class="mkdefs">', h)
     h = consolidate_notes(h, k)
     return h

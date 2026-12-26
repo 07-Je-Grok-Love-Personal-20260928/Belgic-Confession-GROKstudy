@@ -53,9 +53,9 @@ header.top .ndd a small{grid-column:2;font-size:11px;font-weight:400;color:var(-
 
 /* ===== v6.0 五模式图标记忆图（参照 whole-bible-study mm.css） ===== */
 .mm-wrap{margin:14px 0 22px}
-h3.mmh{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:0 0 8px;font-size:1.08rem;color:var(--ink)}
-h3.mmh .mmi{font-size:1.1em}
-h3.mmh .mmc{font-size:.74rem;font-weight:600;color:var(--mut);padding:2px 9px;border-radius:999px;border:1px solid var(--bd);background:rgba(var(--A),.07)}
+.mmh{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:0 0 8px;font-size:1.08rem;color:var(--ink)}
+.mmh .mmi{font-size:1.1em}
+.mmh .mmc{font-size:.74rem;font-weight:600;color:var(--mut);padding:2px 9px;border-radius:999px;border:1px solid var(--bd);background:rgba(var(--A),.07)}
 .mm{position:relative;padding:10px 8px 9px;border-radius:16px;border:1px solid var(--bd);
   background:linear-gradient(135deg,rgba(var(--A),.08),transparent 46%),var(--card);
   contain:layout paint;max-width:100%;box-sizing:border-box;overflow-anchor:none}
@@ -67,6 +67,7 @@ h3.mmh .mmc{font-size:.74rem;font-weight:600;color:var(--mut);padding:2px 9px;bo
 .mm-tab:hover{border-color:rgba(var(--A),.55);background:rgba(var(--A),.14)}
 .mm-tab:active{transform:scale(.96)}
 .mm-tab.on{background:rgba(var(--A),.26);border-color:rgba(var(--A),.68);color:var(--ink);font-weight:700}
+.mm-p[hidden]{display:none!important}
 .mm-g{display:grid;gap:4px;grid-template-columns:repeat(auto-fill,minmax(5.3rem,1fr))}
 /* 37条与52主日手机一屏紧凑全览：小字精细图块，核心主题完整不截断 */
 .mm-bc37{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -77,7 +78,7 @@ h3.mmh .mmc{font-size:.74rem;font-weight:600;color:var(--mut);padding:2px 9px;bo
 .mt{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-items:center;column-gap:3px;row-gap:1px;
   padding:4px 5px;border-radius:9px;text-decoration:none;color:var(--ink);
   border:1px solid color-mix(in srgb,var(--c) 38%,var(--bd));
-  background:color-mix(in srgb,var(--c) 11%,var(--card));
+  background:color-mix(in srgb,var(--c) 14%,rgba(var(--D,10,18,44),.72));
   transition:transform .14s,border-color .14s,box-shadow .14s;min-width:0}
 .mt:hover{transform:translateY(-1px);border-color:var(--c);box-shadow:0 4px 12px color-mix(in srgb,var(--c) 24%,transparent)}
 .mt>i{font-style:normal;font-size:13px;line-height:1}
@@ -186,5 +187,7 @@ html[data-theme=ocean]{--mut:#b4d2e6;--gtx:#7ce0f5}
 html[data-theme=grape]{--mut:#cfc0e2;--gtx:#f0c674}
 
 /* 专题 SVG 流程图与对照卡片 */
+.tp-svg{color:var(--ink,#eef3ff)}
+.tp-svg text{fill:currentColor}
 .tp-svg{width:100%;max-width:760px;height:auto;display:block;margin:12px auto;border-radius:14px;border:1px solid var(--bd);background:var(--card);padding:10px}
 @media print{header.top,.mm-tabs,.page-notes{display:none!important}}

@@ -76,7 +76,7 @@ def charts():
             f'<p class="cnote">最长的几条：第{"、".join(str(n) for n in sorted(L,key=L.get,reverse=True)[:4])}条。其中第34、35条（洗礼、圣餐）篇幅长，是因为这正是当年与罗马、路德宗、重洗派三方同时争论的地方。</p></figure>'
             f'<figure class="chart"><figcaption>🍩 七群篇幅占比</figcaption>{donut}</figure></div>')
 def part_bc():
-    b=pagecore("37 条逐条：为何写（处境）→ 写了什么（CCI 原文）→ 圣经神学 → 圣约神学 → 对手与界限 → 互参 → 重点、难点、应用、记忆钩。",
+    b='<div id="resume-box" class="resume-box" hidden aria-live="polite"></div>' + mm5.bc_mm5() + pagecore("37 条逐条：为何写（处境）→ 写了什么（CCI 原文）→ 圣经神学 → 圣约神学 → 对手与界限 → 互参 → 重点、难点、应用、记忆钩。",
                "七群：神与启示 1–7｜三一 8–11｜创造与人 12–15｜拣选与基督 16–26｜教会 27–32｜圣礼 33–35｜官长与末日 36–37",
                "第13条（神命定一切而非罪的创造者）、第16条（拣选与任凭）、第19条（二性一位）、第35条（属灵的真实临在）、第36条（1905年删改）。",
                "每条的彩色“原文要义”中，带下划线的引文全部逐字取自 CCI《赞美手册》，构建时程序核对。")

@@ -2,7 +2,7 @@
 用法: PASSES=3 python3 tools/qa_toc4.py [pages]"""
 import sys,os
 from playwright.sync_api import sync_playwright
-pages=sys.argv[1:] or ['index.html','bc.html','hist.html','atlas.html','compare.html']
+pages=sys.argv[1:] or ['index.html','guide.html','hist.html','atlas.html','compare.html']
 PASSES=int(os.environ.get('PASSES','3')); fails=[]; n=0
 def ok(c,msg):
     global n; n+=1

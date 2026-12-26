@@ -52,7 +52,7 @@ with sync_playwright() as p:
     links0 = panel.locator("a.v5bk-a")
     cnt0 = links0.count()
     href0 = links0.nth(0).get_attribute("href") if cnt0 else ""
-    chk(cnt0 >= 10 and href0.startswith("bc.html#bx-"), f"L2: 1st book lists {cnt0} BC articles with valid link {href0}")
+    chk(cnt0 >= 10 and href0.startswith("index.html#bx-"), f"L2: 1st book lists {cnt0} BC articles with valid link {href0}")
     # Switch to 2nd book
     bars.nth(1).click()
     pg.wait_for_timeout(200)
@@ -89,7 +89,7 @@ with sync_playwright() as p:
     # L4: Print styles + beforeprint expansion + source attribution
     ctx = b.new_context(viewport={"width": 1280, "height": 900})
     pg = ctx.new_page()
-    pg.goto(BASE + "bc.html")
+    pg.goto(BASE + "index.html")
     pg.wait_for_timeout(400)
     pg.emulate_media(media="print")
     pg.evaluate("window.dispatchEvent(new Event('beforeprint'))")
