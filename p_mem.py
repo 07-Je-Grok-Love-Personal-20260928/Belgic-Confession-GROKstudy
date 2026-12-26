@@ -65,14 +65,14 @@ def part_memory():
     b=pagecore("记忆分三层：先记“骨架”（七群），再记“钩子”（每条一句），最后背“金句”（CCI 逐字）。",
                "七群口诀：神圣三一造人罪，基督救恩教会归，官长审判末日辉。",
                "每天一条，37 天读完；每读一条在下面打勾，罗盘会亮起。")
-    gr="".join(f'<div class="mbr" style="--c:{g[2]}"><b>{g[1]}（{g[3]}–{g[4]}）</b><ul>'+"".join(f'<li><a href="bc.html#bx-{n}">{n} {BC37[n][0]}</a></li>' for n in range(g[3],g[4]+1))+'</ul></div>' for g in BC_GROUPS)
+    gr="".join(f'<div class="mbr" style="--c:{g[2]}"><b>{g[1]}（{g[3]}–{g[4]}）</b><ul>'+"".join(f'<li><a href="index.html#bx-{n}">{n} {BC37[n][0]}</a></li>' for n in range(g[3],g[4]+1))+'</ul></div>' for g in BC_GROUPS)
     b+=L2("mem-skel","11.1","骨架：七群口诀与思维导图",
         '<div class="mnem reveal"><p class="big">神 · 圣 · 三一 · 造 · 人罪 · 基督 · 救恩 · 教会 · 官长 · 审判</p><p>口诀：<b>神圣三一造人罪，基督救恩教会归，官长审判末日辉。</b>（本站口诀）</p><p>数字钩：<b>1</b> 神 · <b>2–7</b> 六条讲圣经（“六书”）· <b>8–11</b> 四条讲三一 · <b>12–15</b> 造与罪 · <b>16–26</b> 十一条讲救恩 · <b>27–35</b> 九条讲教会 · <b>36–37</b> 官长与末日。</p></div>'
         +f'<div class="mind reveal"><div class="mc">比利时信条<br><small>37 条 · 七群</small></div><div class="mb">{gr}</div></div>')
-    items="".join(mi(f"bc{n}",GC[gof(n)[0]],f"bc.html#bx-{n}",f"第{n}条",BC37[n][0],b37.A[n]["hook"]) for n in range(1,38))
+    items="".join(mi(f"bc{n}",GC[gof(n)[0]],f"index.html#bx-{n}",f"第{n}条",BC37[n][0],b37.A[n]["hook"]) for n in range(1,38))
     b+=L2("mem-hooks","11.2","钩子：37 条，每条一句（打勾记录进度）",ring("bc")+f'<div class="mst">{items}</div>'
         +note("每条的“记忆钩”是本站概括，不是引文；CCI 原文见第七部分。"))
-    cz="".join(f'<li class="reveal"><a class="czn" href="bc.html#bx-{n}">BC {n}</a> {a}<button type="button" class="cz" data-a="{w}" aria-label="点击显示答案">{"＿"*len(w)}</button>{c}</li>' for n,a,w,c in CLOZE)
+    cz="".join(f'<li class="reveal"><a class="czn" href="index.html#bx-{n}">BC {n}</a> {a}<button type="button" class="cz" data-a="{w}" aria-label="点击显示答案">{"＿"*len(w)}</button>{c}</li>' for n,a,w,c in CLOZE)
     for n,a,w,c in CLOZE: assert (a+w+c) in quotes.BC[n],(n,a+w+c)
     b+=L2("mem-cloze","11.3","填空背诵：15 句金句（CCI 逐字）",f'<ol class="cloze">{cz}</ol><p class="score"><button class="btn ghost" id="czall" type="button">全部显示</button> <button class="btn ghost" id="czhide" type="button">全部隐藏</button></p>'
         +note("每一句都经程序比对，确认是 CCI《比利时信条》原文的逐字片段。"))
@@ -82,7 +82,7 @@ def part_memory():
     b+=L2("mem-quiz","11.5",f"自测（{len(qz)} 题）",'<div class="quiz">'+"".join(f'<div class="qq reveal" data-ans="{a}"><p><b>{i+1}.</b> {q}</p><div class="opts">'+"".join(f'<button class="opt" data-i="{j}" type="button">{o}</button>' for j,o in enumerate(os))+'</div></div>' for i,(q,os,a) in enumerate(qz))+f'</div><p class="score">得分：<b id="qs">0</b> / {len(qz)} <button class="btn ghost" id="qreset" type="button">重做</button></p>')
     rows=[]
     for n in range(1,38):
-        i,g=gof(n); rows.append([f"第{n}天",f'<a href="bc.html#bx-{n}">BC {n} {BC37[n][0]}</a>',g[1],b37.A[n]["hook"],"读原文 → 看六面 → 背钩子" if n==1 else ("每周日：复习本周 + 7 题自测" if n%7==0 else "")])
+        i,g=gof(n); rows.append([f"第{n}天",f'<a href="index.html#bx-{n}">BC {n} {BC37[n][0]}</a>',g[1],b37.A[n]["hook"],"读原文 → 看六面 → 背钩子" if n==1 else ("每周日：复习本周 + 7 题自测" if n%7==0 else "")])
     b+=L2("mem-plan","11.6","37 天读经计划",stk(["天","条目","群","钩子","提示"],rows))
     b+=L2("mem-pdf","11.7","你在 PDF 上的批注：问答卡",
         '<div class="flips">'+"".join(f'<button class="flip reveal" aria-pressed="false" type="button"><span class="fi"><span class="ff">{a}</span><span class="fb">{c}</span></span></button>' for a,c in [

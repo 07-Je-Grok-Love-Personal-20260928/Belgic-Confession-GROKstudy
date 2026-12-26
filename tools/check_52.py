@@ -12,6 +12,6 @@ def chk(name,got):
 h=rd('hct.html')
 chk('hct.html 正文',{int(a):html.unescape(b) for a,b in re.findall(r'<section class="l3[^"]*" id="ld(\d+)"><h\d class="l3h">.*?<span class="l3x">主日\d+ · (.*?)</span>',h)})
 chk('hct.html 图标地图',{int(a):html.unescape(b) for a,b in re.findall(r'<a class="icm-t" href="#ld(\d+)"[^>]*><b>\d+</b><small>(.*?)</small>',h)})
-for f in ('hct.html','index.html','memory.html','bc.html'):
+for f in ('hct.html','index.html','memory.html','guide.html'):
     chk(f+' 目录',{int(a):html.unescape(b) for a,b in re.findall(r'<a href="hct\.html#ld(\d+)" data-s="ld\d+">.*?<span class="tk-t">主日\d+ · (.*?)</span>',rd(f))})
 sys.exit(1 if bad else 0)

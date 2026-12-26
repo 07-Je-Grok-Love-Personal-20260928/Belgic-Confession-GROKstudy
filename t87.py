@@ -203,7 +203,7 @@ def extras(h, page, site):
         if page == "hct": blk = qa_chart(h.count('class="qh qq"'), h.count('class="rf1"')) + map_hc("#ld")
         elif page == "bct": blk = map_bc("#bc-")
         elif page == "creedsx": blk = map_creeds("#ap-a", "#ni-a", "#at-g")
-        elif page == "memory": blk = map_hc("hct.html#ld") + map_bc("bc.html#bx-") + map_creeds("creedsx.html#ap-a", "creedsx.html#ni-a", "creedsx.html#at-g")
+        elif page == "memory": blk = map_hc("hct.html#ld") + map_bc("index.html#bx-") + map_creeds("creedsx.html#ap-a", "creedsx.html#ni-a", "creedsx.html#at-g")
     else:
         if page == "hc": blk = qa_chart(h.count('class="qh qq"'), h.count('class="rf1"')) + map_hc("#ld")
         elif page == "bc": blk = map_bc("#bc-")

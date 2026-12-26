@@ -164,7 +164,7 @@ function close(){active=null;bars.forEach(g=>{g.classList.remove("on");g.setAttr
 function open(bk){const info=db[bk];if(!info)return;if(active===bk){close();return}
  active=bk;bars.forEach(g=>{const on=g.dataset.bk===bk;g.classList.toggle("on",on);g.setAttribute("aria-expanded",String(on))});
  const cards=info.arts.map(a=>{const refs=a.r.join("、")+(a.m>0?" 等"+(a.r.length+a.m)+"处":"");
-  return '<div class="v5bk-card"><a class="v5bk-a" href="bc.html#bx-'+a.n+'"><b>第 '+a.n+' 条</b><span>'+esc(a.t)+'</span><small>×'+a.c+'</small></a><div class="v5bk-refs">'+esc(refs)+'</div></div>'}).join("");
+  return '<div class="v5bk-card"><a class="v5bk-a" href="index.html#bx-'+a.n+'"><b>第 '+a.n+' 条</b><span>'+esc(a.t)+'</span><small>×'+a.c+'</small></a><div class="v5bk-refs">'+esc(refs)+'</div></div>'}).join("");
  panel.innerHTML='<div class="v5bk-hd"><div><b>'+esc(info.name)+'</b><small>共 '+info.total+' 处引用 · 涉及 '+info.arts.length+' 条《比利时信条》</small></div><button type="button" class="v5bk-close" aria-label="收起条文列表">收起 ✕</button></div><div class="v5bk-grid">'+cards+'</div>';
  panel.hidden=false;panel.querySelector(".v5bk-close").onclick=close}
 bars.forEach(g=>{g.addEventListener("click",()=>open(g.dataset.bk));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open(g.dataset.bk)}})})})();

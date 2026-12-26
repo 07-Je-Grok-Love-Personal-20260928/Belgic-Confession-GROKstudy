@@ -13,7 +13,8 @@ def i2cn(n):
     if n <= 10: return "十" if n == 10 else CN[n]
     if n < 20: return "十" + CN[n - 10]
     return CN[n // 10] + "十" + (CN[n % 10] if n % 10 else "")
-def bump(n): return n + 1 if n >= 3 else n   # v4：地图集成为第三部分，原三及以后各 +1
+BUMP_MAP = {1: 2, 2: 3, 3: 1, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10, 10: 11, 11: 12, 12: 14}
+def bump(n): return BUMP_MAP.get(n, n)   # v6：比利时信条=1，圣经=2，历史=3，地图集=4，专题..记忆=5..12，导览=13，来源=14
 
 def remap_refs(h):
     """只改正文里指向本站各部分的引用（第X部分 / 见 N.M）。"""
@@ -58,11 +59,11 @@ def toc_html(TOC, FILE, cur, emo):
             k3 = "".join(li(3, f'{f}#{i}', i, tt, "") for i, tt in kids)
             k2 += li(2, f'{f}#{sid}', sid, st, k3)
         body += li(1, f'{f}#{l1id}', l1id, l1t, k2, page=page, iscur=(page == cur))
-    home = f'<a class="tk-home{" on" if cur=="index" else ""}" href="index.html"><span aria-hidden="true">🏠</span>首页 · 学习路径与进度</a>'
+    home = ''
     return ('<nav id="toc" class="toc4" aria-label="目录"><div class="tk-head">'
             '<div class="tk-top"><b class="tk-title"><span aria-hidden="true">📑</span>目录</b>'
             '<button id="tocx" type="button" class="tk-b tk-x" aria-label="隐藏目录" title="隐藏目录">✕</button></div>'
-            '<div class="tk-tools"><button type="button" class="tk-b" data-tk="open" title="展开全部层级">⊞ 全部展开</button>'
+            '<div class="toclv" role="group" aria-label="目录展开层级"><span>展开到</span><button type="button" data-lv="1" aria-pressed="false">1级</button><button type="button" data-lv="2" aria-pressed="false">2级</button><button type="button" data-lv="3" aria-pressed="false">3级</button><button type="button" data-lv="9" aria-pressed="false">全部</button></div><div class="tk-tools"><button type="button" class="tk-b" data-tk="open" title="展开全部层级">⊞ 全部展开</button>'
             '<button type="button" class="tk-b" data-tk="close" title="收起到一级">⊟ 收起</button>'
             '<button type="button" class="tk-b" data-tk="cur" title="定位到当前小节">◎ 定位当前</button></div>'
             '<label class="tk-q"><span aria-hidden="true">🔍</span><input id="tkq" type="search" placeholder="搜索目录（标题、条号）" autocomplete="off" aria-label="搜索目录"><em id="tkn" aria-live="polite"></em></label>'

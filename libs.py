@@ -1,3 +1,4 @@
+import mm5
 # -*- coding: utf-8 -*-
 """原文库页面：信经全文（第七）、比利时信条（第八）、海德堡要理问答（第九）、多特信经（第十）。
 正文全部由 data/*.json（逐字取自 ccifellowship.org《赞美手册》中文版）生成，不改写。"""
@@ -69,7 +70,7 @@ def part_hct():
         qs=[int(re.match(r"\s*(\d+)",b["x"]).group(1)) for b in ld["blocks"] if b["t"]=="h4"]
         rng[ld["n"]]=(qs[0],qs[-1])
     intro="".join(f'<p class="ex">{H.escape(p)}</p>' for p in D["intro"])
-    b = L2("hc-intro","7.1","导言与结构（CCI 原文）",exact_note("共 52 个主日、129 问；使徒信经由主日7–22（问22–58）讲解。")+intro+f'<p class="src">{src_link(D["url"],"CCI 海德堡要理问答总页")}</p>'
+    b = mm5.hc_mm5() + L2("hc-intro","7.1","导言与结构（CCI 原文）",exact_note("共 52 个主日、129 问；使徒信经由主日7–22（问22–58）讲解。")+intro+f'<p class="src">{src_link(D["url"],"CCI 海德堡要理问答总页")}</p>'
         + chips([(f"ld{l['n']}",str(l['n']),f"主日{l['n']}：问{rng[l['n']][0]}–{rng[l['n']][1]}") for l in lds])
         + note('上方数字＝主日；悬停可见问号范围。每个主日下附 CCI“我属于”（I Belong）系列对应课程链接 ccifellowship.org/books/i-belong/N（该系列把几个主日合并的有主日26–27、28–30、36–37）。'))
     groups=[("hc-g1","7.2","第一部 论人的罪和愁苦（主日1–4）",1,4),("hc-g2","7.3","第二部 论我们的得救：中保、信心与信经（主日5–10）",5,10),
@@ -99,7 +100,7 @@ def part_dtt():
         for it in h["items"]:
             lab=("驳"+h["num"] if it["title"]=="错谬反驳" else f'{h["num"]}.{it["n"]}')
             chip.append((f'dort-{h["id"]}-{it["n"]}',lab,it["title"]))
-    b = L2("dt-intro","9.1","导言与结构（CCI 原文）",exact_note("多特信经分四项（第三、四项合一），共 63 个条目（含各项“错谬反驳”）。CCI 页面上未见序言或结语部分，本站不另补。")+intro+f'<p class="src">{src_link(D["url"],"CCI 多特信经总页")}</p>'+chips(chip))
+    b = mm5.dort_mm5() + L2("dt-intro","9.1","导言与结构（CCI 原文）",exact_note("多特信经分四项（第三、四项合一），共 63 个条目（含各项“错谬反驳”）。CCI 页面上未见序言或结语部分，本站不另补。")+intro+f'<p class="src">{src_link(D["url"],"CCI 多特信经总页")}</p>'+chips(chip))
     nums=["9.2","9.3","9.4","9.5"]
     for h,num in zip(D["heads"],nums):
         x=""
@@ -114,7 +115,7 @@ import creedlib as CL
 def _rc(inner): return f'<div class="rc" data-recite>{inner}</div>'
 def part_creedsx():
     C=J("creeds")
-    b = L2("cr-intro","10.1","说明：背诵版与原文的关系",
+    b = mm5.creeds_mm5() + L2("cr-intro","10.1","说明：背诵版与原文的关系",
       f'<p class="ex">{H.escape(C["index_intro"])}</p><p class="src">{src_link(C["index_url"],"CCI《赞美手册》普世信经总目")}</p>'
       + exact_note('上面这一段同为 CCI 原文。')
       + key('每部信经分两层：<b>背诵版</b>（按条或按主题分组，一行一句，带编号与背诵工具）与<b>CCI 整段原文</b>（每条下的最后一个小节）。背诵版只切分、不改字；两者逐字相同（tools/verify_recite.py 核对）。')

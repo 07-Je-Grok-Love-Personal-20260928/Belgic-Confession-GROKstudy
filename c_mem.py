@@ -121,7 +121,7 @@ def core_l2():
         rows=[(f"主日{n}",HC52[n][0],HC_CORE[n],f"hct.html#ld{n}") for n in range(lo,hi+1)]
         x+=L3(f"mr-hc{PC[k]}",f"HC 核心速记 · {lab}（主日{lo}"+(f"–{hi}" if hi!=lo else "")+"）",core_tbl(rows,why=False),"list",cls="mmg")
     for g,lab,col,lo,hi,ico in BC_GROUPS:
-        rows=[(f"第{n}条",BC37[n][0],BC_CORE[n],f"bc.html#bx-{n}") for n in range(lo,hi+1)]
+        rows=[(f"第{n}条",BC37[n][0],BC_CORE[n],f"index.html#bx-{n}") for n in range(lo,hi+1)]
         x+=L3(f"mr-bc{g}",f"BC 核心速记 · {lab}（第{lo}–{hi}条）",core_tbl(rows,why=False),ico,cls="mmg")
     rows=[(f"第{h['num']}项",h["title"].split(" ",1)[-1],DORT_CORE[h["id"]],f"dort.html#dd-h{h['num']}") for h in _dt["heads"]]
     x+=L3("mr-dt","Dort 核心速记 · 四项",core_tbl(rows,why=False),"shield",cls="mmg")
