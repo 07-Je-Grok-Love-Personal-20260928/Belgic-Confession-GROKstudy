@@ -821,6 +821,7 @@ if(lvBar){
     }
     var item=e.target.closest&&e.target.closest("[data-mks-set]");
     if(item){
+      e.stopPropagation();
       setMks(item.getAttribute("data-mks-set"),true);
       closePop();
       return;

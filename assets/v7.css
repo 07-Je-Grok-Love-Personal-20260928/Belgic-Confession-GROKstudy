@@ -240,7 +240,7 @@ body>#tocbtn{display:none!important}
 #thm.dock5{
   bottom:calc(22px + env(safe-area-inset-bottom,0px))!important;
   right:max(14px,env(safe-area-inset-right))!important;
-  z-index:75!important;
+  z-index:85!important;
 }
 @media(max-width:1099.98px){
   #thm.dock5{bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
@@ -291,7 +291,7 @@ body>#tocbtn{display:none!important}
   position:fixed;
   right:68px;
   bottom:max(20px,env(safe-area-inset-bottom,0px));
-  z-index:88;
+  z-index:90;
   width:min(280px,calc(100vw - 84px));
   max-height:min(74vh,520px);
   overflow-y:auto;
@@ -365,7 +365,7 @@ html:is([data-theme=dawn],[data-theme=parch]) .bo-card{
 .bo-t{margin:0!important;font-size:1.02rem;font-weight:800;color:var(--hi,var(--tx));flex:1 1 160px;min-width:0}
 .bo-hook{
   font-size:.78rem;color:var(--mut);padding:2px 8px;border-radius:999px;
-  background:rgba(var(--W,255,255,255),.06);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;
+  background:rgba(var(--W,255,255,255),.06);white-space:normal;overflow-wrap:anywhere;max-width:100%;
 }
 .bo-acts{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
 .bo-go{
@@ -377,111 +377,26 @@ html:is([data-theme=dawn],[data-theme=parch]) .bo-card{
 .bo-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.82rem;color:var(--mut)}
 
 /* ===== 9. 10+1 Continental Reformed Semantic Marking Styles ===== */
-.ms{border-radius:4px;transition:background-color .16s,color .16s,border-color .16s}
+.ms{border-radius:4px;transition:background-color .16s,color .16s,border-color .16s;box-decoration-break:clone;-webkit-box-decoration-break:clone;overflow-wrap:anywhere}
 
 /* 1. pastel — 🌸 清雅荧光 (Fresh Pastel, default) */
 html:not([data-mks]) .ms.mk-core,html[data-mks=pastel] .ms.mk-core{
-  background:color-mix(in srgb,var(--mk-gold) 24%,transparent);color:var(--hi,var(--tx));font-weight:800;padding:.03em .26em;
+  background:color-mix(in srgb,var(--mk-gold) 24%,transparent);color:var(--hi,var(--tx));font-weight:800;padding:.02em .12em;
 }
 html:not([data-mks]) .ms.mk-cov,html[data-mks=pastel] .ms.mk-cov{
-  background:color-mix(in srgb,var(--mk-blue) 20%,transparent);color:var(--hi,var(--tx));font-weight:700;padding:.03em .24em;
+  background:color-mix(in srgb,var(--mk-blue) 20%,transparent);color:var(--hi,var(--tx));font-weight:700;padding:.02em .12em;
 }
 html:not([data-mks]) .ms.mk-logic,html[data-mks=pastel] .ms.mk-logic{
-  background:color-mix(in srgb,var(--mk-teal) 16%,transparent);color:var(--mk-teal);font-weight:700;padding:.02em .22em;
+  background:color-mix(in srgb,var(--mk-teal) 16%,transparent);color:var(--mk-teal);font-weight:700;padding:.02em .10em;
 }
 html:not([data-mks]) .ms.mk-struct,html[data-mks=pastel] .ms.mk-struct{
-  background:color-mix(in srgb,var(--mk-purple) 18%,transparent);color:var(--mk-purple);font-weight:700;padding:.02em .22em;
+  background:color-mix(in srgb,var(--mk-purple) 18%,transparent);color:var(--mk-purple);font-weight:700;padding:.02em .10em;
 }
 html:not([data-mks]) .ms.mk-warn,html[data-mks=pastel] .ms.mk-warn{
-  background:color-mix(in srgb,var(--mk-rose) 18%,transparent);color:var(--mk-rose);font-weight:700;padding:.02em .24em;
+  background:color-mix(in srgb,var(--mk-rose) 18%,transparent);color:var(--mk-rose);font-weight:700;padding:.02em .10em;
 }
 html:not([data-mks]) .ms.mk-action,html[data-mks=pastel] .ms.mk-action{
-  background:color-mix(in srgb,var(--mk-green) 18%,transparent);color:var(--mk-green);font-weight:700;padding:.02em .24em;
+  background:color-mix(in srgb,var(--mk-green) 18%,transparent);color:var(--mk-green);font-weight:700;padding:.02em .10em;
 }
-
-/* 2. ink — 🖋️ 神学彩墨 (Reformed Ink: pure colored typography, no background boxes) */
-html[data-mks=ink] .ms{background:none!important;padding:0!important}
-html[data-mks=ink] .ms.mk-core{color:var(--mk-gold);font-weight:800}
-html[data-mks=ink] .ms.mk-cov{color:var(--mk-blue);font-weight:700}
-html[data-mks=ink] .ms.mk-logic{color:var(--mk-teal);font-weight:700}
-html[data-mks=ink] .ms.mk-struct{color:var(--mk-purple);font-weight:800}
-html[data-mks=ink] .ms.mk-warn{color:var(--mk-rose);font-weight:800}
-html[data-mks=ink] .ms.mk-action{color:var(--mk-green);font-weight:700}
-
-/* 3. pill — 💊 结构胶囊 (Pill Badges with crisp outline) */
-html[data-mks=pill] .ms{border-radius:999px;padding:.04em .44em;font-size:.94em;font-weight:700;display:inline}
-html[data-mks=pill] .ms.mk-core{background:color-mix(in srgb,var(--mk-gold) 24%,transparent);border:1px solid color-mix(in srgb,var(--mk-gold) 65%,transparent);color:var(--hi,var(--tx))}
-html[data-mks=pill] .ms.mk-cov{background:color-mix(in srgb,var(--mk-blue) 20%,transparent);border:1px solid color-mix(in srgb,var(--mk-blue) 60%,transparent);color:var(--hi,var(--tx))}
-html[data-mks=pill] .ms.mk-logic{background:color-mix(in srgb,var(--mk-teal) 18%,transparent);border:1px solid color-mix(in srgb,var(--mk-teal) 55%,transparent);color:var(--mk-teal)}
-html[data-mks=pill] .ms.mk-struct{background:color-mix(in srgb,var(--mk-purple) 18%,transparent);border:1px solid color-mix(in srgb,var(--mk-purple) 55%,transparent);color:var(--mk-purple)}
-html[data-mks=pill] .ms.mk-warn{background:color-mix(in srgb,var(--mk-rose) 18%,transparent);border:1px solid color-mix(in srgb,var(--mk-rose) 55%,transparent);color:var(--mk-rose)}
-html[data-mks=pill] .ms.mk-action{background:color-mix(in srgb,var(--mk-green) 18%,transparent);border:1px solid color-mix(in srgb,var(--mk-green) 55%,transparent);color:var(--mk-green)}
-
-/* 4. editorial — 📰 双色底纹 (Dual-Tone Editorial: subtle left accent + soft wash) */
-html[data-mks=editorial] .ms{padding:.04em .32em;border-radius:3px;border-left:3px solid currentColor}
-html[data-mks=editorial] .ms.mk-core{background:color-mix(in srgb,var(--mk-gold) 18%,transparent);border-left-color:var(--mk-gold);color:var(--hi,var(--tx));font-weight:800}
-html[data-mks=editorial] .ms.mk-cov{background:color-mix(in srgb,var(--mk-blue) 15%,transparent);border-left-color:var(--mk-blue);color:var(--hi,var(--tx));font-weight:700}
-html[data-mks=editorial] .ms.mk-logic{background:color-mix(in srgb,var(--mk-teal) 12%,transparent);border-left-color:var(--mk-teal);color:var(--mk-teal);font-weight:700}
-html[data-mks=editorial] .ms.mk-struct{background:color-mix(in srgb,var(--mk-purple) 14%,transparent);border-left-color:var(--mk-purple);color:var(--mk-purple);font-weight:700}
-html[data-mks=editorial] .ms.mk-warn{background:color-mix(in srgb,var(--mk-rose) 14%,transparent);border-left-color:var(--mk-rose);color:var(--mk-rose);font-weight:700}
-html[data-mks=editorial] .ms.mk-action{background:color-mix(in srgb,var(--mk-green) 14%,transparent);border-left-color:var(--mk-green);color:var(--mk-green);font-weight:700}
-
-/* 5. pen — ✏️ 手账划线 (Study Pen: solid / dotted / dashed / wavy / double underlines) */
-html[data-mks=pen] .ms{background:none!important;padding:0 1px 1px!important}
-html[data-mks=pen] .ms.mk-core{color:var(--hi,var(--tx));font-weight:800;border-bottom:2.5px double var(--mk-gold)}
-html[data-mks=pen] .ms.mk-cov{color:var(--hi,var(--tx));font-weight:700;border-bottom:2px solid var(--mk-blue)}
-html[data-mks=pen] .ms.mk-logic{color:var(--mk-teal);font-weight:700;border-bottom:2px dotted var(--mk-teal)}
-html[data-mks=pen] .ms.mk-struct{color:var(--mk-purple);font-weight:800;border-bottom:2px dashed var(--mk-purple)}
-html[data-mks=pen] .ms.mk-warn{color:var(--mk-rose);font-weight:700;text-decoration:underline wavy var(--mk-rose);text-underline-offset:3px}
-html[data-mks=pen] .ms.mk-action{color:var(--mk-green);font-weight:700;border-bottom:2px solid color-mix(in srgb,var(--mk-green) 70%,transparent)}
-
-/* 6. typo — 🔠 层级缩放 (Typographic Hierarchy: size & weight differentiation) */
-html[data-mks=typo] .ms.mk-core{font-size:1.1em;font-weight:900;color:var(--hi,var(--tx));border-bottom:2px solid var(--mk-gold);letter-spacing:.01em}
-html[data-mks=typo] .ms.mk-cov{font-size:1.05em;font-weight:800;color:var(--mk-blue)}
-html[data-mks=typo] .ms.mk-logic{font-size:.88em;font-weight:800;color:var(--mk-teal);background:color-mix(in srgb,var(--mk-teal) 14%,transparent);padding:.04em .32em;border-radius:4px}
-html[data-mks=typo] .ms.mk-struct{font-size:.9em;font-weight:900;color:var(--mk-purple);background:color-mix(in srgb,var(--mk-purple) 15%,transparent);padding:.04em .34em;border-radius:4px}
-html[data-mks=typo] .ms.mk-warn{font-size:1.04em;font-weight:800;color:var(--mk-rose)}
-html[data-mks=typo] .ms.mk-action{font-size:1.05em;font-weight:800;color:var(--mk-green)}
-
-/* 7. morandi — 🎨 日系莫兰迪 (Morandi Soft: desaturated calm palette) */
-html[data-mks=morandi] .ms{padding:.03em .28em;border-radius:6px}
-html[data-mks=morandi] .ms.mk-core{background:color-mix(in srgb,var(--mk-gold) 18%,var(--mk-card2));color:var(--hi,var(--tx));font-weight:700}
-html[data-mks=morandi] .ms.mk-cov{background:color-mix(in srgb,var(--mk-blue) 14%,var(--mk-card2));color:var(--tx);font-weight:600}
-html[data-mks=morandi] .ms.mk-logic{background:color-mix(in srgb,var(--mk-teal) 12%,var(--mk-card2));color:var(--mut);font-weight:700;border:1px solid rgba(var(--W,255,255,255),.12)}
-html[data-mks=morandi] .ms.mk-struct{background:color-mix(in srgb,var(--mk-purple) 14%,var(--mk-card2));color:var(--tx);font-weight:700}
-html[data-mks=morandi] .ms.mk-warn{background:color-mix(in srgb,var(--mk-rose) 13%,var(--mk-card2));color:var(--tx);border-bottom:1.5px solid color-mix(in srgb,var(--mk-rose) 55%,transparent)}
-html[data-mks=morandi] .ms.mk-action{background:color-mix(in srgb,var(--mk-green) 14%,var(--mk-card2));color:var(--tx);font-weight:600}
-
-/* 8. flash — ⚡ 高对比速背 (Flash Memory: high-contrast vivid coding) */
-html[data-mks=flash] .ms{padding:.04em .32em;border-radius:5px;font-weight:800}
-html[data-mks=flash] .ms.mk-core{background:var(--mk-gold);color:var(--mk-ink);font-size:1.04em}
-html[data-mks=flash] .ms.mk-cov{background:color-mix(in srgb,var(--mk-blue) 28%,transparent);color:var(--hi,var(--tx));border-bottom:2px solid var(--mk-blue)}
-html[data-mks=flash] .ms.mk-logic{background:var(--mk-teal);color:var(--mk-ink);font-size:.92em}
-html[data-mks=flash] .ms.mk-struct{background:var(--mk-purple);color:var(--mk-ink);font-size:.92em}
-html[data-mks=flash] .ms.mk-warn{background:color-mix(in srgb,var(--mk-rose) 28%,transparent);color:var(--mk-rose);border-bottom:2px solid var(--mk-rose)}
-html[data-mks=flash] .ms.mk-action{background:color-mix(in srgb,var(--mk-green) 26%,transparent);color:var(--mk-green)}
-
-/* 9. rubric — 📜 古卷朱批 (Classical Reformation Manuscript Rubric) */
-html[data-mks=rubric] .ms{background:none!important;padding:0!important}
-html[data-mks=rubric] .ms.mk-core{color:var(--mk-rose);font-weight:800;font-family:var(--serif,Georgia,serif);font-size:1.05em}
-html[data-mks=rubric] .ms.mk-cov{color:var(--mk-blue);font-weight:700;font-family:var(--serif,Georgia,serif);border-bottom:1.5px solid color-mix(in srgb,var(--mk-blue) 55%,transparent)}
-html[data-mks=rubric] .ms.mk-logic{color:var(--mk-gold);font-weight:800}
-html[data-mks=rubric] .ms.mk-struct{color:var(--mk-gold);font-weight:800;border-bottom:1.5px double var(--mk-gold)}
-html[data-mks=rubric] .ms.mk-warn{color:var(--mk-rose);font-style:italic;border-bottom:1.5px dashed var(--mk-rose)}
-html[data-mks=rubric] .ms.mk-action{color:var(--mk-green);font-weight:700;font-family:var(--serif,Georgia,serif)}
-
-/* 10. glow — ✨ 极简微光 (Minimal Glow: bottom-half highlighter stroke) */
-html[data-mks=glow] .ms{padding:0 .14em;border-radius:2px}
-html[data-mks=glow] .ms.mk-core{background:linear-gradient(180deg,transparent 56%,color-mix(in srgb,var(--mk-gold) 44%,transparent) 56%);color:var(--hi,var(--tx));font-weight:800}
-html[data-mks=glow] .ms.mk-cov{background:linear-gradient(180deg,transparent 62%,color-mix(in srgb,var(--mk-blue) 36%,transparent) 62%);color:var(--hi,var(--tx));font-weight:700}
-html[data-mks=glow] .ms.mk-logic{background:linear-gradient(180deg,transparent 68%,color-mix(in srgb,var(--mk-teal) 36%,transparent) 68%);color:var(--mk-teal);font-weight:700}
-html[data-mks=glow] .ms.mk-struct{background:linear-gradient(180deg,transparent 66%,color-mix(in srgb,var(--mk-purple) 36%,transparent) 66%);color:var(--mk-purple);font-weight:700}
-html[data-mks=glow] .ms.mk-warn{background:linear-gradient(180deg,transparent 66%,color-mix(in srgb,var(--mk-rose) 36%,transparent) 66%);color:var(--mk-rose);font-weight:700}
-html[data-mks=glow] .ms.mk-action{background:linear-gradient(180deg,transparent 66%,color-mix(in srgb,var(--mk-green) 36%,transparent) 66%);color:var(--mk-green);font-weight:700}
-
-/* 11. off — 🧽 纯净无标 (Off) */
-html[data-mks=off] .ms,html.mkoff .ms{
-  background:none!important;color:inherit!important;font-weight:inherit!important;
-  font-size:inherit!important;font-style:inherit!important;font-family:inherit!important;
-  border:none!important;text-decoration:none!important;padding:0!important;
-}
+html{scroll-padding-top:calc(var(--toph,52px) + 16px)}
+.sv{scroll-margin-top:calc(var(--toph,52px) + 16px)}

@@ -18,12 +18,12 @@ with sync_playwright() as p:
             pg.goto('file://'+os.path.abspath(f)); pg.wait_for_timeout(300)
             tag=f'{f}@{w}'
             # TOC
-            if pg.query_selector('#tocbtn'):
-                o0=pg.evaluate("TK.isOpen()"); pg.click('#tocbtn'); pg.wait_for_timeout(350); o1=pg.evaluate("TK.isOpen()")
-                if not o1: pg.click('#tocbtn'); pg.wait_for_timeout(350)
+            if pg.query_selector('#tocBtnTop'):
+                o0=pg.evaluate("TK.isOpen()"); pg.click('#tocBtnTop'); pg.wait_for_timeout(350); o1=pg.evaluate("TK.isOpen()")
+                if not o1: pg.click('#tocBtnTop'); pg.wait_for_timeout(350)
                 op=pg.evaluate("TK.isOpen()"); chk(op and o0!=o1,f'{tag} 目录开关失灵'); chk(pg.evaluate(OV)<=1,f'{tag} 目录打开后横向溢出')
                 pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
-                if pg.evaluate("document.body.classList.contains('toc-open')"): pg.click('#tocbtn',force=True); pg.wait_for_timeout(300)
+                if pg.evaluate("document.body.classList.contains('toc-open')"): pg.click('#tocBtnTop',force=True); pg.wait_for_timeout(300)
             # 主题
             if pg.query_selector('#thmb'):
                 for t in ('dawn','jade','ocean','grape','parch','night'):

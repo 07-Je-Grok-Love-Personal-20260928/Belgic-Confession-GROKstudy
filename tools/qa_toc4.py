@@ -2,7 +2,7 @@
 用法: PASSES=3 python3 tools/qa_toc4.py [pages]"""
 import sys,os
 from playwright.sync_api import sync_playwright
-pages=sys.argv[1:] or ['index.html','guide.html','hist.html','atlas.html','compare.html']
+pages=sys.argv[1:] or ['index.html','bc_study.html','guide.html','hist.html','atlas.html','compare.html']
 PASSES=int(os.environ.get('PASSES','3')); fails=[]; n=0
 def ok(c,msg):
     global n; n+=1
@@ -74,14 +74,14 @@ with sync_playwright() as p:
             pg.click('#tocx'); pg.wait_for_timeout(400); ok(not pg.evaluate('TK.isOpen()'),T+' ✕ 隐藏')
             m=pg.evaluate("document.getElementById('main').getBoundingClientRect().left"); ok(m<5,T+f' 隐藏后正文占满 {m}')
             pg.reload(); pg.wait_for_timeout(400); ok(not pg.evaluate('TK.isOpen()'),T+' 隐藏状态刷新后保持')
-            pg.click('#tocbtn'); pg.wait_for_timeout(400); ok(pg.evaluate('TK.isOpen()'),T+' 按钮再打开')
+            pg.click('#tocBtnTop'); pg.wait_for_timeout(400); ok(pg.evaluate('TK.isOpen()'),T+' 按钮再打开')
             ok(not errs,T+f' JS 错误 {errs[:2]}'); ctx.close()
             # ---------- 手机 ----------
             ctx=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True); pg=ctx.new_page(); cdp=ctx.new_cdp_session(pg); errs=[]
             pg.on('pageerror',lambda e:errs.append(str(e)))
             pg.goto(url); pg.wait_for_timeout(400); T=f'[p{ps+1} {f} 手机]'
             ok(not pg.evaluate('TK.isOpen()'),T+' 默认收起')
-            pg.tap('#tocbtn'); pg.wait_for_timeout(450); ok(pg.evaluate("document.documentElement.classList.contains('tk-open')"),T+' 点按打开抽屉')
+            pg.tap('#tocBtnTop'); pg.wait_for_timeout(450); ok(pg.evaluate("document.documentElement.classList.contains('tk-open')"),T+' 点按打开抽屉')
             vis=pg.evaluate("(()=>{const r=document.getElementById('toc').getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1})()"); ok(vis,T+' 抽屉在屏内')
             lo,hi=pg.evaluate('TK.limits()'); w0=W(pg); drag(pg,cdp,-60,'touch'); w1=W(pg); ok(w1<w0 or w0==lo,T+f' 触摸拖窄 {w0}->{w1}')
             drag(pg,cdp,800,'touch'); ok(W(pg)==hi,T+f' 触摸上限 {W(pg)}!={hi}'); ok(pg.evaluate("localStorage.getItem('tk4.wm')")==str(hi),T+' 手机宽度单独记忆')
@@ -92,8 +92,8 @@ with sync_playwright() as p:
             # 点遮罩关闭
             pg.mouse.click(385,420); pg.wait_for_timeout(400)
             ok(not pg.evaluate("document.documentElement.classList.contains('tk-open')"),T+' 点遮罩关闭')
-            pg.tap('#tocbtn'); pg.wait_for_timeout(400); pg.keyboard.press('Escape'); pg.wait_for_timeout(350); ok(not pg.evaluate('TK.isOpen()'),T+' Esc 关闭')
-            pg.tap('#tocbtn'); pg.wait_for_timeout(400)
+            pg.tap('#tocBtnTop'); pg.wait_for_timeout(400); pg.keyboard.press('Escape'); pg.wait_for_timeout(350); ok(not pg.evaluate('TK.isOpen()'),T+' Esc 关闭')
+            pg.tap('#tocBtnTop'); pg.wait_for_timeout(400)
             a=pg.query_selector('#toc .tk-i.is-cur .tk-row a[data-s]') if f!='index.html' else None
             if a:
                 a.tap(); pg.wait_for_timeout(500); ok(not pg.evaluate('TK.isOpen()'),T+' 点条目后自动收起')
