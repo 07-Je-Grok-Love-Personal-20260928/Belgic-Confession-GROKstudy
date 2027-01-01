@@ -400,3 +400,12 @@ html:not([data-mks]) .ms.mk-action,html[data-mks=pastel] .ms.mk-action{
 }
 html{scroll-padding-top:calc(var(--toph,52px) + 16px)}
 .sv{scroll-margin-top:calc(var(--toph,52px) + 16px)}
+
+/* v7.0.0 QA：目录拖到最宽时（如 1280px 桌面），正文区变窄，图表两列中的环形图例会越出右边界。
+   以图表行自身宽度为准：不足 720px 时改为上下排列；环形图与图例允许收缩。 */
+.chartrow{container-type:inline-size}
+@container (max-width:720px){.chartrow{grid-template-columns:minmax(0,1fr)}}
+.donut{max-width:100%;min-width:0}
+.donut svg{max-width:100%}
+.donut ul{min-width:0;max-width:100%}
+.donut li{flex-wrap:wrap;min-width:0}
