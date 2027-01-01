@@ -31,7 +31,7 @@ def post(h, k):
         pre += ('<link rel="preconnect" href="https://tile.openstreetmap.org">'
                 '<link rel="preconnect" href="https://basemaps.cartocdn.com" crossorigin>'
                 '<link rel="preconnect" href="https://server.arcgisonline.com">')
-    h = h.replace('</head>', pre + f'<link rel="stylesheet" href="assets/site.css?v={V}"></head>', 1)
-    h = h.replace('</body>', f'<script src="assets/site.js?v={V}" defer></script>{SPEC}</body>', 1)
+    h = h.replace('</head>', pre + f'<link rel="stylesheet" href="assets/site.css?v={V}-fix1"></head>', 1)
+    h = h.replace('</body>', f'<script src="assets/site.js?v={V}-fix1" defer></script>{SPEC}</body>', 1)
     h = re.sub(r'<img(?![^>]*\bloading=)', '<img loading="lazy" decoding="async"', h)
     return h

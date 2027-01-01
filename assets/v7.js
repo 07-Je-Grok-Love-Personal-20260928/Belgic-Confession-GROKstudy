@@ -120,4 +120,18 @@
       dd.style.top=(r.bottom+6)+"px";
     },0);
   });
+
+  /* Netlify 徽标避让：按域名预先定位，并在宿主注入徽标时同步。 */
+  (function(){
+    function mark(){de.classList.add("on-netlify")}
+    if(/(^|\.)netlify\.app$/i.test(location.hostname))mark();
+    if(d.getElementById("nl-badge-frame"))mark();
+    else if(!de.classList.contains("on-netlify") && window.MutationObserver){
+      var ob=new MutationObserver(function(){
+        if(d.getElementById("nl-badge-frame")){mark();ob.disconnect();}
+      });
+      if(d.body)ob.observe(d.body,{childList:true});
+      setTimeout(function(){ob.disconnect()},15000);
+    }
+  })();
 })();
