@@ -52,7 +52,7 @@ with sync_playwright() as p:
     links0 = panel.locator("a.v5bk-a")
     cnt0 = links0.count()
     href0 = links0.nth(0).get_attribute("href") if cnt0 else ""
-    chk(cnt0 >= 10 and href0.startswith("index.html#bx-"), f"L2: 1st book lists {cnt0} BC articles with valid link {href0}")
+    chk(cnt0 >= 10 and href0.startswith("bc_study.html#bx-"), f"L2: 1st book lists {cnt0} BC articles with valid link {href0}")
     # Switch to 2nd book
     bars.nth(1).click()
     pg.wait_for_timeout(200)

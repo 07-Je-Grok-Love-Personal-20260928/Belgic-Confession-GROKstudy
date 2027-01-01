@@ -1,0 +1,487 @@
+/* v7.0.0 — Full-width layout, inline summaries, theme-adaptive Mermaid, mobile top nav, vertical 2-dot launcher, no Q/A prefixes, 10+1 Continental Reformed marking system */
+
+/* ===== 1. 100% Horizontal Fill (Zero Right-Side Whitespace) ===== */
+:root{
+  --mk-gold:#d4af37;--mk-blue:#5aa9e6;--mk-teal:#38bdf8;--mk-purple:#a78bfa;
+  --mk-rose:#f472b6;--mk-green:#52c79a;--mk-ink:#111522;--mk-card2:rgba(255,255,255,.06);
+}
+html:is([data-theme=dawn],[data-theme=parch]){
+  --mk-gold:#9c6a10;--mk-blue:#1e5fa8;--mk-teal:#0e7490;--mk-purple:#6d28d9;
+  --mk-rose:#be123c;--mk-green:#157a55;--mk-ink:#ffffff;--mk-card2:rgba(120,90,30,.08);
+}
+main p,main .lead,main .card p,main .art,main .qa,main .call,main .gintro,
+main .exb,main .bo-ess,.hero p,.l1h p,.l1h>div,.l2>p,.l3>p{
+  max-width:none!important;
+}
+.l1h>div{flex:1 1 auto;min-width:0}
+.l2,.l3,.card,.bo-card,.call,.gintro{box-sizing:border-box}
+.tp-svg,.sche svg{max-width:100%!important}
+.pic{max-width:min(100%,1120px)!important}
+
+/* ===== 2. Compact Page Headers (No Bulky Hero Banners) ===== */
+.l1h{
+  padding:14px 16px!important;
+  margin-bottom:14px!important;
+  gap:12px!important;
+}
+.l1h h2{font-size:clamp(1.28rem,2.4vw,1.65rem)!important;margin:2px 0 4px!important}
+.l1h .lead{font-size:.94rem!important;line-height:1.65!important;margin:0!important}
+.l1h .ico{width:40px!important;height:40px!important;flex:none}
+.readchip{margin:4px 0 10px!important}
+
+/* ===== 3. Inline Disclosure Triangle (▶) on ALL <details><summary> ===== */
+details>summary{
+  display:flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  list-style:none!important;
+}
+details>summary::-webkit-details-marker{display:none!important}
+details.ftx>summary::before,
+details.secd>summary::before,
+details.srcd>summary::before,
+details.mkdefs>summary::before,
+details.hq>summary::before{
+  content:"▸";
+  display:inline-block;
+  flex:none;
+  color:var(--gold);
+  font-size:.92em;
+  line-height:1;
+  transition:transform .2s ease;
+}
+details.ftx[open]>summary::before,
+details.secd[open]>summary::before,
+details.srcd[open]>summary::before,
+details.mkdefs[open]>summary::before,
+details.hq[open]>summary::before{
+  transform:rotate(90deg);
+}
+details.hq>summary{flex-wrap:wrap;padding:10px 14px}
+details.hq>summary b{display:inline!important;flex:1 1 auto;min-width:0}
+details.hq>summary span{display:inline!important;font-size:.88rem;color:var(--mut)}
+details.hq>summary::after{content:"点开看回答";margin-left:auto;font-size:.78rem;color:var(--gold2,var(--gold));margin-top:0!important;flex:none}
+details.hq[open]>summary::after{content:"收起"}
+details.ex>summary{display:flex!important;align-items:center!important;gap:8px!important}
+details.ex>summary::before{flex:none;margin-right:0!important}
+details.pn-d>summary{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap}
+details.pn-d>summary::before{flex:none}
+details.mkd>summary{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap}
+details.rfx>summary{display:inline-flex!important;align-items:center!important;gap:6px!important}
+details.fmore>summary{display:flex!important;align-items:center!important;gap:8px!important}
+
+/* ===== 4. Theme-Adaptive Mermaid / SVG Diagrams (0 Black Boxes, 0 Invisible Text) ===== */
+.mmd5{
+  overflow-x:auto;
+  padding:10px;
+  border-radius:14px;
+  border:1px solid var(--gb,rgba(255,255,255,.14));
+  background:color-mix(in srgb,var(--pnl,#0b1636) 86%,transparent);
+}
+.mmd5 svg{display:block;max-width:100%;height:auto;margin:0 auto;background:transparent!important}
+.mmd5 svg path.flowchart-link,
+.mmd5 svg .edgePath path,
+.mmd5 svg path.edge-thickness-normal,
+.mmd5 svg path.edge-thickness-thick,
+.mmd5 svg .edgePaths path{
+  fill:none!important;
+  stroke:var(--gold,#d4af37)!important;
+  stroke-width:2px!important;
+}
+.mmd5 svg marker path,
+.mmd5 svg .arrowheadPath{
+  fill:var(--gold,#d4af37)!important;
+  stroke:var(--gold,#d4af37)!important;
+}
+.mmd5 svg .node rect,
+.mmd5 svg .node polygon,
+.mmd5 svg .node circle,
+.mmd5 svg .node ellipse{
+  fill:var(--pnl2,#14224b)!important;
+  stroke:var(--gold,#d4af37)!important;
+  stroke-width:1.6px!important;
+}
+.mmd5 svg .cluster rect{
+  fill:color-mix(in srgb,var(--pnl,#0b1636) 78%,transparent)!important;
+  stroke:var(--f,#5aa9e6)!important;
+  stroke-width:1.4px!important;
+}
+.mmd5 svg .nodeLabel,
+.mmd5 svg .nodeLabel p,
+.mmd5 svg .nodeLabel span,
+.mmd5 svg .label text,
+.mmd5 svg .cluster-label span,
+.mmd5 svg .cluster-label p{
+  color:var(--hi,#ffffff)!important;
+  fill:var(--hi,#ffffff)!important;
+}
+.mmd5 svg .edgeLabel,
+.mmd5 svg .edgeLabel rect,
+.mmd5 svg .edgeLabel span,
+.mmd5 svg .edgeLabel p{
+  background-color:var(--pnl,#0b1636)!important;
+  fill:var(--pnl,#0b1636)!important;
+  color:var(--gold2,#f3d98b)!important;
+}
+html:is([data-theme=dawn],[data-theme=parch]) .mmd5{
+  background:#fbf5e9!important;
+  border-color:rgba(156,106,16,.28)!important;
+}
+html:is([data-theme=dawn],[data-theme=parch]) .mmd5 svg .node rect,
+html:is([data-theme=dawn],[data-theme=parch]) .mmd5 svg .node polygon,
+html:is([data-theme=dawn],[data-theme=parch]) .mmd5 svg .node circle,
+html:is([data-theme=dawn],[data-theme=parch]) .mmd5 svg .node ellipse{
+  fill:#fffdf7!important;
+  stroke:#9c6a10!important;
+}
+html:is([data-theme=dawn],[data-theme=parch]) .mmd5 svg .cluster rect{
+  fill:#f2e7d0!important;
+  stroke:#1e5fa8!important;
+}
+html:is([data-theme=dawn],[data-theme=parch]) .mmd5 svg .nodeLabel,
+html:is([data-theme=dawn],[data-theme=parch]) .mmd5 svg .nodeLabel p,
+html:is([data-theme=dawn],[data-theme=parch]) .mmd5 svg .nodeLabel span,
+html:is([data-theme=dawn],[data-theme=parch]) .mmd5 svg .label text,
+html:is([data-theme=dawn],[data-theme=parch]) .mmd5 svg .cluster-label span,
+html:is([data-theme=dawn],[data-theme=parch]) .mmd5 svg .cluster-label p{
+  color:#1c1914!important;
+  fill:#1c1914!important;
+}
+html:is([data-theme=dawn],[data-theme=parch]) .mmd5 svg path.flowchart-link,
+html:is([data-theme=dawn],[data-theme=parch]) .mmd5 svg .edgePath path,
+html:is([data-theme=dawn],[data-theme=parch]) .mmd5 svg path.edge-thickness-normal{
+  stroke:#9c6a10!important;
+  fill:none!important;
+}
+html:is([data-theme=dawn],[data-theme=parch]) .mmd5 svg marker path,
+html:is([data-theme=dawn],[data-theme=parch]) .mmd5 svg .arrowheadPath{
+  fill:#9c6a10!important;
+  stroke:#9c6a10!important;
+}
+html:is([data-theme=dawn],[data-theme=parch]) .mmd5 svg .edgeLabel,
+html:is([data-theme=dawn],[data-theme=parch]) .mmd5 svg .edgeLabel rect,
+html:is([data-theme=dawn],[data-theme=parch]) .mmd5 svg .edgeLabel span,
+html:is([data-theme=dawn],[data-theme=parch]) .mmd5 svg .edgeLabel p{
+  background-color:#fbf5e9!important;
+  fill:#fbf5e9!important;
+  color:#5c3a00!important;
+}
+
+/* ===== 5. Remove Literal Q/A Prefixes on Catechism Q&A ===== */
+h4.qh.qq::before,p.qa::before{content:none!important;display:none!important}
+h4.qh.qq{
+  padding:10px 14px 10px 16px!important;
+  border-left:4px solid var(--gold)!important;
+  background:linear-gradient(90deg,var(--qbg),transparent 92%)!important;
+  color:var(--qc)!important;
+  font-weight:800!important;
+  font-size:1.05rem!important;
+}
+p.qa{
+  padding:10px 14px 10px 16px!important;
+  border-left:4px solid var(--abd)!important;
+  background:var(--abg)!important;
+  color:var(--ac)!important;
+  font-size:1rem!important;
+  line-height:1.95!important;
+}
+.qaleg{display:none!important}
+
+/* ===== 6. Top Navigation Bar (Clean, No Brand/Version, Mobile-First Pill Bar) ===== */
+header.top{
+  display:flex!important;
+  align-items:center!important;
+  gap:6px!important;
+  padding:6px 10px!important;
+}
+header.top nav.nav{
+  display:flex!important;
+  align-items:center!important;
+  gap:4px!important;
+  margin-left:0!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  overflow-x:auto!important;
+  overflow-y:visible!important;
+  scrollbar-width:none!important;
+}
+header.top nav.nav::-webkit-scrollbar{display:none}
+header.top .ngb{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:4px!important;
+  padding:6px 10px!important;
+  border-radius:999px!important;
+  font-size:13.5px!important;
+  font-weight:700!important;
+  white-space:nowrap!important;
+  flex:none!important;
+}
+header.top .ngb .gn{font-size:11.5px;opacity:.78}
+@media(max-width:640px){
+  header.top{padding:5px 6px!important;gap:4px!important}
+  header.top .ibtn{width:32px!important;height:32px!important;font-size:15px!important;flex:none}
+  header.top nav.nav{gap:3px!important}
+  header.top .ngb{padding:5px 7px!important;font-size:12px!important;gap:2px!important}
+  header.top .ngb .gn,header.top .ngb .gi{display:none!important}
+  header.top .ngb i{font-size:10px!important}
+}
+@media(max-width:360px){
+  header.top .ngb{padding:4px 6px!important;font-size:11.5px!important}
+}
+header.top .ndd{
+  z-index:95!important;
+  max-height:calc(100vh - var(--toph,52px) - 20px);
+  overflow-y:auto;
+}
+
+/* ===== 7. Vertical Two-Dot Floating Launcher (Merged Icon-Only TOC + Marking Switcher) ===== */
+body>#tocbtn{display:none!important}
+#thm.dock5{
+  bottom:calc(22px + env(safe-area-inset-bottom,0px))!important;
+  right:max(14px,env(safe-area-inset-right))!important;
+  z-index:75!important;
+}
+@media(max-width:1099.98px){
+  #thm.dock5{bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
+}
+#thm.dock5 #thmm{
+  position:absolute!important;
+  right:0!important;
+  bottom:calc(100% + 10px)!important;
+  display:flex!important;
+  flex-direction:column!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  gap:5px!important;
+  padding:8px 6px!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  max-height:calc(100vh - 110px)!important;
+  overflow-y:auto!important;
+  overflow-x:visible!important;
+  border-radius:22px!important;
+}
+#thm.dock5 #thmm .dk-sep{
+  width:20px!important;
+  height:1px!important;
+  margin:2px 0!important;
+  background:rgba(var(--W,255,255,255),.16)!important;
+}
+#thm.dock5 #thmm button{
+  width:34px!important;
+  height:34px!important;
+  border-radius:50%!important;
+  flex:none!important;
+  display:grid!important;
+  place-items:center!important;
+}
+#thm.dock5 #thmm .dk-toc svg,
+#thm.dock5 #thmm .dk-mks svg{
+  width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+}
+#thm.dock5 #thmm .dk-mks[aria-expanded=true]{
+  background:rgba(var(--A,212,175,55),.24)!important;
+  border-color:var(--gold)!important;
+}
+
+/* Marking System Picker Popover (#mkspop) */
+#mkspop{
+  position:fixed;
+  right:68px;
+  bottom:max(20px,env(safe-area-inset-bottom,0px));
+  z-index:88;
+  width:min(280px,calc(100vw - 84px));
+  max-height:min(74vh,520px);
+  overflow-y:auto;
+  padding:10px;
+  border-radius:16px;
+  border:1px solid var(--gb,rgba(255,255,255,.16));
+  background:color-mix(in srgb,var(--pnl,#0b1636) 95%,transparent);
+  color:var(--tx);
+  box-shadow:0 16px 44px rgba(0,0,0,.42);
+  backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+}
+#mkspop[hidden]{display:none!important}
+.mksp-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 8px;border-bottom:1px solid rgba(var(--W,255,255,255),.1);margin-bottom:6px}
+.mksp-h b{font-size:.88rem;color:var(--gold2,var(--gold))}
+.mksp-h button{border:0;background:transparent;color:var(--mut);cursor:pointer;font-size:1rem;padding:2px 6px;border-radius:8px}
+.mksp-h button:hover{background:rgba(var(--A),.16);color:var(--tx)}
+.mksp-g{display:grid;grid-template-columns:1fr;gap:4px}
+.mksp-b{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  width:100%;text-align:left;padding:7px 10px;border-radius:10px;
+  border:1px solid transparent;background:transparent;color:var(--tx);
+  font:600 .84rem/1.3 inherit;cursor:pointer;transition:background .15s,border-color .15s;
+}
+.mksp-b:hover{background:rgba(var(--A,212,175,55),.14)}
+.mksp-b[aria-checked=true]{
+  background:rgba(var(--A,212,175,55),.22);
+  border-color:var(--gold);
+  color:var(--hi,var(--tx));
+}
+.mksp-b small{font-weight:400;font-size:.74rem;color:var(--mut)}
+.mksp-f{margin-top:8px;padding-top:6px;border-top:1px solid rgba(var(--W,255,255,255),.1);font-size:.74rem;color:var(--mut);text-align:center}
+
+/* ===== 8. 1.1 37 条总览 (index.html) Layout ===== */
+.ov-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 14px;margin:0 0 14px;border-radius:14px;
+  border:1px solid var(--gb,rgba(255,255,255,.14));
+  background:color-mix(in srgb,var(--pnl,#0b1636) 80%,transparent);
+}
+.ov-tag{font-size:.9rem;font-weight:700;color:var(--gold2,var(--gold))}
+.ov-links{display:flex;flex-wrap:wrap;gap:8px}
+.bo-ghead{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  padding:10px 14px;margin:0 0 12px;border-radius:12px;
+  border-left:4px solid var(--c,var(--gold));
+  background:color-mix(in srgb,var(--c,var(--gold)) 10%,transparent);
+}
+.bo-g1{margin:0!important;font-weight:700;font-size:.96rem;color:var(--hi,var(--tx));flex:1 1 240px}
+.bo-gdeep{font-size:.82rem;font-weight:700;color:var(--gold2,var(--gold));text-decoration:none;white-space:nowrap}
+.bo-gdeep:hover{text-decoration:underline}
+.bo-list{display:flex;flex-direction:column;gap:10px}
+.bo-card{
+  padding:12px 14px;border-radius:14px;
+  border:1px solid rgba(var(--W,255,255,255),.1);
+  border-left:4px solid var(--c,var(--gold));
+  background:color-mix(in srgb,var(--pnl,#0b1636) 72%,transparent);
+  transition:border-color .18s,transform .18s;
+}
+html:is([data-theme=dawn],[data-theme=parch]) .bo-card{
+  background:rgba(255,252,245,.88);
+  border-color:rgba(140,100,20,.18);
+}
+.bo-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:6px}
+.bo-num{
+  display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;
+  background:color-mix(in srgb,var(--c,var(--gold)) 22%,transparent);
+  color:var(--hi,var(--tx));font-size:.78rem;font-weight:800;white-space:nowrap;
+}
+.bo-ico{font-size:1.05rem;line-height:1}
+.bo-t{margin:0!important;font-size:1.02rem;font-weight:800;color:var(--hi,var(--tx));flex:1 1 160px;min-width:0}
+.bo-hook{
+  font-size:.78rem;color:var(--mut);padding:2px 8px;border-radius:999px;
+  background:rgba(var(--W,255,255,255),.06);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;
+}
+.bo-acts{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.bo-go{
+  display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+  background:var(--gold);color:#140e02;font-size:.76rem;font-weight:800;text-decoration:none;white-space:nowrap;
+}
+.bo-go.ghost{background:transparent;border:1px solid var(--gb,rgba(255,255,255,.22));color:var(--tx)}
+.bo-ess{margin:0 0 6px!important;font-size:.95rem;line-height:1.8;color:var(--tx)}
+.bo-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.82rem;color:var(--mut)}
+
+/* ===== 9. 10+1 Continental Reformed Semantic Marking Styles ===== */
+.ms{border-radius:4px;transition:background-color .16s,color .16s,border-color .16s}
+
+/* 1. pastel — 🌸 清雅荧光 (Fresh Pastel, default) */
+html:not([data-mks]) .ms.mk-core,html[data-mks=pastel] .ms.mk-core{
+  background:color-mix(in srgb,var(--mk-gold) 24%,transparent);color:var(--hi,var(--tx));font-weight:800;padding:.03em .26em;
+}
+html:not([data-mks]) .ms.mk-cov,html[data-mks=pastel] .ms.mk-cov{
+  background:color-mix(in srgb,var(--mk-blue) 20%,transparent);color:var(--hi,var(--tx));font-weight:700;padding:.03em .24em;
+}
+html:not([data-mks]) .ms.mk-logic,html[data-mks=pastel] .ms.mk-logic{
+  background:color-mix(in srgb,var(--mk-teal) 16%,transparent);color:var(--mk-teal);font-weight:700;padding:.02em .22em;
+}
+html:not([data-mks]) .ms.mk-struct,html[data-mks=pastel] .ms.mk-struct{
+  background:color-mix(in srgb,var(--mk-purple) 18%,transparent);color:var(--mk-purple);font-weight:700;padding:.02em .22em;
+}
+html:not([data-mks]) .ms.mk-warn,html[data-mks=pastel] .ms.mk-warn{
+  background:color-mix(in srgb,var(--mk-rose) 18%,transparent);color:var(--mk-rose);font-weight:700;padding:.02em .24em;
+}
+html:not([data-mks]) .ms.mk-action,html[data-mks=pastel] .ms.mk-action{
+  background:color-mix(in srgb,var(--mk-green) 18%,transparent);color:var(--mk-green);font-weight:700;padding:.02em .24em;
+}
+
+/* 2. ink — 🖋️ 神学彩墨 (Reformed Ink: pure colored typography, no background boxes) */
+html[data-mks=ink] .ms{background:none!important;padding:0!important}
+html[data-mks=ink] .ms.mk-core{color:var(--mk-gold);font-weight:800}
+html[data-mks=ink] .ms.mk-cov{color:var(--mk-blue);font-weight:700}
+html[data-mks=ink] .ms.mk-logic{color:var(--mk-teal);font-weight:700}
+html[data-mks=ink] .ms.mk-struct{color:var(--mk-purple);font-weight:800}
+html[data-mks=ink] .ms.mk-warn{color:var(--mk-rose);font-weight:800}
+html[data-mks=ink] .ms.mk-action{color:var(--mk-green);font-weight:700}
+
+/* 3. pill — 💊 结构胶囊 (Pill Badges with crisp outline) */
+html[data-mks=pill] .ms{border-radius:999px;padding:.04em .44em;font-size:.94em;font-weight:700;display:inline}
+html[data-mks=pill] .ms.mk-core{background:color-mix(in srgb,var(--mk-gold) 24%,transparent);border:1px solid color-mix(in srgb,var(--mk-gold) 65%,transparent);color:var(--hi,var(--tx))}
+html[data-mks=pill] .ms.mk-cov{background:color-mix(in srgb,var(--mk-blue) 20%,transparent);border:1px solid color-mix(in srgb,var(--mk-blue) 60%,transparent);color:var(--hi,var(--tx))}
+html[data-mks=pill] .ms.mk-logic{background:color-mix(in srgb,var(--mk-teal) 18%,transparent);border:1px solid color-mix(in srgb,var(--mk-teal) 55%,transparent);color:var(--mk-teal)}
+html[data-mks=pill] .ms.mk-struct{background:color-mix(in srgb,var(--mk-purple) 18%,transparent);border:1px solid color-mix(in srgb,var(--mk-purple) 55%,transparent);color:var(--mk-purple)}
+html[data-mks=pill] .ms.mk-warn{background:color-mix(in srgb,var(--mk-rose) 18%,transparent);border:1px solid color-mix(in srgb,var(--mk-rose) 55%,transparent);color:var(--mk-rose)}
+html[data-mks=pill] .ms.mk-action{background:color-mix(in srgb,var(--mk-green) 18%,transparent);border:1px solid color-mix(in srgb,var(--mk-green) 55%,transparent);color:var(--mk-green)}
+
+/* 4. editorial — 📰 双色底纹 (Dual-Tone Editorial: subtle left accent + soft wash) */
+html[data-mks=editorial] .ms{padding:.04em .32em;border-radius:3px;border-left:3px solid currentColor}
+html[data-mks=editorial] .ms.mk-core{background:color-mix(in srgb,var(--mk-gold) 18%,transparent);border-left-color:var(--mk-gold);color:var(--hi,var(--tx));font-weight:800}
+html[data-mks=editorial] .ms.mk-cov{background:color-mix(in srgb,var(--mk-blue) 15%,transparent);border-left-color:var(--mk-blue);color:var(--hi,var(--tx));font-weight:700}
+html[data-mks=editorial] .ms.mk-logic{background:color-mix(in srgb,var(--mk-teal) 12%,transparent);border-left-color:var(--mk-teal);color:var(--mk-teal);font-weight:700}
+html[data-mks=editorial] .ms.mk-struct{background:color-mix(in srgb,var(--mk-purple) 14%,transparent);border-left-color:var(--mk-purple);color:var(--mk-purple);font-weight:700}
+html[data-mks=editorial] .ms.mk-warn{background:color-mix(in srgb,var(--mk-rose) 14%,transparent);border-left-color:var(--mk-rose);color:var(--mk-rose);font-weight:700}
+html[data-mks=editorial] .ms.mk-action{background:color-mix(in srgb,var(--mk-green) 14%,transparent);border-left-color:var(--mk-green);color:var(--mk-green);font-weight:700}
+
+/* 5. pen — ✏️ 手账划线 (Study Pen: solid / dotted / dashed / wavy / double underlines) */
+html[data-mks=pen] .ms{background:none!important;padding:0 1px 1px!important}
+html[data-mks=pen] .ms.mk-core{color:var(--hi,var(--tx));font-weight:800;border-bottom:2.5px double var(--mk-gold)}
+html[data-mks=pen] .ms.mk-cov{color:var(--hi,var(--tx));font-weight:700;border-bottom:2px solid var(--mk-blue)}
+html[data-mks=pen] .ms.mk-logic{color:var(--mk-teal);font-weight:700;border-bottom:2px dotted var(--mk-teal)}
+html[data-mks=pen] .ms.mk-struct{color:var(--mk-purple);font-weight:800;border-bottom:2px dashed var(--mk-purple)}
+html[data-mks=pen] .ms.mk-warn{color:var(--mk-rose);font-weight:700;text-decoration:underline wavy var(--mk-rose);text-underline-offset:3px}
+html[data-mks=pen] .ms.mk-action{color:var(--mk-green);font-weight:700;border-bottom:2px solid color-mix(in srgb,var(--mk-green) 70%,transparent)}
+
+/* 6. typo — 🔠 层级缩放 (Typographic Hierarchy: size & weight differentiation) */
+html[data-mks=typo] .ms.mk-core{font-size:1.1em;font-weight:900;color:var(--hi,var(--tx));border-bottom:2px solid var(--mk-gold);letter-spacing:.01em}
+html[data-mks=typo] .ms.mk-cov{font-size:1.05em;font-weight:800;color:var(--mk-blue)}
+html[data-mks=typo] .ms.mk-logic{font-size:.88em;font-weight:800;color:var(--mk-teal);background:color-mix(in srgb,var(--mk-teal) 14%,transparent);padding:.04em .32em;border-radius:4px}
+html[data-mks=typo] .ms.mk-struct{font-size:.9em;font-weight:900;color:var(--mk-purple);background:color-mix(in srgb,var(--mk-purple) 15%,transparent);padding:.04em .34em;border-radius:4px}
+html[data-mks=typo] .ms.mk-warn{font-size:1.04em;font-weight:800;color:var(--mk-rose)}
+html[data-mks=typo] .ms.mk-action{font-size:1.05em;font-weight:800;color:var(--mk-green)}
+
+/* 7. morandi — 🎨 日系莫兰迪 (Morandi Soft: desaturated calm palette) */
+html[data-mks=morandi] .ms{padding:.03em .28em;border-radius:6px}
+html[data-mks=morandi] .ms.mk-core{background:color-mix(in srgb,var(--mk-gold) 18%,var(--mk-card2));color:var(--hi,var(--tx));font-weight:700}
+html[data-mks=morandi] .ms.mk-cov{background:color-mix(in srgb,var(--mk-blue) 14%,var(--mk-card2));color:var(--tx);font-weight:600}
+html[data-mks=morandi] .ms.mk-logic{background:color-mix(in srgb,var(--mk-teal) 12%,var(--mk-card2));color:var(--mut);font-weight:700;border:1px solid rgba(var(--W,255,255,255),.12)}
+html[data-mks=morandi] .ms.mk-struct{background:color-mix(in srgb,var(--mk-purple) 14%,var(--mk-card2));color:var(--tx);font-weight:700}
+html[data-mks=morandi] .ms.mk-warn{background:color-mix(in srgb,var(--mk-rose) 13%,var(--mk-card2));color:var(--tx);border-bottom:1.5px solid color-mix(in srgb,var(--mk-rose) 55%,transparent)}
+html[data-mks=morandi] .ms.mk-action{background:color-mix(in srgb,var(--mk-green) 14%,var(--mk-card2));color:var(--tx);font-weight:600}
+
+/* 8. flash — ⚡ 高对比速背 (Flash Memory: high-contrast vivid coding) */
+html[data-mks=flash] .ms{padding:.04em .32em;border-radius:5px;font-weight:800}
+html[data-mks=flash] .ms.mk-core{background:var(--mk-gold);color:var(--mk-ink);font-size:1.04em}
+html[data-mks=flash] .ms.mk-cov{background:color-mix(in srgb,var(--mk-blue) 28%,transparent);color:var(--hi,var(--tx));border-bottom:2px solid var(--mk-blue)}
+html[data-mks=flash] .ms.mk-logic{background:var(--mk-teal);color:var(--mk-ink);font-size:.92em}
+html[data-mks=flash] .ms.mk-struct{background:var(--mk-purple);color:var(--mk-ink);font-size:.92em}
+html[data-mks=flash] .ms.mk-warn{background:color-mix(in srgb,var(--mk-rose) 28%,transparent);color:var(--mk-rose);border-bottom:2px solid var(--mk-rose)}
+html[data-mks=flash] .ms.mk-action{background:color-mix(in srgb,var(--mk-green) 26%,transparent);color:var(--mk-green)}
+
+/* 9. rubric — 📜 古卷朱批 (Classical Reformation Manuscript Rubric) */
+html[data-mks=rubric] .ms{background:none!important;padding:0!important}
+html[data-mks=rubric] .ms.mk-core{color:var(--mk-rose);font-weight:800;font-family:var(--serif,Georgia,serif);font-size:1.05em}
+html[data-mks=rubric] .ms.mk-cov{color:var(--mk-blue);font-weight:700;font-family:var(--serif,Georgia,serif);border-bottom:1.5px solid color-mix(in srgb,var(--mk-blue) 55%,transparent)}
+html[data-mks=rubric] .ms.mk-logic{color:var(--mk-gold);font-weight:800}
+html[data-mks=rubric] .ms.mk-struct{color:var(--mk-gold);font-weight:800;border-bottom:1.5px double var(--mk-gold)}
+html[data-mks=rubric] .ms.mk-warn{color:var(--mk-rose);font-style:italic;border-bottom:1.5px dashed var(--mk-rose)}
+html[data-mks=rubric] .ms.mk-action{color:var(--mk-green);font-weight:700;font-family:var(--serif,Georgia,serif)}
+
+/* 10. glow — ✨ 极简微光 (Minimal Glow: bottom-half highlighter stroke) */
+html[data-mks=glow] .ms{padding:0 .14em;border-radius:2px}
+html[data-mks=glow] .ms.mk-core{background:linear-gradient(180deg,transparent 56%,color-mix(in srgb,var(--mk-gold) 44%,transparent) 56%);color:var(--hi,var(--tx));font-weight:800}
+html[data-mks=glow] .ms.mk-cov{background:linear-gradient(180deg,transparent 62%,color-mix(in srgb,var(--mk-blue) 36%,transparent) 62%);color:var(--hi,var(--tx));font-weight:700}
+html[data-mks=glow] .ms.mk-logic{background:linear-gradient(180deg,transparent 68%,color-mix(in srgb,var(--mk-teal) 36%,transparent) 68%);color:var(--mk-teal);font-weight:700}
+html[data-mks=glow] .ms.mk-struct{background:linear-gradient(180deg,transparent 66%,color-mix(in srgb,var(--mk-purple) 36%,transparent) 66%);color:var(--mk-purple);font-weight:700}
+html[data-mks=glow] .ms.mk-warn{background:linear-gradient(180deg,transparent 66%,color-mix(in srgb,var(--mk-rose) 36%,transparent) 66%);color:var(--mk-rose);font-weight:700}
+html[data-mks=glow] .ms.mk-action{background:linear-gradient(180deg,transparent 66%,color-mix(in srgb,var(--mk-green) 36%,transparent) 66%);color:var(--mk-green);font-weight:700}
+
+/* 11. off — 🧽 纯净无标 (Off) */
+html[data-mks=off] .ms,html.mkoff .ms{
+  background:none!important;color:inherit!important;font-weight:inherit!important;
+  font-size:inherit!important;font-style:inherit!important;font-family:inherit!important;
+  border:none!important;text-decoration:none!important;padding:0!important;
+}

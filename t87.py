@@ -7,10 +7,10 @@ C 主题切换（4 套），首屏前应用
 import re, html as H
 
 HC = dict(enumerate("❤️ 🪞 🍎 ⚖️ 🤝 ✝️ 💡 🔺 🌍 🛡️ 🌟 👑 🤴 👶 ⛓️ ⚰️ 🌅 ☁️ 🎺 🔥 ⛪ ♾️ 🤲 🍇 📖 💧 👪 🍞 🍷 🚫 🗝️ 🌱 🔄 1️⃣ 2️⃣ 3️⃣ ✋ 4️⃣ 5️⃣ 6️⃣ 7️⃣ 8️⃣ 9️⃣ 🔟 🙏 🌌 ✨ 🏰 🎯 🌾 🕊️ 🙌".split(), 1))
-BC = dict(enumerate("☝️ 🔭 📜 📚 👑 🚧 ✅ 🔺 📖 ✝️ 🕊️ 👼 🛡️ 🍎 🧬 💎 🆘 👶 🔗 ⚖️ 🩸 🤲 🧥 🌱 🏁 🙏 ⛪ 🤝 🔍 🏛️ 📣 📏 🔏 💧 🍞 ⚔️ 🎺".split(), 1))
+BC = dict(enumerate("☝️ 🔭 📜 📚 👑 🚧 📖 🔺 📖 ✝️ 🕊️ 👼 🛡️ 🍎 🧬 💎 🆘 👶 🔗 ⚖️ 🩸 🤲 🧥 🌱 🏁 🙏 ⛪ 🤝 🔍 🏛️ 📣 📏 🔏 💧 🍞 ⚔️ 🎺".split(), 1))
 AP = dict(enumerate("🌍 👑 👶 ✝️ 🌅 ☁️ ⚖️ 🔥 ⛪ 🕊️ 🌱 ♾️".split(), 1))
 NI = dict(enumerate("🌍 👑 💡 🔗 👶 ✝️ 🌅 🎺 🔥 📢 ⛪ 💧 🌈".split(), 1))
-AT = dict(zip("ABCDEFGHIJK", "⚓ 🔺 ♾️ ☝️ 🌳 🙌 👶 🌗 🧩 ✝️ ✅".split()))
+AT = dict(zip("ABCDEFGHIJK", "⚓ 🔺 ♾️ ☝️ 🌳 🙌 👶 🌗 🧩 ✝️ 💎".split()))
 # 文档名（一级标题优先）
 DOC = [("使徒信经", "🕊️"), ("尼西亚", "👑"), ("亚他那修", "🛡️"), ("海德堡", "❤️"), ("比利时", "🦁"), ("多特", "🌷"),
        ("全本圣经", "📖"), ("三大信经", "📜"), ("比较", "⚖️"), ("威斯敏斯特", "🏴"), ("记忆", "🧠"), ("来源", "📚")]
@@ -22,7 +22,7 @@ KW = [
  ("第一项", "💎"), ("第二项", "✝️"), ("第三、四项", "🌱"), ("第五项", "🛡️"),
  # 多特条目
  ("定罪|刑罚|公义所要求", "⚖️"), ("差爱子", "🎁"), ("福音的传讲|普世宣告", "📣"), ("两种结局", "🔀"), ("不信", "🌑"), ("定旨", "📜"),
- ("确信", "🔒"), ("如何教导", "📚"), ("弃绝", "🌫️"), ("婴幼|儿女", "👶"), ("赞美", "🎶"), ("满足了", "✅"), ("无限价值|无价", "💠"),
+ ("确信", "🔒"), ("如何教导", "📚"), ("弃绝", "🌫️"), ("婴幼|儿女", "👶"), ("赞美", "🎶"), ("满足了", "⚖️"), ("无限价值|无价", "💠"),
  ("有人信|其他人蒙召就", "🌟"), ("果效", "🍇"), ("拣选", "💎"), ("堕落", "🍎"), ("败坏", "🦠"), ("无能", "⛓️"), ("余光", "🕯️"), ("律法", "📜"),
  ("需要福音", "🆘"), ("福音只给", "🗺️"), ("呼召", "📯"), ("蒙召却没有", "🚪"), ("归信|重生", "🌱"), ("深不可测", "🌌"), ("礼物", "🎁"),
  ("正确态度", "🙏"), ("自由意志", "🗽"), ("罪性|软弱|严重的罪|犯罪", "🩹"), ("保守|持守", "🛡️"), ("迷失", "🧭"), ("更新", "🔄"), ("撒但", "🐍"),
@@ -100,24 +100,42 @@ def _fold(h):
 
 BAR = ('<div class="rxbar" role="group" aria-label="背诵版折叠"><b>🎙️ 干净背诵版</b><span>经文参考、原文链接与学习提示默认折叠，需要时点开。</span>'
        '<button class="btn" type="button" data-rx="open">📖 展开全部</button><button class="btn ghost" type="button" data-rx="close">🙈 全部收起</button>'
-       '<span class="qaleg"><i class="qb">Q</i>问 <i class="ab">A</i>答</span></div>')
+       '</div>')
 THEMES = [("night", "🌌", "夜空", "#070d22"), ("dawn", "🌅", "晨曦", "#f7f1e6"), ("jade", "🌲", "森林", "#03201e"), ("ocean", "🌊", "海洋", "#04182b"), ("grape", "🍇", "葡萄", "#140a26"), ("parch", "📜", "羊皮纸", "#f3e9d2")]
 INIT = ('<script>try{var T=localStorage.getItem("ui.theme");if(T&&/^(night|dawn|jade|ocean|grape|parch)$/.test(T)){document.documentElement.setAttribute("data-theme",T);'
         'var M={night:"#070d22",dawn:"#f7f1e6",jade:"#03201e",ocean:"#04182b",grape:"#140a26",parch:"#f3e9d2"};document.querySelector(\'meta[name="theme-color"]\').setAttribute("content",M[T])}}catch(e){}</script>')
 THBAR = ('<div class="thbar" role="group" aria-label="主题配色"><span>🎨 主题</span>' + "".join(
     f'<button type="button" role="menuitemradio" data-theme-set="{k}" style="--sw:{c}" title="{n}"><i></i>{e}<b>{n}</b></button>' for k, e, n, c in THEMES) + '</div>')
 def switcher():
-    """v5：右下角低调的“两点”启动器 → 单行图标坞：主题色点 + 返回/前进/顶部/底部/首页。"""
-    ico = {"home": '<path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z"/>', "back": '<path d="M15 5l-7 7 7 7"/>', "fwd": '<path d="M9 5l7 7-7 7"/>',
-           "top": '<path d="M6 5h12M12 19V9M7 13l5-5 5 5"/>', "bot": '<path d="M6 19h12M12 5v10M7 11l5 5 5-5"/>'}
+    """v7：右下角半透明“两点”启动器 → 垂直单列图标坞：纯图标目录 + 10+1标记体系 + 6套主题 + 返回/前进/顶部/底部/首页。"""
+    ico = {
+        "toc": '<path d="M4 6h16M4 12h16M4 18h16"/>',
+        "mks": '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+        "home": '<path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z"/>',
+        "back": '<path d="M15 5l-7 7 7 7"/>',
+        "fwd": '<path d="M9 5l7 7-7 7"/>',
+        "top": '<path d="M6 5h12M12 19V9M7 13l5-5 5 5"/>',
+        "bot": '<path d="M6 19h12M12 5v10M7 11l5 5 5-5"/>',
+    }
     nav = [("back", "返回上一页"), ("fwd", "前进"), ("top", "回到顶部"), ("bot", "跳到底部"), ("home", "首页")]
-    return ('<div id="thm" class="dock5"><button id="thmb" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="thmm" title="主题与导航" aria-label="主题与导航"><i></i><i></i></button>'
-            '<div id="thmm" role="menu" aria-label="主题与导航">' + "".join(
-                f'<button type="button" class="dk-th" role="menuitemradio" data-theme-set="{k}" style="--sw:{c}" title="{n}" aria-label="主题：{n}"><i></i></button>' for k, e, n, c in THEMES)
-            + '<span class="dk-sep" aria-hidden="true"></span>' + "".join(
-                f'<button type="button" class="dk-nv" data-nav="{k}" title="{n}" aria-label="{n}"><svg viewBox="0 0 24 24" aria-hidden="true">{ico[k]}</svg></button>' for k, n in nav)
-            + '</div></div>')
-
+    return (
+        '<div id="thm" class="dock5">'
+        '<button id="thmb" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="thmm" title="目录 · 标记 · 主题 · 导航" aria-label="展开悬浮菜单"><i></i><i></i></button>'
+        '<div id="thmm" role="menu" aria-label="悬浮工具栏">'
+        f'<button type="button" id="tocbtn" class="dk-toc" title="显示或隐藏目录" aria-label="显示或隐藏目录" aria-controls="toc"><svg viewBox="0 0 24 24" aria-hidden="true">{ico["toc"]}</svg></button>'
+        f'<button type="button" id="mksbtn" class="dk-mks" aria-haspopup="true" aria-expanded="false" aria-controls="mkspop" title="标记体系切换（按 M）" aria-label="标记体系切换"><svg viewBox="0 0 24 24" aria-hidden="true">{ico["mks"]}</svg></button>'
+        '<span class="dk-sep" aria-hidden="true"></span>'
+        + "".join(
+            f'<button type="button" class="dk-th" role="menuitemradio" data-theme-set="{k}" style="--sw:{c}" title="{n}" aria-label="主题：{n}"><i></i></button>'
+            for k, e, n, c in THEMES
+        )
+        + '<span class="dk-sep" aria-hidden="true"></span>'
+        + "".join(
+            f'<button type="button" class="dk-nv" data-nav="{k}" title="{n}" aria-label="{n}"><svg viewBox="0 0 24 24" aria-hidden="true">{ico[k]}</svg></button>'
+            for k, n in nav
+        )
+        + '</div></div>'
+    )
 def post(h, fold=False):
     h = h.replace('<link rel="stylesheet" href="assets/styles.css', INIT + '<link rel="stylesheet" href="assets/styles.css', 1)
     ver = re.search(r'assets/styles\.css\?v=([^"]+)"', h).group(1)
@@ -133,7 +151,7 @@ def post(h, fold=False):
         if 'class="rfx' in h:
             k = h.find('<section class="l1"')
             h = h[:k] + BAR + h[k:]
-    h = h.replace('<button id="tocbtn"', switcher() + '<button id="tocbtn"', 1)
+    h = h.replace('<main id="main">', switcher() + '<main id="main">', 1)
     return h
 
 # ===== D · 图标记忆地图 + 问答结构图 =====
@@ -203,7 +221,7 @@ def extras(h, page, site):
         if page == "hct": blk = qa_chart(h.count('class="qh qq"'), h.count('class="rf1"')) + map_hc("#ld")
         elif page == "bct": blk = map_bc("#bc-")
         elif page == "creedsx": blk = map_creeds("#ap-a", "#ni-a", "#at-g")
-        elif page == "memory": blk = map_hc("hct.html#ld") + map_bc("index.html#bx-") + map_creeds("creedsx.html#ap-a", "creedsx.html#ni-a", "creedsx.html#at-g")
+        elif page == "memory": blk = map_hc("hct.html#ld") + map_bc("bc_study.html#bx-") + map_creeds("creedsx.html#ap-a", "creedsx.html#ni-a", "creedsx.html#at-g")
     else:
         if page == "hc": blk = qa_chart(h.count('class="qh qq"'), h.count('class="rf1"')) + map_hc("#ld")
         elif page == "bc": blk = map_bc("#bc-")
