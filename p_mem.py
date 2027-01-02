@@ -74,7 +74,7 @@ def part_memory():
         +note("每条的“记忆钩”是本站概括，不是引文；CCI 原文见第七部分。"))
     cz="".join(f'<li class="reveal"><a class="czn" href="bc_study.html#bx-{n}">BC {n}</a> {a}<button type="button" class="cz" data-a="{w}" aria-label="点击显示答案">{"＿"*len(w)}</button>{c}</li>' for n,a,w,c in CLOZE)
     for n,a,w,c in CLOZE: assert (a+w+c) in quotes.BC[n],(n,a+w+c)
-    b+=L2("mem-cloze","11.3","填空背诵：15 句金句（CCI 逐字）",f'<ol class="cloze">{cz}</ol><p class="score"><button class="btn ghost" id="czall" type="button">全部显示</button> <button class="btn ghost" id="czhide" type="button">全部隐藏</button></p>'
+    b+=L2("mem-cloze","11.3","填空背诵：15 句金句（CCI 逐字）",f'<ol class="cloze">{cz}</ol><p class="score"><button class="btn ghost" id="czall" type="button">展开答案</button> <button class="btn ghost" id="czhide" type="button">全部隐藏</button></p>'
         +note("每一句都经程序比对，确认是 CCI《比利时信条》原文的逐字片段。"))
     fl=FL+[x for x in F3 if x[0].startswith(("BC","“行为","三种","签署"))]
     b+=L2("mem-flip","11.4",f"翻卡（{len(fl)} 张，点击翻面）",'<div class="flips">'+"".join(f'<button class="flip reveal" aria-pressed="false" type="button"><span class="fi"><span class="ff">{a}</span><span class="fb">{c}</span></span></button>' for a,c in fl)+f'</div><p class="fcount">已翻 <b id="fc">0</b> / {len(fl)}</p>')

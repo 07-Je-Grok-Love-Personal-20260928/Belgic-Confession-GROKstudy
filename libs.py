@@ -115,10 +115,10 @@ import creedlib as CL
 def _rc(inner): return f'<div class="rc" data-recite>{inner}</div>'
 def part_creedsx():
     C=J("creeds")
-    b = mm5.creeds_mm5() + L2("cr-intro","10.1","说明：背诵版与原文的关系",
+    b = mm5.creeds_mm5() + L2("cr-intro","10.1","说明：分句阅读与整段原文的关系",
       f'<p class="ex">{H.escape(C["index_intro"])}</p><p class="src">{src_link(C["index_url"],"CCI《赞美手册》普世信经总目")}</p>'
       + exact_note('上面这一段同为 CCI 原文。')
-      + key('每部信经分两层：<b>背诵版</b>（按条或按主题分组，一行一句，带编号与背诵工具）与<b>CCI 整段原文</b>（每条下的最后一个小节）。背诵版只切分、不改字；两者逐字相同（tools/verify_recite.py 核对）。')
+      + key('每部信经分两层：<b>分句阅读</b>（按条或按主题分组，一行一句，带编号）与<b>CCI 整段原文</b>（每条下的最后一个小节）。分句阅读只切分、不改字；两者逐字相同（tools/verify_recite.py 核对）。')
       + note('三项联合信条（BC 9）接受这三份古代信经。逐句讲解、诵读与记忆工具在姊妹站<a href="'+CREEDS_SITE+'" target="_blank" rel="noopener">《三大公教会信经 · 欧陆改革宗深读》</a>。'))
     def block(key_,ztitle):
         d=C[key_]
@@ -136,11 +136,11 @@ def part_creedsx():
     ap=CL.apostles(C)
     x=parted(CL.AP_PARTS,CL.AP_TITLES,ap,"ap","ap")
     x+=L3("ap-txt","CCI 导言与原文整段（逐字）",block("apostles","使徒信经")+note("CCI 中文本把“降在阴间”接在“被埋葬”之后（见原文）。对读：HC 22–58、BC 9。"),"scroll",cls="tx")
-    b += L2("cr-ap","10.2","使徒信经 · 12 条 · 3 段（背诵版）",x)
+    b += L2("cr-ap","10.2","使徒信经 · 12 条 · 3 段（分句阅读）",x)
     ni=CL.nicene(C)
     x=parted(CL.NI_PARTS,CL.NI_TITLES,ni,"ni","ni")
     x+=L3("ni-txt","CCI 导言与原文整段（逐字）",block("nicene","尼西亚信经")+note("CCI 文本含“圣灵……从父和子而出”；CCI 导言自己说明东方教会至今不接受这一句。对读：BC 10–11。"),"scroll",cls="tx")
-    b += L2("cr-ni","10.3","尼西亚信经 · 13 节 · 4 段（背诵版，对应 CCI 7 段）",x)
+    b += L2("cr-ni","10.3","尼西亚信经 · 13 节 · 4 段（分句阅读，对应 CCI 7 段）",x)
     at=CL.athanasian(C)
     x=CL.TOOL+'<div class="rc" data-recite>'
     for pn,pt,pico,gs in CL.AT_PARTS:
@@ -151,7 +151,7 @@ def part_creedsx():
             x+=L3(f"at-g{g}",f"第{lo}–{hi}点 · {nm}" if hi!=lo else f"第{lo}点 · {nm}",body,gi,sub=f"{hi-lo+1} 点",cls="ldc rcs")
     x+='</div>'
     x+=L3("at-txt","CCI 导言与原文整段（逐字）",block("athanasian","亚他那修信经")+hard("<b>编号差异（已核对）：</b>CCI 导言说“第二部分包括第29-43点”，但其正文编号只到第42点（第42点是“这是大公信仰……阿们”）。对读：BC 8–11、18–19。"),"scroll",cls="tx")
-    b += L2("cr-at","10.4","亚他那修信经 · 42 点 · 11 组（背诵版）",x)
+    b += L2("cr-at","10.4","亚他那修信经 · 42 点 · 11 组（分句阅读）",x)
     import c_cr3
     b += c_cr3.part()
     import storymap as SM
@@ -159,4 +159,4 @@ def part_creedsx():
       L3("cr-sm-ap","使徒信经：洗礼的信经",SM.block("ap"),"dove")+L3("cr-sm-ni","尼西亚信经：会议的信经",SM.block("ni"),"flame")+L3("cr-sm-at","亚他那修信经：教学的信经",SM.block("at"),"shield"))
     import c_refx
     b += c_refx.l2("creedsx")
-    return L1("creedsx","十一","附录：三大信经原文与背诵版（CCI）","scroll","CCI《赞美手册》中文版逐字收录；背诵版一行一句；逐句讲解见姊妹站。", b)
+    return L1("creedsx","十一","附录：三大普世信经原文（CCI）","scroll","CCI《赞美手册》中文版逐字收录；一行一句分句呈现，保留整段原文。", b)

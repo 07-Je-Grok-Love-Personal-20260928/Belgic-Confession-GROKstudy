@@ -55,7 +55,7 @@ def art(n,col,lab):
           +core_strip(BC_CORE[n])+fac+'<div class="kha">'+key(d["key"])+hard(d["hard"])+app(d["app"])+'</div>'+(warn(re.sub(r'^误读：(.*?)——',r'<span class="mk-w">\1</span> ✗ ',WARN[n])) if n in WARN else '')
           +f'<div class="hookbar"><span>🧠 <b>记忆钩</b><span class="mk-hl">{d["hook"]}</span></span><span>📖 <b>钥节</b>{d["vs"]}</span></div>'+more
           +f'<details class="ftx"><summary>📜 第{n}条 CCI 原文全文（逐字） <small>点开阅读 · 可朗读</small></summary><div class="ftb" id="ft{n}">{full}</div>'
-          +f'<p class="spk"><button class="btn ghost" type="button" data-speak="#ft{n}">🔊 朗读本条</button><button class="btn ghost" type="button" data-stop>⏹ 停止</button> <a href="bct.html#bc-{n}">背诵版</a> · <a href="{D["url"]}" target="_blank" rel="noopener">CCI 原文页 ↗</a></p>'
+          +f'<p class="spk"><button class="btn ghost" type="button" data-speak="#ft{n}">🔊 朗读本条</button><button class="btn ghost" type="button" data-stop>⏹ 停止</button> <a href="bct.html#bc-{n}">原文页</a> · <a href="{D["url"]}" target="_blank" rel="noopener">CCI 原文页 ↗</a></p>'
           +rdet(f"第{n}条",bc_rows(n),sum(len(x) for _,x in bc_rows(n)))+'</details>')
     return L3(f"bx-{n}",f"第{n}条 · {t}",body,ico,sub=f"BC {n}",cls="ldc")
 def charts():

@@ -406,33 +406,87 @@ function watch(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
 })();
 
-;/* v5 经文弹窗：点击经文引用 → 和合本修订版（RCUV 2010）经文；再点关闭；Esc / 点外部关闭；手机为底部抽屉。 */
+;/* v8 经文弹窗：支持 6 圣经来源切换（默认本地离线和合本修订版 2010 RCUV）+ 在线源失败自动瞬时回退本地 RCUV + 整章/多章完整弹出 */
 (()=>{
 const D=document,W=window;let data=null,loading=null,pop=null,cur=null;
 const TR={"创":"創","书":"書","诗":"詩","传":"傳","赛":"賽","结":"結","弥":"彌","鸿":"鴻","该":"該","亚":"亞","玛":"瑪","约":"約","罗":"羅","林后":"林後","帖后":"帖後","提后":"提後","门":"門","来":"來","彼后":"彼後","约壹":"約一","约贰":"約二","约叁":"約三","犹":"猶","启":"啟"};
+const FHL={"约壹":"约一","约贰":"约二","约叁":"约三"};
+const BNUM={"创":1,"出":2,"利":3,"民":4,"申":5,"书":6,"士":7,"得":8,"撒上":9,"撒下":10,"王上":11,"王下":12,"代上":13,"代下":14,"拉":15,"尼":16,"斯":17,"伯":18,"诗":19,"箴":20,"传":21,"歌":22,"赛":23,"耶":24,"哀":25,"结":26,"但":27,"何":28,"珥":29,"摩":30,"俄":31,"拿":32,"弥":33,"鸿":34,"哈":35,"番":36,"该":37,"亚":38,"玛":39,"太":40,"可":41,"路":42,"约":43,"徒":44,"罗":45,"林前":46,"林后":47,"加":48,"弗":49,"腓":50,"西":51,"帖前":52,"帖后":53,"提前":54,"提后":55,"多":56,"门":57,"来":58,"雅":59,"彼前":60,"彼后":61,"约壹":62,"约贰":63,"约叁":64,"犹":65,"启":66};
+const SRC_LBL={"local-rcuv":"📖 本地离线 · 和合本修订版 2010","fhl-rcuv":"🌐 信望爱 · 和合本修订版 2010","fhl-unv":"🌐 信望爱 · 和合本 (CUV)","bolls-cuvs":"🌐 Bolls · 和合本神版 (CUVS)","bolls-cnvs":"🌐 Bolls · 中文新译本 (CNVS)","bolls-esv":"🌐 Bolls · ESV 英文"};
+const memCache={};
 const load=()=>data?Promise.resolve(data):(loading||(loading=new Promise((ok,no)=>{if(W.RCUV){data=W.RCUV;return ok(data)}const s=D.createElement("script");s.src=(D.querySelector('script[src*="site.js"]')||{src:"assets/x"}).src.replace(/site\.js.*$/,"rcuv.js?v="+(W.TEC&&TEC.v||""));s.onload=()=>{data=W.RCUV;data?ok(data):no()};s.onerror=()=>{loading=null;no()};D.head.appendChild(s)})));
 const parse=k=>{const m=k.match(/^(\D+)(\d+)(?::(\d+))?(?:-(\d+)(?::(\d+))?)?$/);if(!m)return null;const b=m[1],c1=+m[2];let v1=m[3]?+m[3]:null,c2=c1,v2=null;if(v1==null){c2=m[4]?+m[4]:c1}else if(m[5]){c2=+m[4];v2=+m[5]}else v2=m[4]?+m[4]:v1;return{b,c1,v1,c2,v2}};
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const label=r=>{const f=data.b[r.b]||r.b;if(r.v1==null)return f+" "+r.c1+(r.c2!==r.c1?"–"+r.c2:"")+(r.b==="诗"?" 篇":" 章");return f+" "+r.c1+":"+r.v1+(r.c2!==r.c1?"–"+r.c2+":"+r.v2:(r.v2!==r.v1?"–"+r.v2:""))};
 const url=(b,c)=>"https://bible.fhl.net/new/read.php?VERSION1=rcuv&strongflag=0&TABFLAG=1&gb=1&chineses="+encodeURIComponent(TR[b]||b)+"&chap="+c;
-function body(keys){let h="",miss=0;for(const k of keys){const r=parse(k);if(!r)continue;h+='<section class="svs"><h4><span>'+esc(label(r))+'</span><a href="'+url(r.b,r.c1)+'" target="_blank" rel="noopener" title="在信望爱站打开整章（和合本修订版）">整章 ↗</a></h4><div class="svt">';
- for(let c=r.c1;c<=r.c2;c++){const ch=data.c[r.b+c]||{},n=data.n[r.b+c]||0;const a=(c===r.c1&&r.v1!=null)?r.v1:1,z=(c===r.c2&&r.v2!=null)?r.v2:n;if(r.c2!==r.c1||r.v1==null)h+='<b class="svc">'+c+(r.b==="诗"?" 篇":" 章")+'</b>';
-  for(let v=a;v<=z;v++){const t=ch[v];if(t==null){miss++;continue}h+='<p><sup>'+v+'</sup>'+esc(t).replace(/\n/g,"<br>")+'</p>'}}
- h+='</div></section>'}
- if(!h||miss)h+='<p class="svmiss">'+(h?"部分经文":"这段经文")+'未收入离线经文库，请点“整章 ↗”在线阅读。</p>';return h}
+
+async function fetchOnlineChap(src,b,c){
+  const ck=src+":"+b+c;
+  if(memCache[ck])return memCache[ck];
+  try{const ss=sessionStorage.getItem("bc8_"+ck);if(ss){const o=JSON.parse(ss);memCache[ck]=o;return o}}catch(e){}
+  const ac=typeof AbortController!=="undefined"?new AbortController():null;
+  const tm=ac?setTimeout(()=>ac.abort(),4500):0;
+  try{
+    let out=null;
+    if(src==="fhl-rcuv"||src==="fhl-unv"){
+      const ver=src==="fhl-rcuv"?"rcuv":"unv";
+      const q="https://bible.fhl.net/json/qb.php?chineses="+encodeURIComponent(FHL[b]||b)+"&chap="+c+"&version="+ver+"&gb=1";
+      const r=await fetch(q,ac?{signal:ac.signal}:undefined);if(!r.ok)throw 0;
+      const j=await r.json();if(!j||!j.record||!j.record.length)throw 0;
+      out={};for(const x of j.record){out[String(x.sec)]=String(x.bible_text||"").replace(/<h\d>.*?<\/h\d>/gs,"").replace(/<[^>]+>/g,"").trim()}
+    }else if(src.startsWith("bolls-")){
+      const trans=src.slice(6).toUpperCase(),bn=BNUM[b];if(!bn)throw 0;
+      const r=await fetch("https://bolls.life/get-text/"+trans+"/"+bn+"/"+c+"/",ac?{signal:ac.signal}:undefined);if(!r.ok)throw 0;
+      const j=await r.json();if(!Array.isArray(j)||!j.length)throw 0;
+      out={};for(const x of j){out[String(x.verse)]=String(x.text||"").replace(/<[^>]+>/g,"").trim()}
+    }
+    if(out&&Object.keys(out).length){memCache[ck]=out;try{sessionStorage.setItem("bc8_"+ck,JSON.stringify(out))}catch(e){}return out}
+  }catch(e){}finally{if(tm)clearTimeout(tm)}
+  return null;
+}
+
+async function bodyAsync(keys,src){
+  let h="",miss=0,fellBack=false;
+  for(const k of keys){
+    const r=parse(k);if(!r)continue;
+    h+='<section class="svs"><h4><span>'+esc(label(r))+'</span><a href="'+url(r.b,r.c1)+'" target="_blank" rel="noopener" title="在信望爱站打开整章">整章 ↗</a></h4><div class="svt">';
+    for(let c=r.c1;c<=r.c2;c++){
+      let ch=null,n=0;
+      if(src&&src!=="local-rcuv"){
+        ch=await fetchOnlineChap(src,r.b,c);
+        if(ch){n=Math.max(...Object.keys(ch).map(Number))}
+        else{fellBack=true}
+      }
+      if(!ch){ch=data.c[r.b+c]||{};n=data.n[r.b+c]||0}
+      const a=(c===r.c1&&r.v1!=null)?r.v1:1,z=(c===r.c2&&r.v2!=null)?r.v2:n;
+      if(r.c2!==r.c1||r.v1==null)h+='<b class="svc">'+c+(r.b==="诗"?" 篇":" 章")+'</b>';
+      for(let v=a;v<=z;v++){const t=ch[v];if(t==null){miss++;continue}h+='<p><sup>'+v+'</sup>'+esc(t).replace(/\n/g,"<br>")+'</p>'}
+    }
+    h+='</div></section>';
+  }
+  if(!h||miss)h+='<p class="svmiss">'+(h?"部分经文":"这段经文")+'未收入离线经文库，请点“整章 ↗”在线阅读。</p>';
+  return {html:h,fellBack};
+}
+
 function close(back){if(!pop||!cur)return;pop.classList.remove("on");cur.classList.remove("svon");cur.setAttribute("aria-expanded","false");const c=cur;cur=null;if(back)c.focus({preventScroll:true});setTimeout(()=>{if(!cur&&pop)pop.hidden=true},220)}
 function place(el){const sheet=innerWidth<640;pop.classList.toggle("sheet",sheet);if(sheet){pop.style.left=pop.style.top="";return}
  const r=el.getBoundingClientRect(),w=Math.min(460,innerWidth-24);pop.style.width=w+"px";let x=Math.max(12,Math.min(r.left+r.width/2-w/2,innerWidth-w-12));pop.style.left=x+"px";
  const ph=pop.offsetHeight,below=innerHeight-r.bottom,y=(below>=ph+14||below>r.top)?r.bottom+10:r.top-ph-10;pop.style.top=Math.max(10,Math.min(y,innerHeight-ph-10))+"px";pop.style.setProperty("--ax",Math.max(18,Math.min(r.left+r.width/2-x,w-18))+"px");pop.classList.toggle("up",y<r.top)}
-function make(){pop=D.createElement("div");pop.id="svpop";pop.setAttribute("role","dialog");pop.setAttribute("aria-modal","false");pop.hidden=true;pop.innerHTML='<div class="svh"><i class="svgrab" aria-hidden="true"></i><span class="svv">📖 和合本修订版 · 2010</span><button type="button" class="svcopy" title="复制经文">复制</button><button type="button" class="svx" aria-label="关闭经文">✕</button></div><div class="svb" tabindex="-1"></div>';D.body.appendChild(pop);
+function make(){pop=D.createElement("div");pop.id="svpop";pop.setAttribute("role","dialog");pop.setAttribute("aria-modal","false");pop.hidden=true;pop.innerHTML='<div class="svh"><i class="svgrab" aria-hidden="true"></i><span class="svv">📖 本地离线 · 和合本修订版 2010</span><button type="button" class="svcopy" title="复制经文">复制</button><button type="button" class="svx" aria-label="关闭经文">✕</button></div><div class="svb" tabindex="-1"></div>';D.body.appendChild(pop);
  pop.querySelector(".svx").onclick=()=>close(true);
- pop.querySelector(".svcopy").onclick=e=>{const t=[...pop.querySelectorAll(".svs")].map(s=>s.querySelector("h4 span").textContent+"\n"+[...s.querySelectorAll("p")].map(p=>p.textContent).join(""));navigator.clipboard&&navigator.clipboard.writeText(t.join("\n\n")+"\n（和合本修订版）").then(()=>{e.target.textContent="已复制";setTimeout(()=>e.target.textContent="复制",1400)})};
+ pop.querySelector(".svcopy").onclick=e=>{const t=[...pop.querySelectorAll(".svs")].map(s=>s.querySelector("h4 span").textContent+"\n"+[...s.querySelectorAll("p")].map(p=>p.textContent).join(""));navigator.clipboard&&navigator.clipboard.writeText(t.join("\n\n")+"\n（"+pop.querySelector(".svv").textContent+"）").then(()=>{e.target.textContent="已复制";setTimeout(()=>e.target.textContent="复制",1400)})};
  let y0=null;pop.addEventListener("touchstart",e=>{if(pop.classList.contains("sheet")&&e.target.closest(".svh"))y0=e.touches[0].clientY},{passive:true});pop.addEventListener("touchend",e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>60)close();y0=null},{passive:true})}
+
 async function open(el){if(cur===el){close();return}if(cur)close();if(!pop)make();cur=el;el.classList.add("svon");el.setAttribute("aria-expanded","true");
+ const src=W.__BC_BSRC||(localStorage.getItem("ui.bsrc"))||"local-rcuv";
+ const badge=pop.querySelector(".svv");badge.textContent=SRC_LBL[src]||SRC_LBL["local-rcuv"];
  const b=pop.querySelector(".svb");b.innerHTML='<p class="svload">正在载入经文…</p>';pop.hidden=false;place(el);requestAnimationFrame(()=>pop.classList.add("on"));
  try{await load()}catch(e){b.innerHTML='<p class="svmiss">经文库载入失败，请检查网络后重试。</p>';return}
- if(cur!==el)return;const ks=el.dataset.r.split("|").filter(Boolean);b.innerHTML=body(ks);
- /* v5.2 M7：多个出处时加标签，点标签只看该出处；“全部”显示所有 */
+ if(cur!==el)return;const ks=el.dataset.r.split("|").filter(Boolean);
+ const res=await bodyAsync(ks,src);
+ if(cur!==el)return;
+ if(res.fellBack)badge.textContent="📖 本地离线 RCUV（在线源已自动回退）";
+ b.innerHTML=res.html;
  (()=>{const secs=[...b.querySelectorAll(".svs")];const old=pop.querySelector(".svtabs");if(old)old.remove();if(secs.length<2)return;
   const tb=D.createElement("div");tb.className="svtabs";tb.setAttribute("role","tablist");tb.setAttribute("aria-label","出处");
   const mk=(t,i)=>{const x=D.createElement("button");x.type="button";x.className="svtab";x.setAttribute("role","tab");x.textContent=t;x.dataset.i=i;return x};
@@ -443,8 +497,7 @@ async function open(el){if(cur===el){close();return}if(cur)close();if(!pop)make(
   b.parentElement.insertBefore(tb,b);sel(0)})();pop.setAttribute("aria-label","经文 "+el.textContent);b.scrollTop=0;place(el);if(pop.classList.contains("sheet"))requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),top=innerHeight-pop.offsetHeight;if(r.bottom>top-12){const dy=Math.min(r.bottom-top+48,r.top-72);if(dy>0)scrollBy({top:dy,behavior:"smooth"})}})}
 D.addEventListener("click",e=>{const el=e.target.closest(".sv");if(el){e.preventDefault();open(el);return}if(pop&&cur&&!pop.contains(e.target))close()});
 D.addEventListener("keydown",e=>{if(e.key==="Escape"&&cur){close(true);return}const el=e.target.closest&&e.target.closest(".sv");if(el&&(e.key==="Enter"||e.key===" ")){e.preventDefault();open(el)}});
-let rt=0;/* v5.2：区分用户滚动与布局引起的滚动。content-visibility / 预渲染可能在弹窗打开后改变上方区块高度，使经文被推出视口；此时不关闭弹窗，而是把经文带回原位并重新定位。 */
-let uiAt=0,uiY=0;["wheel","touchmove","keydown"].forEach(t=>W.addEventListener(t,()=>{uiAt=performance.now()},{passive:true,capture:true}));
+let rt=0;let uiAt=0,uiY=0;["wheel","touchmove","keydown"].forEach(t=>W.addEventListener(t,()=>{uiAt=performance.now()},{passive:true,capture:true}));
 const re=()=>{if(cur&&!rt){rt=requestAnimationFrame(()=>{rt=0;if(!cur)return;const r=cur.getBoundingClientRect();if(!pop.classList.contains("sheet")&&(r.bottom<0||r.top>innerHeight)){if(performance.now()-uiAt>1200){const y=Math.min(Math.max(0,uiY||innerHeight*0.45),innerHeight*0.6);W.scrollBy({top:r.top-y,behavior:"instant"});const r2=cur.getBoundingClientRect();if(r2.bottom>=0&&r2.top<=innerHeight){place(cur);return}}close()}else{uiY=r.top;place(cur)}})}};
 W.addEventListener("scroll",re,{passive:true});W.addEventListener("resize",re,{passive:true});
 D.addEventListener("pointerover",e=>{if(!data&&e.target.closest&&e.target.closest(".sv"))load().catch(()=>{})},{passive:true});
@@ -518,17 +571,7 @@ const mo=new MutationObserver(ms=>{for(const m of ms){const d=m.target;if(d.tagN
 D.addEventListener("DOMContentLoaded",()=>mo.observe(D.body,{attributes:true,attributeFilter:["open"],subtree:true}));
 window.__lzFill=fillAll;
 })();
-/* v5.2 M5：背诵版页面的“干净背诵”模式，隐藏每条下面重复的“经文参考”“原文页 · 学习课程”折叠条 */
-(()=>{const pg=document.body.dataset.page;if(!["bct","hct","dtt","creedsx"].includes(pg))return;const H=document.documentElement,K="ui.clean";
-try{if(localStorage.getItem(K)==="1")H.classList.add("cleanrec")}catch(e){}
-const go=()=>{const bar=document.querySelector("main .secbar")||document.querySelector("main .mklegend")||document.querySelector("main nav.ptabs");if(!bar)return;
- const b=document.createElement("button");b.type="button";b.className="btn ghost cleanbtn";b.setAttribute("data-clean","");
- const paint=()=>{const on=H.classList.contains("cleanrec");b.setAttribute("aria-pressed",String(on));b.textContent=on?"干净背诵：开":"干净背诵：关"};
- b.addEventListener("click",()=>{H.classList.toggle("cleanrec");try{localStorage.setItem(K,H.classList.contains("cleanrec")?"1":"0")}catch(e){}paint()});
- paint();
- if(bar.classList.contains("secbar"))bar.appendChild(b);else bar.insertAdjacentElement("afterend",b)};
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
-})();
+/* v8: 辅助区展开/折叠已统一整合至右上角设置面板 */
 /* v5.2 M8：间隔复习队列（37 条钩子）＋ 进度导出 / 导入。进度只存在本机。 */
 (()=>{if(document.body.dataset.page!=="memory")return;const D=document;
 const K="bc52.sr",IV=[0,1,3,7,14,30,60],DAY=864e5;
@@ -736,116 +779,9 @@ if(lvBar){
 });
 })();
 
-;/* v7.0.0 — 10+1 欧陆改革宗语义标记切换器、垂直两点菜单、移动端顶栏视口防裁切 */
+;/* v7->v8 精简保留：移动端顶部下拉定位 + Netlify 徽标避让 */
 (function(){
   var d=document,de=d.documentElement;
-  var LIST=[
-    ["pastel","🌸 清雅荧光","柔和底纹 · 默认"],
-    ["ink","🖋️ 神学彩墨","纯色字重 · 无底框"],
-    ["pill","💊 结构胶囊","圆角描边胶囊"],
-    ["editorial","📰 双色底纹","左侧色条 · 编排风"],
-    ["pen","✏️ 手账划线","双线/虚线/波浪线"],
-    ["typo","🔠 层级缩放","字号与字重梯度"],
-    ["morandi","🎨 日系莫兰迪","低饱和沉静底色"],
-    ["flash","⚡ 高对比速背","强视觉速记模式"],
-    ["rubric","📜 古卷朱批","古典衬线朱砂批注"],
-    ["glow","✨ 极简微光","下半行荧光笔触"],
-    ["off","🧽 纯净无标","关闭全部语义标记"]
-  ];
-  var KEYS=LIST.map(function(x){return x[0]});
-  var NAMES={};LIST.forEach(function(x){NAMES[x[0]]=x[1]});
-
-  function getMks(){
-    var m=de.getAttribute("data-mks");
-    return KEYS.indexOf(m)>=0?m:"pastel";
-  }
-  function setMks(m,say){
-    if(KEYS.indexOf(m)<0)m="pastel";
-    de.setAttribute("data-mks",m);
-    de.classList.toggle("mkoff",m==="off");
-    try{localStorage.setItem("bc.mks",m);localStorage.setItem("mk.off",m==="off"?"1":"0");}catch(e){}
-    var btns=d.querySelectorAll("[data-mks-set]");
-    for(var i=0;i<btns.length;i++)btns[i].setAttribute("aria-checked",btns[i].getAttribute("data-mks-set")===m?"true":"false");
-    var mb=d.getElementById("mksbtn");
-    if(mb)mb.title="标记体系："+NAMES[m]+"（按 M 切换）";
-    if(say)toast("标记体系："+NAMES[m]);
-  }
-  function toast(msg){
-    var t=d.getElementById("v7toast");
-    if(!t){
-      t=d.createElement("div");t.id="v7toast";
-      t.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:120;padding:8px 16px;border-radius:999px;background:rgba(12,20,46,.92);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none;opacity:0;transition:opacity .18s";
-      d.body.appendChild(t);
-    }
-    t.textContent=msg;t.style.opacity="1";
-    clearTimeout(t._tm);t._tm=setTimeout(function(){t.style.opacity="0"},1500);
-  }
-
-  /* 构建 #mkspop 标记体系切换面板 */
-  function ensurePop(){
-    var p=d.getElementById("mkspop");
-    if(p)return p;
-    p=d.createElement("div");p.id="mkspop";p.setAttribute("role","menu");p.setAttribute("aria-label","标记体系切换");p.hidden=true;
-    var cur=getMks();
-    var h='<div class="mksp-h"><b>🖍️ 标记体系（10+1）</b><button type="button" data-mks-close aria-label="关闭">✕</button></div><div class="mksp-g">';
-    LIST.forEach(function(x){
-      h+='<button type="button" class="mksp-b" role="menuitemradio" data-mks-set="'+x[0]+'" aria-checked="'+(x[0]===cur?'true':'false')+'"><span>'+x[1]+'</span><small>'+x[2]+'</small></button>';
-    });
-    h+='</div><div class="mksp-f">快捷键 <b>M</b> 循环切换 · 自动记忆</div>';
-    p.innerHTML=h;
-    d.body.appendChild(p);
-    return p;
-  }
-
-  function closePop(){
-    var p=d.getElementById("mkspop");if(p)p.hidden=true;
-    var b=d.getElementById("mksbtn");if(b)b.setAttribute("aria-expanded","false");
-  }
-
-  /* 初始化当前状态 */
-  try{
-    var saved=localStorage.getItem("bc.mks");
-    if(saved&&KEYS.indexOf(saved)>=0)setMks(saved,false);
-    else setMks(de.classList.contains("mkoff")?"off":"pastel",false);
-  }catch(e){setMks("pastel",false)}
-
-  d.addEventListener("click",function(e){
-    var mb=e.target.closest&&e.target.closest("#mksbtn");
-    if(mb){
-      e.stopPropagation();
-      var p=ensurePop();
-      var open=p.hidden;
-      p.hidden=!open;
-      mb.setAttribute("aria-expanded",open?"true":"false");
-      return;
-    }
-    var item=e.target.closest&&e.target.closest("[data-mks-set]");
-    if(item){
-      e.stopPropagation();
-      setMks(item.getAttribute("data-mks-set"),true);
-      closePop();
-      return;
-    }
-    if(e.target.closest&&e.target.closest("[data-mks-close]")){closePop();return}
-    var p=d.getElementById("mkspop");
-    if(p&&!p.hidden&&!p.contains(e.target))closePop();
-  });
-
-  /* 快捷键 M 循环切换标记体系（输入框内避让） */
-  d.addEventListener("keydown",function(e){
-    if(e.ctrlKey||e.metaKey||e.altKey)return;
-    var tag=(e.target&&e.target.tagName)||"";
-    if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||(e.target&&e.target.isContentEditable))return;
-    if(e.key==="m"||e.key==="M"){
-      e.preventDefault();
-      var idx=(KEYS.indexOf(getMks())+1)%KEYS.length;
-      setMks(KEYS[idx],true);
-    }else if(e.key==="Escape"){
-      closePop();
-    }
-  });
-
-  /* 顶部导航下拉在手机窄屏下视口居中/防裁切 */
   d.addEventListener("click",function(e){
     var btn=e.target.closest&&e.target.closest("header.top .ngb");
     if(!btn)return;
@@ -858,8 +794,6 @@ if(lvBar){
       dd.style.top=(r.bottom+6)+"px";
     },0);
   });
-
-  /* Netlify 徽标避让：按域名预先定位，并在宿主注入徽标时同步。 */
   (function(){
     function mark(){de.classList.add("on-netlify")}
     if(/(^|\.)netlify\.app$/i.test(location.hostname))mark();
@@ -872,4 +806,277 @@ if(lvBar){
       setTimeout(function(){ob.disconnect()},15000);
     }
   })();
+})();
+
+;/* v8.0.0：统一右上角设置面板（16 主题 · 12+1 标记体系 × 12 标记配色 · 6 圣经来源 · 阅读辅助） */
+(function(){
+  var d=document,de=d.documentElement,W=window,ls;
+  try{ls=localStorage}catch(e){ls={getItem:function(){return null},setItem:function(){},removeItem:function(){}}}
+
+  var THEMES=[
+    {k:"dawn",   n:"晨曦米白", m:"light", bg:"#f7f1e6", tx:"#2c3140", bd:"#d8be8a", ac:"#b98314"},
+    {k:"parch",  n:"羊皮纸",   m:"light", bg:"#f3e9d2", tx:"#2f2618", bd:"#cbb07c", ac:"#9e6918"},
+    {k:"ivory",  n:"雅致象牙", m:"light", bg:"#faf8f3", tx:"#242933", bd:"#d8ceb8", ac:"#8f6d2e"},
+    {k:"celadon",n:"青瓷淡绿", m:"light", bg:"#eef6f1", tx:"#1e332b", bd:"#a6d2be", ac:"#1f7a5c"},
+    {k:"mist",   n:"海雾浅蓝", m:"light", bg:"#eef4fa", tx:"#1d2f45", bd:"#acc8e5", ac:"#2466a8"},
+    {k:"sakura", n:"樱粉轻纱", m:"light", bg:"#fbf1f4", tx:"#38222b", bd:"#e5b5c6", ac:"#b5476e"},
+    {k:"sand",   n:"暖沙杏黄", m:"light", bg:"#f9f0e1", tx:"#36291a", bd:"#e0bd88", ac:"#b86b1a"},
+    {k:"lilac",  n:"丁香浅紫", m:"light", bg:"#f4f0fa", tx:"#2c223f", bd:"#c8b6e6", ac:"#754db5"},
+    {k:"bamboo", n:"竹影素笺", m:"light", bg:"#f2f5ec", tx:"#26321f", bd:"#bdd1a5", ac:"#4d7a2d"},
+    {k:"silver", n:"雪松银灰", m:"light", bg:"#f1f3f6", tx:"#232a35", bd:"#bcc8d6", ac:"#4a6482"},
+    {k:"night",  n:"深邃夜空", m:"dark",  bg:"#070d22", tx:"#e8ecf6", bd:"#304578", ac:"#d4af37"},
+    {k:"jade",   n:"静谧森林", m:"dark",  bg:"#03201e", tx:"#e2f2ee", bd:"#1b6058", ac:"#5ed6aa"},
+    {k:"ocean",  n:"深海幽蓝", m:"dark",  bg:"#04182b", tx:"#e2eef8", bd:"#1d5480", ac:"#58b6ff"},
+    {k:"grape",  n:"暗夜葡萄", m:"dark",  bg:"#140a26", tx:"#ece5f8", bd:"#4f2e82", ac:"#c7a0ff"},
+    {k:"obsidian",n:"墨玉青石",m:"dark",  bg:"#0e1418", tx:"#e4edf0", bd:"#2b5359", ac:"#5ec4c6"},
+    {k:"walnut", n:"胡桃暖棕", m:"dark",  bg:"#1c140f", tx:"#f2e8dc", bd:"#6b482c", ac:"#e0a458"}
+  ];
+  var THEME_MAP={};THEMES.forEach(function(t){THEME_MAP[t.k]=t});
+
+  var MKS=[
+    {k:"pastel", n:"🌸 清雅荧光"},
+    {k:"ink",    n:"🖋️ 神学彩墨"},
+    {k:"pill",   n:"💊 结构胶囊"},
+    {k:"dual",   n:"📰 双色底纹"},
+    {k:"pen",    n:"✏️ 手账划线"},
+    {k:"scale",  n:"🔠 层级缩放"},
+    {k:"morandi",n:"🎨 日系莫兰迪"},
+    {k:"flash",  n:"⚡ 高对比速背"},
+    {k:"rubric", n:"📜 古卷朱批"},
+    {k:"glow",   n:"✨ 极简微光"},
+    {k:"dline",  n:"📏 逻辑双线"},
+    {k:"pulpit", n:"🏛️ 讲台大纲"},
+    {k:"off",    n:"🧽 纯净无标"}
+  ];
+
+  var MKP=[
+    {k:"reformed", n:"经典改革宗", c:["#b98314","#125296","#0e6b5e","#9e2444"], bg:"rgba(185,131,20,.11)", bd:"rgba(185,131,20,.4)"},
+    {k:"warm",     n:"暖阳书卷",   c:["#d97706","#9a3412","#65a30d","#be123c"], bg:"rgba(217,119,6,.11)",  bd:"rgba(217,119,6,.4)"},
+    {k:"forest",   n:"清新森系",   c:["#15803d","#0f766e","#4d7c0f","#b45309"], bg:"rgba(21,128,61,.11)",  bd:"rgba(21,128,61,.4)"},
+    {k:"jewel",    n:"宝石典雅",   c:["#c2410c","#1d4ed8","#047857","#7e22ce"], bg:"rgba(29,78,216,.1)",   bd:"rgba(29,78,216,.38)"},
+    {k:"morandi",  n:"莫兰迪柔雾", c:["#8c7151","#53738f","#538075","#96616a"], bg:"rgba(140,113,81,.11)", bd:"rgba(140,113,81,.38)"},
+    {k:"ocean",    n:"海洋微风",   c:["#0284c7","#2563eb","#0d9488","#4f46e5"], bg:"rgba(2,132,199,.11)",  bd:"rgba(2,132,199,.38)"},
+    {k:"lavender", n:"薰衣草紫",   c:["#7c3aed","#4f46e5","#0d9488","#db2777"], bg:"rgba(124,58,237,.1)",  bd:"rgba(124,58,237,.38)"},
+    {k:"autumn",   n:"秋叶琥珀",   c:["#b45309","#c2410c","#4d7c0f","#b91c1c"], bg:"rgba(180,83,9,.11)",   bd:"rgba(180,83,9,.38)"},
+    {k:"inkmono",  n:"极简雅墨",   c:["#1f2937","#4b5563","#64748b","#991b1b"], bg:"rgba(75,85,99,.1)",    bd:"rgba(75,85,99,.35)"},
+    {k:"cinnabar", n:"复古朱砂",   c:["#b91c1c","#92400e","#0f766e","#6b21a8"], bg:"rgba(185,28,28,.1)",   bd:"rgba(185,28,28,.38)"},
+    {k:"neon",     n:"高对比霓虹", c:["#ca8a04","#0284c7","#059669","#e11d48"], bg:"rgba(234,179,8,.14)",  bd:"rgba(202,138,4,.45)"},
+    {k:"porcelain",n:"青花瓷韵",   c:["#1e40af","#0369a1","#0f766e","#4338ca"], bg:"rgba(30,64,175,.1)",   bd:"rgba(30,64,175,.38)"}
+  ];
+
+  var BSRCS=[
+    {k:"local-rcuv", n:"本地离线 · 和合本修订版 2010 (RCUV)", s:"默认 · 零延迟 · 断网可用"},
+    {k:"fhl-rcuv",   n:"信望爱在线 · 和合本修订版 2010 (FHL)", s:"在线实时 · 失败自动回退离线 RCUV"},
+    {k:"fhl-unv",    n:"信望爱在线 · 和合本 (FHL CUV)",       s:"在线实时 · 失败自动回退离线 RCUV"},
+    {k:"bolls-cuvs", n:"Bolls 在线 · 和合本神版 (CUVS)",      s:"在线实时 · 失败自动回退离线 RCUV"},
+    {k:"bolls-cnvs", n:"Bolls 在线 · 中文新译本 (CNVS)",      s:"在线实时 · 失败自动回退离线 RCUV"},
+    {k:"bolls-esv",  n:"Bolls 在线 · ESV 英文对照",           s:"在线英文 · 失败自动回退离线 RCUV"}
+  ];
+
+  function getTheme(){var t=de.getAttribute("data-theme")||ls.getItem("ui.theme")||"dawn";return THEME_MAP[t]?t:"dawn"}
+  function setTheme(k){
+    var t=THEME_MAP[k]||THEME_MAP.dawn;
+    de.classList.add("thx");
+    de.setAttribute("data-theme",t.k);
+    de.setAttribute("data-mode",t.m);
+    ls.setItem("ui.theme",t.k);
+    var mc=d.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",t.bg);
+    d.dispatchEvent(new CustomEvent("themechange",{detail:t.k}));
+    syncUI();
+    clearTimeout(setTheme._t);
+    setTheme._t=setTimeout(function(){de.classList.remove("thx")},450);
+  }
+
+  function getMks(){return de.getAttribute("data-mks")||ls.getItem("bc.mks")||"pastel"}
+  function setMks(k){
+    if(!MKS.some(function(x){return x.k===k}))k="pastel";
+    de.setAttribute("data-mks",k);
+    if(k==="off"){de.classList.add("mkoff");ls.setItem("mk.off","1")}
+    else{de.classList.remove("mkoff");ls.setItem("mk.off","0")}
+    ls.setItem("bc.mks",k);
+    syncUI();
+  }
+
+  function getMkp(){return de.getAttribute("data-mkp")||ls.getItem("bc.mkp")||"reformed"}
+  function setMkp(k){
+    if(!MKP.some(function(x){return x.k===k}))k="reformed";
+    de.setAttribute("data-mkp",k);
+    ls.setItem("bc.mkp",k);
+    syncUI();
+  }
+
+  function getBsrc(){return ls.getItem("ui.bsrc")||"local-rcuv"}
+  function setBsrc(k){
+    if(!BSRCS.some(function(x){return x.k===k}))k="local-rcuv";
+    ls.setItem("ui.bsrc",k);
+    W.__BC_BSRC=k;
+    syncUI();
+  }
+  W.__BC_BSRC=getBsrc();
+  W.__BC_BSRCS=BSRCS;
+
+  function setAttr(attr,key,val){de.setAttribute(attr,val);ls.setItem(key,val);syncUI()}
+  function toggleFocus(){
+    var on=de.classList.toggle("focus-mode");
+    ls.setItem("ui.focus",on?"1":"0");
+    syncUI();
+  }
+  function setAllNotes(open){
+    if(W.__lzFill)W.__lzFill();
+    [].forEach.call(d.querySelectorAll("main details.secd, main details.rfx"),function(el){el.open=open});
+  }
+  function resetAll(){
+    ["ui.theme","bc.mks","bc.mkp","mk.off","ui.bsrc","ui.fs","ui.lh","ui.ls","ui.focus"].forEach(function(k){ls.removeItem(k)});
+    de.removeAttribute("data-fs");de.removeAttribute("data-lh");de.removeAttribute("data-ls");
+    de.classList.remove("focus-mode");
+    setTheme("dawn");setMks("pastel");setMkp("reformed");setBsrc("local-rcuv");
+  }
+
+  // 构建 #cfgPanel
+  var panel=null,curTab="th";
+  function buildPanel(){
+    if(panel)return panel;
+    panel=d.createElement("div");
+    panel.id="cfgPanel";
+    panel.setAttribute("role","dialog");
+    panel.setAttribute("aria-label","外观与阅读设置");
+    panel.hidden=true;
+
+    var lightHtml=THEMES.filter(function(t){return t.m==="light"}).map(function(t){
+      return '<button type="button" class="cfg-th" role="menuitemradio" data-v8-th="'+t.k+'" style="--th-bg:'+t.bg+';--th-tx:'+t.tx+';--th-bd:'+t.bd+';--th-ac:'+t.ac+'"><span class="sw"></span><span>'+t.n+'</span></button>';
+    }).join("");
+    var darkHtml=THEMES.filter(function(t){return t.m==="dark"}).map(function(t){
+      return '<button type="button" class="cfg-th" role="menuitemradio" data-v8-th="'+t.k+'" style="--th-bg:'+t.bg+';--th-tx:'+t.tx+';--th-bd:'+t.bd+';--th-ac:'+t.ac+'"><span class="sw"></span><span>'+t.n+'</span></button>';
+    }).join("");
+
+    var mksHtml=MKS.map(function(m){
+      return '<button type="button" class="cfg-chip" role="menuitemradio" data-v8-mks="'+m.k+'">'+m.n+'</button>';
+    }).join("");
+    var mkpHtml=MKP.map(function(p){
+      var dots=p.c.map(function(hex){return '<i style="background:'+hex+'"></i>'}).join("");
+      return '<button type="button" class="cfg-mkp" role="menuitemradio" data-v8-mkp="'+p.k+'" style="--p-bg:'+p.bg+';--p-bd:'+p.bd+'"><span>'+p.n+'</span><span class="cfg-dots">'+dots+'</span></button>';
+    }).join("");
+
+    var bsrcHtml=BSRCS.map(function(b){
+      return '<button type="button" class="cfg-src-btn" role="menuitemradio" data-v8-bsrc="'+b.k+'"><span>'+b.n+'<br><small>'+b.s+'</small></span></button>';
+    }).join("");
+
+    panel.innerHTML=
+      '<div class="cfg-hd"><b>🎨 外观、标记与阅读设置</b><button type="button" class="cfg-x" data-cfg-close aria-label="关闭设置">✕</button></div>'+
+      '<div class="cfg-tabs" role="tablist">'+
+        '<button type="button" class="cfg-tab" role="tab" data-cfg-tab="th" aria-selected="true">🎨 主题 (16)</button>'+
+        '<button type="button" class="cfg-tab" role="tab" data-cfg-tab="mk" aria-selected="false">🖍️ 标记 (12×12)</button>'+
+        '<button type="button" class="cfg-tab" role="tab" data-cfg-tab="rd" aria-selected="false">📖 阅读 &amp; 经文</button>'+
+      '</div>'+
+      '<div class="cfg-body">'+
+        '<div class="cfg-pane" data-cfg-pane="th">'+
+          '<div class="cfg-sec"><p class="cfg-lbl">☀️ 浅色高级系（10 套 · 默认晨曦米白）</p><div class="cfg-th-grid">'+lightHtml+'</div></div>'+
+          '<div class="cfg-sec"><p class="cfg-lbl">🌙 深色沉浸系（6 套）</p><div class="cfg-th-grid">'+darkHtml+'</div></div>'+
+        '</div>'+
+        '<div class="cfg-pane" data-cfg-pane="mk" hidden>'+
+          '<div class="cfg-sec"><p class="cfg-lbl">🖍️ 标记体系（12 套 + 纯净无标）<small>按 M 键循环切换</small></p><div class="cfg-mks-grid">'+mksHtml+'</div></div>'+
+          '<div class="cfg-sec"><p class="cfg-lbl">🎨 标记配色（12 套 · 144 种组合）</p><div class="cfg-mkp-grid">'+mkpHtml+'</div></div>'+
+        '</div>'+
+        '<div class="cfg-pane" data-cfg-pane="rd" hidden>'+
+          '<div class="cfg-sec"><p class="cfg-lbl">📖 圣经经文来源（6 源可切 · 断网自动回退本地 RCUV）</p><div class="cfg-bsrc">'+bsrcHtml+'</div></div>'+
+          '<div class="cfg-sec"><p class="cfg-lbl">🔤 字号大小</p><div class="cfg-seg" data-v8-group="fs">'+
+            '<button type="button" data-v8-fs="sm">小</button><button type="button" data-v8-fs="md">标准</button><button type="button" data-v8-fs="lg">舒适</button><button type="button" data-v8-fs="xl">大</button><button type="button" data-v8-fs="xxl">特大</button>'+
+          '</div></div>'+
+          '<div class="cfg-sec"><p class="cfg-lbl">↕️ 行距</p><div class="cfg-seg" data-v8-group="lh">'+
+            '<button type="button" data-v8-lh="tight">紧凑</button><button type="button" data-v8-lh="norm">标准</button><button type="button" data-v8-lh="loose">舒朗</button>'+
+          '</div></div>'+
+          '<div class="cfg-sec"><p class="cfg-lbl">↔️ 字距</p><div class="cfg-seg" data-v8-group="ls">'+
+            '<button type="button" data-v8-ls="norm">标准</button><button type="button" data-v8-ls="mid">适中</button><button type="button" data-v8-ls="wide">宽松</button>'+
+          '</div></div>'+
+          '<div class="cfg-sec"><p class="cfg-lbl">🧭 阅读辅助</p><div class="cfg-row">'+
+            '<button type="button" class="cfg-act" data-v8-focus>🎯 阅读聚焦：关</button>'+
+            '<button type="button" class="cfg-act" data-v8-notes="open">📂 展开本页辅助区</button>'+
+            '<button type="button" class="cfg-act" data-v8-notes="close">📁 折叠本页辅助区</button>'+
+            '<button type="button" class="cfg-act" data-kb-open>⌨ 快捷键说明 (?)</button>'+
+            '<button type="button" class="cfg-act" data-v8-reset>↺ 恢复默认设置</button>'+
+          '</div></div>'+
+        '</div>'+
+      '</div>';
+
+    d.body.appendChild(panel);
+    panel.addEventListener("click",function(e){
+      var t=e.target.closest("[data-cfg-tab]");
+      if(t){switchTab(t.getAttribute("data-cfg-tab"));return}
+      if(e.target.closest("[data-cfg-close]")){closePanel();return}
+      var th=e.target.closest("[data-v8-th]");if(th){setTheme(th.getAttribute("data-v8-th"));return}
+      var mk=e.target.closest("[data-v8-mks]");if(mk){setMks(mk.getAttribute("data-v8-mks"));return}
+      var mp=e.target.closest("[data-v8-mkp]");if(mp){setMkp(mp.getAttribute("data-v8-mkp"));return}
+      var bs=e.target.closest("[data-v8-bsrc]");if(bs){setBsrc(bs.getAttribute("data-v8-bsrc"));return}
+      var fs=e.target.closest("[data-v8-fs]");if(fs){setAttr("data-fs","ui.fs",fs.getAttribute("data-v8-fs"));return}
+      var lh=e.target.closest("[data-v8-lh]");if(lh){setAttr("data-lh","ui.lh",lh.getAttribute("data-v8-lh"));return}
+      var lsv=e.target.closest("[data-v8-ls]");if(lsv){setAttr("data-ls","ui.ls",lsv.getAttribute("data-v8-ls"));return}
+      if(e.target.closest("[data-v8-focus]")){toggleFocus();return}
+      var nt=e.target.closest("[data-v8-notes]");if(nt){setAllNotes(nt.getAttribute("data-v8-notes")==="open");return}
+      if(e.target.closest("[data-v8-reset]")){resetAll();return}
+    });
+    syncUI();
+    return panel;
+  }
+
+  function switchTab(tab){
+    curTab=tab;
+    if(!panel)return;
+    [].forEach.call(panel.querySelectorAll("[data-cfg-tab]"),function(b){b.setAttribute("aria-selected",String(b.getAttribute("data-cfg-tab")===tab))});
+    [].forEach.call(panel.querySelectorAll("[data-cfg-pane]"),function(p){p.hidden=(p.getAttribute("data-cfg-pane")!==tab)});
+  }
+
+  function syncUI(){
+    if(!panel)return;
+    var th=getTheme(),mk=getMks(),mp=getMkp(),bs=getBsrc();
+    var fs=de.getAttribute("data-fs")||"md",lh=de.getAttribute("data-lh")||"norm",lsv=de.getAttribute("data-ls")||"norm";
+    var foc=de.classList.contains("focus-mode");
+    [].forEach.call(panel.querySelectorAll("[data-v8-th]"),function(b){b.setAttribute("aria-checked",String(b.getAttribute("data-v8-th")===th))});
+    [].forEach.call(panel.querySelectorAll("[data-v8-mks]"),function(b){b.setAttribute("aria-checked",String(b.getAttribute("data-v8-mks")===mk))});
+    [].forEach.call(panel.querySelectorAll("[data-v8-mkp]"),function(b){b.setAttribute("aria-checked",String(b.getAttribute("data-v8-mkp")===mp))});
+    [].forEach.call(panel.querySelectorAll("[data-v8-bsrc]"),function(b){b.setAttribute("aria-checked",String(b.getAttribute("data-v8-bsrc")===bs))});
+    [].forEach.call(panel.querySelectorAll("[data-v8-fs]"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-v8-fs")===fs))});
+    [].forEach.call(panel.querySelectorAll("[data-v8-lh]"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-v8-lh")===lh))});
+    [].forEach.call(panel.querySelectorAll("[data-v8-ls]"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-v8-ls")===lsv))});
+    var fb=panel.querySelector("[data-v8-focus]");if(fb)fb.textContent=foc?"🎯 阅读聚焦：开":"🎯 阅读聚焦：关";
+  }
+
+  function openPanel(tab){
+    var p=buildPanel();
+    if(tab)switchTab(tab);
+    p.hidden=false;
+    var btn=d.getElementById("cfgBtn");if(btn)btn.setAttribute("aria-expanded","true");
+    syncUI();
+  }
+  function closePanel(){
+    if(panel)panel.hidden=true;
+    var btn=d.getElementById("cfgBtn");if(btn)btn.setAttribute("aria-expanded","false");
+  }
+
+  d.addEventListener("click",function(e){
+    var btn=e.target.closest&&e.target.closest("#cfgBtn,[data-cfg-open]");
+    if(btn){
+      e.stopPropagation();
+      var thm=d.getElementById("thm");if(thm)thm.classList.remove("open");
+      if(panel&&!panel.hidden)closePanel();else openPanel();
+      return;
+    }
+    if(panel&&!panel.hidden&&!panel.contains(e.target))closePanel();
+  });
+
+  // 快捷键 M 循环切换 12+1 标记体系，Esc 关闭面板
+  d.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&panel&&!panel.hidden){closePanel();return}
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    var tag=(e.target&&e.target.tagName)||"";
+    if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||(e.target&&e.target.isContentEditable))return;
+    if(e.key==="m"||e.key==="M"){
+      e.preventDefault();
+      var ks=MKS.map(function(x){return x.k});
+      setMks(ks[(ks.indexOf(getMks())+1)%ks.length]);
+    }
+  });
+
+  // 确保首次加载未保存主题时强制浅色 dawn
+  if(!de.getAttribute("data-theme"))setTheme(getTheme());
+  W.BC8={setTheme:setTheme,setMks:setMks,setMkp:setMkp,setBsrc:setBsrc,openPanel:openPanel,closePanel:closePanel,switchTab:switchTab,THEMES:THEMES,MKS:MKS,MKP:MKP,BSRCS:BSRCS};
 })();

@@ -78,7 +78,7 @@ def _render_mm(mm_id, title, badge, items, bands, grid_cls=""):
     m5 = (
         '<div class="mm-p mm-quiz" data-mm-p="quiz" hidden>'
         '<div class="mm-qbar"><span>点击卡片翻看记忆口诀；点「直达」跳到对应条文。</span>'
-        '<button type="button" class="mm-qall" data-mm-qall>全部显示/隐藏口诀</button></div>'
+        '<button type="button" class="mm-qall" data-mm-qall>展开/收起口诀</button></div>'
         '<div class="mm-g mm-qg">' + "".join(
             f'<div class="mk" style="--c:{it["col"]}" tabindex="0" role="button" aria-expanded="false">'
             f'<div class="mk-h"><i>{it["emo"]}</i><b>{H.escape(it["num"])}</b><span>{H.escape(it["title"])}</span></div>'

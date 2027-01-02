@@ -5,7 +5,7 @@ import re, html as H
 # 与 PAGES / #toc 100% 同步的六组顶部导航（编号 1.1 ~ 6.2，同时对应第 1~14 部分）
 NAV_GROUPS = [
     ("①", "📜", "BC", [
-        ("1.1", "index", "📜", "37 条总览", "首页 · 五模式记忆图 · 37 条精炼速查与背诵"),
+        ("1.1", "index", "📜", "37 条总览", "首页 · 五模式记忆图 · 37 条精炼速查与核心要义"),
         ("1.2", "bc_study", "📖", "37 条深析", "逐条六面深读 · 圣经神学 · 圣约 · 对手 · 互参"),
     ]),
     ("②", "🔍", "专题", [
@@ -19,9 +19,9 @@ NAV_GROUPS = [
         ("3.2", "atlas", "🗺️", "实景地图集", "13 张成对地图：离线示意图 + 多源实时底图"),
     ]),
     ("④", "📚", "相信", [
-        ("4.1", "bct", "📜", "比利时信条原文", "37 条 CCI 逐字全文 · 背诵模式 · 朗读"),
-        ("4.2", "hct", "🕯️", "海德堡要理问答", "52 主日 129 问 CCI 逐字全文 · 5 模式记忆图"),
-        ("4.3", "dtt", "🛡️", "多特信经", "五项教义 63 条目 CCI 逐字全文 · 5 模式记忆图"),
+        ("4.1", "bct", "📜", "比利时信条原文", "37 条 CCI 逐字全文 · 朗读与经文弹窗"),
+        ("4.2", "hct", "🕯️", "海德堡要理问答", "52 主日 129 问 CCI 逐字全文 · 五模式记忆图"),
+        ("4.3", "dtt", "🛡️", "多特信经", "五项教义 63 条目 CCI 逐字全文 · 五模式记忆图"),
         ("4.4", "creedsx", "🕊️", "三大普世信经", "使徒 · 尼西亚 · 亚他那修 CCI 逐字全文"),
     ]),
     ("⑤", "🧠", "记忆", [
@@ -52,6 +52,7 @@ def topbar_html(cur, FILE, V):
         f'<header class="top" id="topbar">'
         f'<button type="button" class="ibtn" id="tocBtnTop" title="目录 显示/隐藏" aria-label="目录 显示或隐藏">☰</button>'
         f'<nav class="nav" aria-label="主导航">{"".join(groups)}</nav>'
+        f'<button type="button" class="ibtn cfg-btn" id="cfgBtn" title="主题配色、笔记标记、圣经来源与阅读设置" aria-label="外观与阅读设置" aria-haspopup="dialog" aria-expanded="false">🎨</button>'
         f'</header>'
     )
 

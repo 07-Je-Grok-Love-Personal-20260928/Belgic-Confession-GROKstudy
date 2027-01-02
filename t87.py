@@ -98,19 +98,48 @@ def _fold(h):
                lambda m: f'<details class="rfx rtip"><summary><span class="rxs">💡 学习提示</span><small>核心一句 · 记忆钩 · 为何重要</small></summary><div class="cws {m.group(1)}">{m.group(2)}</div></details>', h, flags=re.S)
     return h
 
-BAR = ('<div class="rxbar" role="group" aria-label="背诵版折叠"><b>🎙️ 干净背诵版</b><span>经文参考、原文链接与学习提示默认折叠，需要时点开。</span>'
-       '<button class="btn" type="button" data-rx="open">📖 展开全部</button><button class="btn ghost" type="button" data-rx="close">🙈 全部收起</button>'
-       '</div>')
-THEMES = [("night", "🌌", "夜空", "#070d22"), ("dawn", "🌅", "晨曦", "#f7f1e6"), ("jade", "🌲", "森林", "#03201e"), ("ocean", "🌊", "海洋", "#04182b"), ("grape", "🍇", "葡萄", "#140a26"), ("parch", "📜", "羊皮纸", "#f3e9d2")]
-INIT = ('<script>try{var T=localStorage.getItem("ui.theme");if(T&&/^(night|dawn|jade|ocean|grape|parch)$/.test(T)){document.documentElement.setAttribute("data-theme",T);'
-        'var M={night:"#070d22",dawn:"#f7f1e6",jade:"#03201e",ocean:"#04182b",grape:"#140a26",parch:"#f3e9d2"};document.querySelector(\'meta[name="theme-color"]\').setAttribute("content",M[T])}}catch(e){}</script>')
-THBAR = ('<div class="thbar" role="group" aria-label="主题配色"><span>🎨 主题</span>' + "".join(
-    f'<button type="button" role="menuitemradio" data-theme-set="{k}" style="--sw:{c}" title="{n}"><i></i>{e}<b>{n}</b></button>' for k, e, n, c in THEMES) + '</div>')
+BAR = ''
+THEMES = [
+    ("dawn", "🌅", "晨曦米白", "#f7f1e6", "light"),
+    ("parch", "📜", "羊皮纸", "#f3e9d2", "light"),
+    ("ivory", "🏛️", "雅致象牙", "#faf8f3", "light"),
+    ("celadon", "🍵", "青瓷淡绿", "#eef6f1", "light"),
+    ("mist", "☁️", "海雾浅蓝", "#eef4fa", "light"),
+    ("sakura", "🌸", "樱粉轻纱", "#fbf1f4", "light"),
+    ("sand", "🏜️", "暖沙杏黄", "#f9f0e1", "light"),
+    ("lilac", "🪻", "丁香浅紫", "#f4f0fa", "light"),
+    ("bamboo", "🎋", "竹影素笺", "#f2f5ec", "light"),
+    ("silver", "❄️", "雪松银灰", "#f1f3f6", "light"),
+    ("night", "🌌", "深邃夜空", "#070d22", "dark"),
+    ("jade", "🌲", "静谧森林", "#03201e", "dark"),
+    ("ocean", "🌊", "深海幽蓝", "#04182b", "dark"),
+    ("grape", "🍇", "暗夜葡萄", "#140a26", "dark"),
+    ("obsidian", "🪨", "墨玉青石", "#0e1418", "dark"),
+    ("walnut", "🪵", "胡桃暖棕", "#1c140f", "dark"),
+]
+INIT = (
+    '<script>try{var de=document.documentElement,ls=localStorage,'
+    'DM={dawn:"light",parch:"light",ivory:"light",celadon:"light",mist:"light",sakura:"light",sand:"light",lilac:"light",bamboo:"light",silver:"light",'
+    'night:"dark",jade:"dark",ocean:"dark",grape:"dark",obsidian:"dark",walnut:"dark"},'
+    'MC={dawn:"#f7f1e6",parch:"#f3e9d2",ivory:"#faf8f3",celadon:"#eef6f1",mist:"#eef4fa",sakura:"#fbf1f4",sand:"#f9f0e1",lilac:"#f4f0fa",bamboo:"#f2f5ec",silver:"#f1f3f6",'
+    'night:"#070d22",jade:"#03201e",ocean:"#04182b",grape:"#140a26",obsidian:"#0e1418",walnut:"#1c140f"};'
+    'var T=ls.getItem("ui.theme");if(!T||!DM[T])T="dawn";'
+    'de.setAttribute("data-theme",T);de.setAttribute("data-mode",DM[T]);'
+    'var mc=document.querySelector(\'meta[name="theme-color"]\');if(mc)mc.setAttribute("content",MC[T]);'
+    'var mks=ls.getItem("bc.mks");if(mks)de.setAttribute("data-mks",mks);if(mks==="off"||ls.getItem("mk.off")==="1")de.classList.add("mkoff");'
+    'var mkp=ls.getItem("bc.mkp");if(mkp)de.setAttribute("data-mkp",mkp);'
+    'var fs=ls.getItem("ui.fs");if(fs)de.setAttribute("data-fs",fs);'
+    'var lh=ls.getItem("ui.lh");if(lh)de.setAttribute("data-lh",lh);'
+    'var lsv=ls.getItem("ui.ls");if(lsv)de.setAttribute("data-ls",lsv);'
+    'if(ls.getItem("ui.focus")==="1")de.classList.add("focus-mode");'
+    '}catch(e){}</script>'
+)
+THBAR = ''
 def switcher():
-    """v7：右下角半透明“两点”启动器 → 垂直单列图标坞：纯图标目录 + 10+1标记体系 + 6套主题 + 返回/前进/顶部/底部/首页。"""
+    """v8：右下角精致半透明若隐若现“两点”启动器 → 垂直单列纯图标导航坞（目录 · 设置 · 返回 · 前进 · 顶 · 底 · 首页）。"""
     ico = {
         "toc": '<path d="M4 6h16M4 12h16M4 18h16"/>',
-        "mks": '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+        "cfg": '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
         "home": '<path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z"/>',
         "back": '<path d="M15 5l-7 7 7 7"/>',
         "fwd": '<path d="M9 5l7 7-7 7"/>',
@@ -120,16 +149,11 @@ def switcher():
     nav = [("back", "返回上一页"), ("fwd", "前进"), ("top", "回到顶部"), ("bot", "跳到底部"), ("home", "首页")]
     return (
         '<div id="thm" class="dock5">'
-        '<button id="thmb" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="thmm" title="目录 · 标记 · 主题 · 导航" aria-label="展开悬浮菜单"><i></i><i></i></button>'
-        '<div id="thmm" role="menu" aria-label="悬浮工具栏">'
+        '<button id="thmb" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="thmm" title="目录 · 设置 · 导航" aria-label="展开悬浮导航"><i></i><i></i></button>'
+        '<div id="thmm" role="menu" aria-label="悬浮导航">'
         f'<button type="button" id="tocbtn" class="dk-toc" title="显示或隐藏目录" aria-label="显示或隐藏目录" aria-controls="toc"><svg viewBox="0 0 24 24" aria-hidden="true">{ico["toc"]}</svg></button>'
-        f'<button type="button" id="mksbtn" class="dk-mks" aria-haspopup="true" aria-expanded="false" aria-controls="mkspop" title="标记体系切换（按 M）" aria-label="标记体系切换"><svg viewBox="0 0 24 24" aria-hidden="true">{ico["mks"]}</svg></button>'
+        f'<button type="button" class="dk-cfg" data-cfg-open title="外观、主题、标记与阅读设置" aria-label="外观与阅读设置"><svg viewBox="0 0 24 24" aria-hidden="true">{ico["cfg"]}</svg></button>'
         '<span class="dk-sep" aria-hidden="true"></span>'
-        + "".join(
-            f'<button type="button" class="dk-th" role="menuitemradio" data-theme-set="{k}" style="--sw:{c}" title="{n}" aria-label="主题：{n}"><i></i></button>'
-            for k, e, n, c in THEMES
-        )
-        + '<span class="dk-sep" aria-hidden="true"></span>'
         + "".join(
             f'<button type="button" class="dk-nv" data-nav="{k}" title="{n}" aria-label="{n}"><svg viewBox="0 0 24 24" aria-hidden="true">{ico[k]}</svg></button>'
             for k, n in nav

@@ -49,9 +49,6 @@ def athanasian(C):
         pts[int(m.group(1))]=full[m.end():e].strip()
     assert sorted(pts)==list(range(1,43)),sorted(pts)
     return pts
-TOOL=('<div class="rtool" data-rtool><b>背诵工具</b>'
- '<button class="btn" type="button" data-rm="show">全显</button><button class="btn ghost" type="button" data-rm="cue">首字提示</button><button class="btn ghost" type="button" data-rm="hide">全遮</button>'
- '<button class="btn" type="button" data-rplay>▶ 跟读</button><label>速度 <select data-rspeed><option value="2600">慢</option><option value="1700" selected>中</option><option value="1000">快</option></select></label>'
- '<span class="sp"></span><small>点任一行可单独揭示；无 JavaScript 时全部显示。</small></div>')
+TOOL=''
 def verbatim_text(C,key):
     return "".join(C[key]["paras"])
