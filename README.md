@@ -1,26 +1,27 @@
-# belgic-confession-20261231-v7.0-GROKstudy
+# belgic-confession-20270101-v8.0-GROKstudy
 
-**《比利时信条》（Belgic Confession, 1561）· 欧陆改革宗深读**：简体中文多页学习站，页脚版本号为 `v20261231-7.0`（v7.0.0）。
+**《比利时信条》（Belgic Confession, 1561）· 欧陆改革宗深读**：简体中文多页学习站，页脚版本号为 `v20270101-8.0`（v8.0.0）。
 
-站点从整本圣经与圣约的大图景讲起，然后讲历史、地理与文化（并配地图集），再把 37 条逐条展开。之后是专题深析、三项联合信条比较、威斯敏斯特对照，以及 BC / HC / Dort 与三大信经的原文背诵版、记忆自测。
+站点以《比利时信条》37 条总览为首页，串联全本圣经与圣约、历史地理文化（含 13 组成对地图）、37 条逐条深析、专题深析、三项联合信条对比、威斯敏斯特对照，以及 BC / HC / Dort 与三大普世信经 CCI 逐字全文与记忆自测。
 
-> **引文规则**：全站信条原文和中文引号内的引文，都逐字取自 [CCI《赞美手册》中文版](https://ccifellowship.org/books/book-of-praise)。构建时由程序做子串核对（`core.Q`、`tools/verify_exact.py`），核对不过就不能构建。CCI 没有的内容，用用户提供的《中国改革宗教会敬拜手册》2015 版逐字摘引并注明出处（正文不标页码）。
+> **引文规则**：全站信条原文和中文引号内的引文，都逐字取自 [CCI《赞美手册》中文版](https://ccifellowship.org/books/book-of-praise)。构建时由程序做子串核对（`core.Q`、`tools/verify_exact.py`），513 段 0 缺失。
 >
-> **经文规则**：经文弹窗只用《圣经和合本修订版》（2010，上帝版，© 香港圣经公会），文字取自信望爱站 FHL（版本代号 rcuv），随站离线打包。不另造经文，也不以旧和合本替代。
+> **经文规则**：默认使用《圣经和合本修订版》（2010，上帝版，© 香港圣经公会，FHL `rcuv`）随站离线打包（覆盖全站 3,160 处引用、450 章、3,903 节，含单章与多章引用，0 缺失），并在右上角设置面板内提供 6 个可切换圣经来源（在线源超时或断网时自动瞬时回退本地 RCUV 2010）。
 
-## 在线地址（当前 v7.0.0）
+## 在线地址（当前 v8.0.0）
 
 | 部署 | 地址 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/Belgic-Confession-GROKstudy/ |
-| Surge | https://belgic-confession-20261231-v7.0-grokstudy.surge.sh/ |
-| Netlify | https://belgic-confession-20261231-v7-0-grokstudy.netlify.app/ |
+| Surge | https://belgic-confession-20270101-v8.0-grokstudy.surge.sh/ |
+| Netlify | https://belgic-confession-20270101-v8-0-grokstudy.netlify.app/ |
 | 代码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/Belgic-Confession-GROKstudy |
 
-Netlify 站点名不能包含“.”，所以 Netlify 地址里写作 `v7-0`，内容与其他两处相同，都是 v7.0.0。
+Netlify 站点名不能包含“.”，所以 Netlify 地址里写作 `v8-0`，内容与其他两处相同，都是 v8.0.0。
 
 较早版本仍保留为还原点（旧站全部保持在线）：
 
+- v7.0.0：[发布](https://github.com/07-Je-Grok-Love-Personal-20260928/Belgic-Confession-GROKstudy/releases/tag/v7.0.0) · https://belgic-confession-20261231-v7.0-grokstudy.surge.sh/ · https://belgic-confession-20261231-v7-0-grokstudy.netlify.app/
 - v6.0.0：[发布](https://github.com/07-Je-Grok-Love-Personal-20260928/Belgic-Confession-GROKstudy/releases/tag/v6.0.0) · https://belgic-confession-20261226-v6.0-grokstudy.surge.sh/ · https://belgic-confession-20261226-v6-0-grokstudy.netlify.app/
 - v5.3.0：[发布](https://github.com/07-Je-Grok-Love-Personal-20260928/Belgic-Confession-GROKstudy/releases/tag/v5.3.0) · https://belgic-confession-20261224-v5.3-grokstudy.surge.sh/ · https://belgic-confession-20261224-v5-3-grokstudy.netlify.app/
 - v5.2.0：[发布](https://github.com/07-Je-Grok-Love-Personal-20260928/Belgic-Confession-GROKstudy/releases/tag/v5.2.0) · https://belgic-confession-20261223-v5.2-grokstudy.surge.sh/ · https://belgic-confession-20261223-v5-2-grokstudy.netlify.app/
@@ -33,6 +34,18 @@ Netlify 站点名不能包含“.”，所以 Netlify 地址里写作 `v7-0`，�
 - v1.0.0：[标签](https://github.com/07-Je-Grok-Love-Personal-20260928/Belgic-Confession-GROKstudy/releases/tag/v1.0.0) · https://belgic-confession-20261023-v1-grokstudy.surge.sh/ · https://belgic-confession-20261023-v1-grokstudy.netlify.app/
 
 命名规则：仓库名只用主题（`Belgic-Confession-GROKstudy`）；Surge / Netlify 的域名用“主题-日期-版本-grokstudy”。
+
+## v8.0.0 说明（2027-01-01，太平洋时间 PST）
+
+参考机器人 777-study-HB-20261020（海德堡要理问答站）与 777-study-Bible-20261020（圣经学习站）最新一轮优化标准，对《比利时信条》学习站做全面升级。
+
+- **全站 100% 经文引用可点击（含单章与多章）+ 6 个圣经来源切换**：升级 `scripref.py` 与离线 RCUV 2010 经文库，全站 **3,160 处**经文引用（含 `创3`、`结37`、`赛44–45`、`约14–16`、`来8–10`、`启20–22` 等单章/多章引用，共 **450 章 / 3,903 节**）均可点击弹出完整经文、再点关闭，离线覆盖 **0 缺失**。右上角设置面板内新增 **6 个可切换圣经来源**（本地离线 RCUV 2010 默认、信望爱在线 RCUV、信望爱在线 CUV、Bolls 在线 CUVS、Bolls 在线 CNVS、Bolls 在线 ESV），在线源超时或断网自动瞬时回退本地 RCUV。
+- **右上角统一设置按钮（🎨）整合全部外观与阅读辅助**：
+  - **16 套精致主题配色（默认浅色「晨曦米白」）**：10 套浅色高级系（晨曦米白、羊皮纸、雅致象牙、青瓷淡绿、海雾浅蓝、樱粉轻纱、暖沙杏黄、丁香浅紫、竹影素笺、雪松银灰）+ 6 套深色沉浸系（深邃夜空、静谧森林、深海幽蓝、暗夜葡萄、墨玉青石、胡桃暖棕）；每个主题标签直接以自身主题配色作为底纹与文字色，一目了然。
+  - **12+1 套标记体系 × 12 套标记配色（144 种组合）**：在原有 10 套标记基础上新增「📏 逻辑双线」与「🏛️ 讲台大纲」共 12 套视觉差异化标记 +「🧽 纯净无标」（按 `M` 循环切换），并配 12 套可实时切换的标记配色（经典改革宗、暖阳书卷、清新森系、宝石典雅、莫兰迪柔雾、海洋微风、薰衣草紫、秋叶琥珀、极简雅墨、复古朱砂、高对比霓虹、青花瓷韵），深浅主题均保持高对比可读。
+  - **丰富阅读辅助**：字号 5 档、行距 3 档、字距 3 档、阅读聚焦开关、本页辅助区一键展开/折叠、快捷键说明与恢复默认设置。
+- **欧陆改革宗语义标记升级与纯净阅读规范**：新增词边界保护（`v8_mark.py`，全站 1,523 处精准语义标记）与 `box-decoration-break: clone` 换行防裁切；全站清理「背诵版」「背诵工具」「全部显示」等冗余干扰词与工具条（全站 15 页 0 残留）；右下角两点浮钮进一步精简为小巧半透明若隐若现样式（Netlify 自动避让徽标）；左侧目录保持 3 级展开与桌面水平拖宽。
+- **检查**：信条原文逐字核对 513 段 0 缺失；站内链接 7,919 处 0 坏链；模板泄露 0、杂乱词 0；v8 专项 25/25 项、经文弹窗 216 次、目录测试、15 页点击测试（含 13/13 张地图）及 8 套主题 × 15 页 × 9 种宽度（含最窄/最宽目录，共 1,215 组视口校验）全部 0 失败。
 
 ## v7.0.0 说明（2027-01-01，太平洋时间 PST）
 

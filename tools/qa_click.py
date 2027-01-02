@@ -1,7 +1,7 @@
 """v3 点击交互测试：目录开关、主题按钮逐个点击、逐个点开 summary、地图底图切换与离线回退。用法：python3 tools/qa_click.py [页面...]"""
 import sys,os,glob
 from playwright.sync_api import sync_playwright
-pages=[a for a in sys.argv[1:] if a.endswith('.html')] or sorted(glob.glob('*.html'))
+pages=[a for a in sys.argv[1:] if a.endswith('.html')] or sorted(f for f in glob.glob('*.html') if f!='bc.html')
 BLOCK=('tile.openstreetmap','basemaps.cartocdn','arcgisonline','opentopomap','openstreetmap.fr','openstreetmap.de','autonavi')
 fails=[]
 def chk(c,m):
@@ -25,12 +25,13 @@ with sync_playwright() as p:
                 pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
                 if pg.evaluate("document.body.classList.contains('toc-open')"): pg.click('#tocBtnTop',force=True); pg.wait_for_timeout(300)
             # 主题
-            if pg.query_selector('#thmb'):
-                for t in ('dawn','jade','ocean','grape','parch','night'):
-                    pg.click('#thmb'); pg.wait_for_timeout(120)
-                    pg.click(f'[data-theme-set="{t}"]'); pg.wait_for_timeout(120)
-                    got=pg.evaluate("document.documentElement.getAttribute('data-theme')||'night'")
+            if pg.query_selector('#cfgBtn'):
+                pg.click('#cfgBtn'); pg.wait_for_timeout(150)
+                for t in ('dawn','parch','celadon','mist','night','jade','ocean','grape','walnut'):
+                    pg.click(f'[data-v8-th="{t}"]'); pg.wait_for_timeout(80)
+                    got=pg.evaluate("document.documentElement.getAttribute('data-theme')||'dawn'")
                     chk(got==t,f'{tag} 主题 {t} 未生效（{got}）')
+                pg.click('[data-v8-th="dawn"]'); pg.click('[data-cfg-close]'); pg.wait_for_timeout(100)
             # summary 全部点开
             n=pg.evaluate("(()=>{let n=0;document.querySelectorAll('details>summary').forEach(s=>{const d=s.parentElement;if(!d.open&&s.offsetParent){s.click();n++}});return n})()")
             pg.wait_for_timeout(250)

@@ -86,5 +86,5 @@ def part():
         ("🔬 亚他那修",["精确语法","42 点","一体三位·二性一位","6 世纪 · 西方"],"#5aa9e6"),
         ("🔗 与三项联合信条",["BC 9 接受","HC 22–58 讲使徒信经","BC 10–11 · Dort 的基督论背景"],"#d4af37")])
       +'</div></div>'
-      +'<p class="lk">逐句对读、动画与逐字讲解，请到姊妹站：<a href="'+CREEDS_SITE+'compare.html" target="_blank" rel="noopener">《三大公教会信经 · 深度对比》↗</a>；本站背诵版见 10.2–10.4。</p>',"brain",cls="art")
+      +'<p class="lk">逐句对读、动画与逐字讲解，请到姊妹站：<a href="'+CREEDS_SITE+'compare.html" target="_blank" rel="noopener">《三大公教会信经 · 深度对比》↗</a>；本站分句全文见 10.2–10.4。</p>',"brain",cls="art")
     return L2("cr-cmp","10.5","三信经深度对比：同、异、各自的问题，以及为什么是三份",x)
